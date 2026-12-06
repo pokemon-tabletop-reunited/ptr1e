@@ -315,6 +315,15 @@ class PokeballItem extends PTUItemItem {
                     label: "Pokeball Modifier",
                     modifier: this.modifier
                 }));
+
+                // Critical capture bonus
+                if (params.isCrit) {
+                    rollModifiers.push(new PTUModifier({
+                        slug: "critical-capture",
+                        label: game.i18n.localize("PTU.Action.CriticalCapture"),
+                        modifier: -10
+                    }));
+                }
             }
 
             rollModifiers.push(
@@ -329,7 +338,8 @@ class PokeballItem extends PTUItemItem {
                 item: context.self.item,
                 domains: selectors,
                 options: context.options,
-                captureModifier: DCCheck
+                captureModifier: DCCheck,
+                title: game.i18n.localize("PTU.Action.CaptureCheck"),
             }
             if (params.getFormula) rollContext.skipDialog = true;
 
@@ -388,8 +398,11 @@ class PokeballItem extends PTUItemItem {
     }
 
     async rollCapture(event, args) {
+        const roll = args[0]?.[0];
         const target = await fromUuid(args[1]?.[0]?.token ?? "")?.object;
-        return this.action.capture({ event, target, /*callback: (...args) => this.applyCapture(args)*/ });
+        const diceResult = roll?.dice?.find(d => d.faces === 20)?.total;
+        const isCrit = diceResult === 20;
+        return this.action.capture({ event, target, isCrit });
     }
 
     async applyCapture(args) {
