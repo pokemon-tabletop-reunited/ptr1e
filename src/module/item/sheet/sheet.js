@@ -96,7 +96,8 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             "needs-automation": "PTU.DevAutomation.Status.NeedsAutomation",
             "completed": "PTU.DevAutomation.Status.Completed",
             "requires-system-changes": "PTU.DevAutomation.Status.RequiresSystemChanges",
-            "no-automation-needed": "PTU.DevAutomation.Status.NoAutomationNeeded"
+            "no-automation-needed": "PTU.DevAutomation.Status.NoAutomationNeeded",
+            "delete": "PTU.DevAutomation.Status.Delete",
         };
         data.contentSets = CONFIG.PTU.contentSets;
 
