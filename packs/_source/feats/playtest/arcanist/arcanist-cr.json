@@ -25,7 +25,7 @@
         ],
         "hideIfDisabled": false,
         "selectors": "damage-base",
-        "value": "floor(@actor.system.skills.occultEd.value.total) / 2"
+        "value": "floor(@actor.system.skills.occultEd.value.total / 2)"
       },
       {
         "key": "ActiveEffectLike",
@@ -35,7 +35,7 @@
         "mode": "add",
         "path": "system.modifiers.effectRange.mod",
         "phase": "afterDerived",
-        "value": "floor(@actor.system.skills.occultEd.value.total) / 2",
+        "value": "floor(@actor.system.skills.occultEd.value.total / 2)",
         "priority": null
       }
     ],
