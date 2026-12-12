@@ -148,7 +148,10 @@ class PTUCondition extends BaseEffectPTU {
 
         if (type !== "save") return;
         // If this is shadow pokemon's save but you already have the hyper mode condition; skip
-        if (this.slug === "condition-shadow-pokemon" && this.actor.conditions.bySlug('condition-hyper-mode').length > 0) return;
+        if (this.slug === "condition-shadow-pokemon" && (
+            this.actor.conditions.bySlug('condition-hyper-mode').length > 0 ||
+            this.actor.conditions.bySlug('condition-hyper-mode-hardened-heart').length > 0
+        )) return;
 
         const dcModifiers = (() => {
             if (!decrease) return [new PTUModifier({ slug: "dc", label: "DC", modifier: Number(dc) || 0 })];
