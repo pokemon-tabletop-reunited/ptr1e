@@ -955,6 +955,22 @@ export class NpcQuickBuildData {
             return RETURN;
         };
 
+        // check "X Skills Unlocked" / "Virtuoso Unlocked" – track-aware skill prerequisites
+        const skillUnlockRE = /^(?<rank>Adept|Expert|Master) Skills Unlocked$|^Virtuoso Unlocked$/i;
+        const skillUnlockMatch = textPrereq.match(skillUnlockRE);
+        if (skillUnlockMatch) {
+            const advancement = game.settings.get("ptu", "variant.trainerAdvancement");
+            const progression = CONFIG.PTU.data.trainerProgressions[advancement]
+                ?? CONFIG.PTU.data.trainerProgressions["ptr-update"];
+            const skillUnlocks = progression.skillUnlocks ?? {};
+            const rankName = skillUnlockMatch.groups?.rank;
+            const key = rankName ? rankName.toLowerCase() + "Skills" : "virtuoso";
+            const requiredLevel = skillUnlocks[key];
+            RETURN.met = requiredLevel !== undefined ? level >= requiredLevel : true;
+            RETURN.subOption = null;
+            return RETURN;
+        }
+
         // check if this is the name of a class, feature, or edge we already have
         const existingItem = allComputed.find(compareName(textPrereq));
         if (existingItem) {

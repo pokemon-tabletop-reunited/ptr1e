@@ -9,6 +9,12 @@ export const trainerProgressions = {
       30: "Elite Trainer",
       40: "Champion Trainer"
     },
+    skillUnlocks: {
+      adeptSkills: 2,
+      expertSkills: 8,
+      masterSkills: 16,
+      virtuoso: 20,
+    },
   },
   "short-track": {
     cap: 25,
@@ -20,6 +26,12 @@ export const trainerProgressions = {
       15: "Elite Trainer",
       20: "Champion Trainer",
       25: "Legendary Trainer"
+    },
+    skillUnlocks: {
+      adeptSkills: 2,
+      expertSkills: 6,
+      masterSkills: 12,
+      virtuoso: 20,
     },
     edges: {
       1: 5,
@@ -80,6 +92,12 @@ export const trainerProgressions = {
       40: "Champion Trainer",
       45: "Superstar Trainer",
       50: "Legendary Trainer"
+    },
+    skillUnlocks: {
+      adeptSkills: 2,
+      expertSkills: 8,
+      masterSkills: 16,
+      virtuoso: 20,
     },
     edges: {
       1: 4,
@@ -195,6 +213,12 @@ export const trainerProgressions = {
       80: "Champion Trainer",
       90: "Superstar Trainer",
       100: "Legendary Trainer"
+    },
+    skillUnlocks: {
+      adeptSkills: 1,
+      expertSkills: 10,
+      masterSkills: 20,
+      virtuoso: 30,
     },
     edges: {
       1: 4,

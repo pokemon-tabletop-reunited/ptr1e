@@ -5,6 +5,14 @@ const ITEM_DISPLAY_LIMIT = 150;
 // Edge names that correspond to skill rank-up edges, in rank order
 const SKILL_EDGE_NAMES = ["Basic Skills", "Adept Skills", "Expert Skills", "Master Skills", "Virtuoso"];
 
+// Maps edge name to its corresponding skillUnlocks key
+const EDGE_NAME_TO_UNLOCK_KEY = {
+    "Adept Skills": "adeptSkills",
+    "Expert Skills": "expertSkills",
+    "Master Skills": "masterSkills",
+    "Virtuoso": "virtuoso",
+};
+
 // Maps a skill's current total value to the edge name that would rank it up
 function skillEdgeForRank(total) {
     if (total <= 2) return "Basic Skills";
@@ -343,11 +351,16 @@ export class TrainerLevelUpData {
      */
     getSkillRankUpData() {
         const skillKeys = CONFIG.PTU.data.skills.keys;
+        const skillUnlocks = this.progression.skillUnlocks ?? {};
+        const level = this.level;
         return skillKeys.map(key => {
             const skill = this.actor.system.skills[key];
             const total = skill?.value?.total ?? skill?.value?.value ?? 1;
             const edgeName = skillEdgeForRank(total);
             const nextRankLabel = RANK_LABELS[total >= 8 ? 8 : total + 1] ?? "—";
+            const unlockKey = edgeName ? EDGE_NAME_TO_UNLOCK_KEY[edgeName] : null;
+            const unlockLevel = unlockKey ? (skillUnlocks[unlockKey] ?? 0) : 0;
+            const levelLocked = unlockKey !== null && unlockKey !== undefined && level < unlockLevel;
             return {
                 key,
                 labelKey: `SKILL.${key}`,
@@ -356,7 +369,9 @@ export class TrainerLevelUpData {
                 edgeName,
                 edgeUuid: edgeName ? (this._skillEdgeUuids[edgeName] ?? null) : null,
                 maxed: total >= 8,
-                unavailable: !edgeName || !this._skillEdgeUuids[edgeName],
+                unavailable: !edgeName || !this._skillEdgeUuids[edgeName] || levelLocked,
+                levelLocked,
+                unlockLevel,
                 nextRankLabel,
             };
         });
