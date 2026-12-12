@@ -148,6 +148,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		const effects = [];
 		const conditions = this.actor.conditions;
 		const contestmoves = [];
+		const recipes = [];
 
 		// Iterate through items, allocating to containers
 		// let totalWeight = 0;
@@ -182,6 +183,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 				case 'capability': capabilities.push(item); break;
 				case 'effect': effects.push(item); break;
 				case 'contestmove': contestmoves.push(item); break;
+				case 'recipe': recipes.push(item); break;
 			}
 		}
 
@@ -199,6 +201,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		sheetData.effects = effects;
 		sheetData.conditions = conditions;
 		sheetData.contestmoves = contestmoves;
+		sheetData.recipes = recipes;
 
 		sheetData.actions = await (async () => {
 			const moves = [];

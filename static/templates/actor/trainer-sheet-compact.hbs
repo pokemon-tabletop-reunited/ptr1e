@@ -16,6 +16,7 @@
             {{#if (getGameSetting "variant.useContestRules")}}<a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Contests" data-tab="contests"><i class="fas fa-award"></i></a>{{/if}}
             <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Extra" data-tab="extra"><i class="fas fa-gear"></i></a>
             {{!-- <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Dex" data-tab="dex"><i class="fas fa-tablet-alt"></i></a> --}}
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Crafting" data-tab="crafting"><i class="fas fa-flask"></i></a>
             <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Effects" data-tab="effects"><i class="fas fa-stars"></i></a>
         </nav>
     </header>
@@ -1332,6 +1333,21 @@
         </div> --}}
 
         <!-- Effects Tab -->
+        <!-- Crafting Tab -->
+        <div class="tab details crafting" data-group="primary" data-tab="crafting">
+            <div class="d-flex flex-row justify-content-between h-100 w-100">
+                <div class="w-100">
+                    <div class="swsh-box w-100">
+                        <div class="swsh-body w-100" style="display: block;">
+                            {{> "systems/ptu/static/templates/partials/item-display-partial.hbs" title=(localize
+                            "TYPES.Item.recipePlural") type="recipe" items=recipes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Effects & Conditions Tab -->
         <div class="tab details effects" data-group="primary" data-tab="effects">
             <div class="d-flex flex-row justify-content-between h-100 w-100">
                 <div class="fb-75">
