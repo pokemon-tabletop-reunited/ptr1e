@@ -151,6 +151,10 @@ async function applyPostAttackEffects({
                 options: targetOptions,
                 roll,
             });
+        // Stamp the origin actor UUID so rule elements on the effect can reference who applied it
+        for (const e of effects) {
+            foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
+        }
         stampLinkedGroup(effects, linkedGroupId);
         if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
 
