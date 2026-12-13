@@ -6,9 +6,34 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon under the effects of Hyper Mode\nEffect: Your Pokémon under the effects of Hyper Mode gains the following effects until the condition ends:\n\n»» Critical Range and Effect Range increase of Hyper Mode now affects all Physical and Special Damaging Moves the Pokémon knows, not just Shadow Type Moves.\n»» Deals 8 Bonus Damage on super effective Damaging Attacks.\n\nA Pokémon can be targeted by Ultraviolet once per day.",
+    "effect": "Target: Your Pokémon under the effects of @UUID[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]{Hyper Mode}\nEffect: Your Pokémon under the effects of Hyper Mode gains the following effects until the condition ends:\n\n»» Critical Range and Effect Range increase of Hyper Mode now affects all Physical and Special Damaging Moves the Pokémon knows, not just Shadow Type Moves.\n»» Deals 8 Bonus Damage on super effective Damaging Attacks.\n\nA Pokémon can be targeted by Ultraviolet once per day.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "ultraviolet",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.roomfailure}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "ultraviolet",
     "schema": {
@@ -41,7 +66,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -62,8 +88,10 @@
     "notes": "",
     "free": false,
     "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "sort": 0,
@@ -72,7 +100,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
