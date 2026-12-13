@@ -2,7 +2,7 @@
   "name": "Vampirism",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon hits an adjacent foe with a Ghost-Type Move\nEffect: Choose a Stat. The triggering foe loses a Tick of Hit Points and a Combat Stage in that Stat. Your Pokémon gains 1 Combat Stage in the chosen Stat, and a Tick of Temporary Hit Points.",
+    "effect": "Trigger: Your Pokémon hits an adjacent foe with a Ghost-Type Move\nEffect: Choose a Stat. The triggering foe loses a Tick of Hit Points and a Combat Stage in that Stat. Your Pokémon gains 1 Combat Stage in the chosen Stat, and a Tick of Temporary Hit Points.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "vampirism"
+    "replacesSlug": "vampirism",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Ghost Step, Type-Linked Skill at Expert",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "QoPoCi8w8GC1CwOW",
