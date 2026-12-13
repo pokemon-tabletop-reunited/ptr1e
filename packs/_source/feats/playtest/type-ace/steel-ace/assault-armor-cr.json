@@ -1,0 +1,124 @@
+{
+  "folder": "RMAMRG8asLGzYdN3",
+  "name": "Assault Armor",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Steel-Type Pokémon\nEffect: While this Feature is Bound, when the target uses a Steel-Type attack, it may use its Defense for their Damage Roll in place of the attack’s normal offensive stat. Once per Scene for a specific target, when the target takes super-effective damage, they gain Temporary Hit Points equal to twice your Athletics or Intimidate Rank.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [
+          "target:types:steel"
+        ],
+        "affects": "target",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.xyvgdG4xqWrAAPHV",
+        "range": "",
+        "linked": true,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.VCbLNzKb3IprNHhX",
+        "range": "",
+        "linked": true,
+        "value": "",
+        "affects": "origin"
+      }
+    ],
+    "enabled": true,
+    "slug": "assault-armor-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "assault-armor",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": {
+        "datetime": "2026-05-08T00:40:30.913Z",
+        "version": {
+          "schema": null,
+          "foundry": "13.351",
+          "system": "4.4.3.16"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.xyvgdG4xqWrAAPHV",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework",
+      "Orders",
+      "Stratagem"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Bind 2AP - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": true
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Polished Shine",
+      "Expert Athletics or Intimidate"
+    ],
+    "notes": "",
+    "free": false,
+    "class": "Type Ace (Steel)",
+    "repeatable": false
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "Using DEF for damage is automated, temp HP gain is not"
+    }
+  },
+  "_id": "gX8WiWi1z3sGWafv",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.39",
+    "createdTime": 1710767205181,
+    "modifiedTime": 1789309252211,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}
