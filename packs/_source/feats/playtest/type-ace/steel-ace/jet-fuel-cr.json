@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "When your Steel-type Pokemon is suffering from the Burned condition, they gain the Flame Body ability. They lose Flame Body once cured of the Burned condition.\n@Embed[Compendium.ptu.abilities.Item.vF0vjHMDikFAthFY]",
+    "effect": "Effect: When your Steel-type Pokemon is suffering from the @UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burned} condition, they gain the @UUID[Compendium.ptu.abilities.Item.vF0vjHMDikFAthFY]{Flame Body} ability. They lose Flame Body once cured of the Burned condition.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,12 +63,16 @@
     "free": false,
     "class": "Type Ace (Steel)",
     "contentSet": "class-rework",
-    "replacesSlug": "jet-fuel"
+    "replacesSlug": "jet-fuel",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "F1gRXqAKccMQ6Znj",

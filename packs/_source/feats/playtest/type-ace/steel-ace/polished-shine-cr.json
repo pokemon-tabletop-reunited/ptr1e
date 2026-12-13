@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,7 +52,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Steel)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Steel)",
@@ -60,7 +63,8 @@
     "automation": [],
     "contentSet": "class-rework",
     "replacesSlug": "polished-shine",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +72,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Steel as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "folder": "RMAMRG8asLGzYdN3",
