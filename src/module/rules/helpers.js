@@ -141,7 +141,38 @@ async function processPreUpdateActorHooks(changed, { pack }) {
     await actor.deleteEmbeddedDocuments("Item", createDeletes.delete, { render: false });
 }
 
-export { extractEphemeralEffects, extractApplyEffects, extractReminders, extractHealOnDamageDealt, extractDamageDice, extractNotes, extractModifierAdjustments, extractRollSubstitutions, extractModifiers, processPreUpdateActorHooks }
+/**
+ * Extract apply-effects with weather-targeting affects ("allies", "enemies", "all")
+ * from the origin actor's synthetics.
+ *
+ * Returns an array of `{ effectData, affects }` objects — one per resolved effect.
+ *
+ * @param {object} params
+ * @param {PTUActor} params.origin
+ * @param {PTUItem|null} params.item
+ * @param {string[]} params.domains
+ * @param {string[]} params.options
+ * @param {number} [params.roll]
+ * @returns {Promise<Array<{effectData: object, affects: "allies"|"enemies"|"all"}>>}
+ */
+async function extractWeatherBoundEffects({ origin, item, domains, options, roll }) {
+    if (!origin) return [];
+
+    const fullOptions = [...options, ...origin.getSelfRollOptions("origin"), ...(item?.getRollOptionsWithTarget?.(origin, domains) ?? [])];
+    const resolvables = item?.type === "move" ? { move: item } : {};
+
+    const results = [];
+    for (const affects of ["allies", "enemies", "all"]) {
+        const constructs = domains.flatMap(s => origin.synthetics.applyEffects[s]?.[affects] ?? []);
+        const resolved = (await Promise.all(constructs.map(d => d({ test: fullOptions, resolvables, roll })))).filter(Boolean);
+        for (const effectData of resolved) {
+            results.push({ effectData, affects });
+        }
+    }
+    return results;
+}
+
+export { extractEphemeralEffects, extractApplyEffects, extractReminders, extractHealOnDamageDealt, extractDamageDice, extractNotes, extractModifierAdjustments, extractRollSubstitutions, extractModifiers, extractWeatherBoundEffects, processPreUpdateActorHooks }
 
 globalThis.extractEphemeralEffects = extractEphemeralEffects;
 globalThis.extractReminders = extractReminders;

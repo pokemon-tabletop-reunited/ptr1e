@@ -32,6 +32,12 @@ export const WeatherHooks = {
             applyDebounced();
         });
 
+        // Decrement round-based weather durations each combat round
+        Hooks.on("combatRound", (_combat, _updateData, _options) => {
+            if (!game.user.isGM) return;
+            Weather.onCombatRound();
+        });
+
         // On game ready, sync weather items to reflect the current scene state
         Hooks.once("ready", () => {
             if (!game.user.isGM) return;

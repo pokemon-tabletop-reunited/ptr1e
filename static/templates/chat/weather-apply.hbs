@@ -1,0 +1,15 @@
+<div class="dice-shadow d-flex flex-column">
+    {{#each effects as |effect|}}
+    <div class="d-flex align-items-center pt-1 pb-1" style="gap: 0.5rem;">
+        {{#if effect.img}}<img src="{{effect.img}}" width="24" height="24" style="border:none;"/>{{/if}}
+        <strong>{{effect.name}}</strong>
+        <span class="tag ball-themes ball-theme-default gradient">{{localize (concat "PTU.Weather.Mode." effect.mode)}}</span>
+    </div>
+    {{/each}}
+    <div class="d-flex justify-content-center align-items-center pt-1 pb-1">
+        <button class="button apply-to-weather" data-action="apply-to-weather">
+            <i class="fas fa-cloud-sun"></i>
+            {{localize "PTU.Weather.ApplyToWeather"}}
+        </button>
+    </div>
+</div>
