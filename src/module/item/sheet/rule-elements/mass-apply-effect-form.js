@@ -65,6 +65,19 @@ class MassApplyEffectForm extends RuleElementForm {
         if (Array.isArray(formData.targetPredicate) && formData.targetPredicate.every(p => !!p.value)) {
             formData.targetPredicate = formData.targetPredicate.map(s => s.value).filter(s => !!s);
         }
+
+        // Parse complex (non-tagify) predicate strings back to objects so they don't get
+        // double-encoded on the next render.
+        for (const field of ["predicate", "targetPredicate"]) {
+            if (typeof formData[field] === "string") {
+                if (formData[field].trim() === "") {
+                    delete formData[field];
+                } else {
+                    try { formData[field] = JSON.parse(formData[field]); }
+                    catch { /* sheet.js will surface the syntax error */ }
+                }
+            }
+        }
     }
 }
 
