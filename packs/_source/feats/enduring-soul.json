@@ -11,11 +11,30 @@
         "mode": "add",
         "path": "system.modifiers.baseStats.hp.mod",
         "phase": "applyAEs",
-        "value": 1
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": [],
+        "uuid": "Compendium.ptu.effects.Item.bwQniJ8g4OIydZsO",
+        "mode": "party"
+      },
+      {
+        "key": "InstantChange",
+        "predicate": [],
+        "trigger": "onCombatStart",
+        "mode": "upgrade",
+        "path": "system.tempHp.value",
+        "value": "max({actor|system.skills.athletics.value.value}, {actor|system.skills.focus.value.value},0)",
+        "priority": null
       }
     ],
     "enabled": true,
     "slug": "enduring-soul",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
       "version": 0.116,
       "lastMigration": {
@@ -47,7 +66,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,17 +80,17 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Athletics and Focus"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Enduring Soul",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -81,15 +101,17 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Novice Athletics and Focus",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079037,
-    "modifiedTime": 1778200829484,
+    "modifiedTime": 1797205345125,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

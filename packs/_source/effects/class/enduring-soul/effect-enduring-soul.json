@@ -23,16 +23,7 @@
         "trigger": "onCombatStart",
         "mode": "upgrade",
         "path": "system.tempHp.value",
-        "value": "max({trainer|system.skills.athletics.value.value},0)",
-        "priority": null
-      },
-      {
-        "key": "InstantChange",
-        "predicate": [],
-        "trigger": "onCombatStart",
-        "mode": "upgrade",
-        "path": "system.tempHp.value",
-        "value": "max({trainer|system.skills.focus.value.value},0)",
+        "value": "max({trainer|system.skills.athletics.value.value}, {trainer|system.skills.focus.value.value},0)",
         "priority": null
       }
     ],
@@ -89,10 +80,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.39",
-    "coreVersion": "14.367",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1694533590342,
-    "modifiedTime": 1789291483030,
+    "modifiedTime": 1797205038299,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

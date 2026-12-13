@@ -18,12 +18,23 @@
         "key": "MassApplyEffect",
         "predicate": [],
         "targetPredicate": [],
-        "uuid": "Compendium.ptu.effects.Item.bwQniJ8g4OIydZsO",
+        "uuid": "Compendium.ptu.effects.Item.Ysd9vPmNhUxe7VxM",
         "mode": "party"
+      },
+      {
+        "key": "InstantChange",
+        "predicate": [],
+        "trigger": "onCombatStart",
+        "mode": "upgrade",
+        "path": "system.tempHp.value",
+        "value": "max({actor|system.skills.athletics.value.value} + {actor|system.skills.focus.value.value},0)",
+        "priority": null
       }
     ],
     "enabled": true,
     "slug": "enduring-soul-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "enduring-soul",
     "schema": {
       "version": 0.116,
       "lastMigration": {
@@ -70,20 +81,18 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Focus",
       "Novice Athletics"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Enduring Soul",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "enduring-soul",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -92,7 +101,7 @@
     "ptu": {
       "showInTokenPanel": true,
       "prereqBackup": "Novice Focus",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "Effect applied to trainers and pokemon works as intended. Only automation missing is the Temp HP for each scene."
     }
   },
@@ -103,11 +112,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710766706059,
-    "modifiedTime": 1778200830478,
+    "modifiedTime": 1797205189985,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
