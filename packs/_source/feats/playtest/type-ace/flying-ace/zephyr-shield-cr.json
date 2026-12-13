@@ -2,7 +2,7 @@
   "name": "Zephyr Shield",
   "system": {
     "origin": "",
-    "effect": "Your Flying-Type Pokémon may activate Zephyr Shield as a Standard Action Interrupt, or as a Shift Action during their turn. If they do, until the end of the user’s next turn, all ranged attacks targetting them take a -1 penalty to Accuracy and -10 penalty to damage, they become immune to the effects of Moves with the Powder keyword, and they do not lose Hit Points from Weather effects. Additionally, if Zephyr Shield is used as a Standard Action, that Pokémon may use the Resolution Effect of a Flying-Type Move with the Set- Up keyword on their next turn, skipping the Set-Up phase.",
+    "effect": "Effect: Your Flying-Type Pokémon may activate Zephyr Shield as a Standard Action Interrupt, or as a Shift Action during their turn. If they do, until the end of the user’s next turn, all ranged attacks targetting them take a -1 penalty to Accuracy and -10 penalty to damage, they become immune to the effects of Moves with the @CompSearch[Moves keywords=Powder]{Powder} keyword, and they do not lose Hit Points from Weather effects. Additionally, if Zephyr Shield is used as a Standard Action, that Pokémon may use the Resolution Effect of a Flying-Type Move with the Set-Up keyword on their next turn, skipping the Set-Up phase.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -23,7 +23,11 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework"
+    ],
     "frequency": {
       "type": "at-will",
       "max": 0,
@@ -34,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -58,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "zephyr-shield"
+    "replacesSlug": "zephyr-shield",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -66,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Celerity, Type-Linked Skill at Expert",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "kBRyXSueIYERrDWQ",
