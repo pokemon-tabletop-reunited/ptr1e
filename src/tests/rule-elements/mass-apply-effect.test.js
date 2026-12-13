@@ -44,7 +44,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | party mode applies effect to 
         await addEffectWithRules(sourceActor, [{
             key: "MassApplyEffect",
             uuid: effectItem.uuid,
-            mode: "party",
+            mode: "allies",
             includeSelf: false,
         }]);
 
@@ -77,7 +77,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | party mode removes effect whe
         const sourceItem = await addEffectWithRules(sourceActor, [{
             key: "MassApplyEffect",
             uuid: effectItem.uuid,
-            mode: "party",
+            mode: "allies",
         }]);
 
         await MassApplyEffectRuleElement.applyToActors();
@@ -116,7 +116,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | mass-apply-effect items canno
         await addEffectWithRules(sourceActor, [{
             key: "MassApplyEffect",
             uuid: effectItem.uuid,
-            mode: "party",
+            mode: "allies",
         }]);
 
         await MassApplyEffectRuleElement.applyToActors();
