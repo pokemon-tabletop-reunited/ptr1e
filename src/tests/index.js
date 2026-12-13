@@ -29,6 +29,7 @@ import "./rule-elements/temp-species.test.js";
 import "./rule-elements/instant-change.test.js";
 import "./rule-elements/choice-set.test.js";
 import "./rule-elements/action-point.test.js";
+import "./rule-elements/mass-apply-effect.test.js";
 
 // ---- combat integration tests ----
 import "./combat/combat-integration.test.js";

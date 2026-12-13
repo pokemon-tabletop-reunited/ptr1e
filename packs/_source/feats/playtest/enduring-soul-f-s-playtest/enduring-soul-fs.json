@@ -11,11 +11,21 @@
         "mode": "add",
         "path": "system.modifiers.baseStats.hp.mod",
         "phase": "applyAEs",
-        "value": 1
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": [],
+        "uuid": "Compendium.ptu.effects.Item.bwQniJ8g4OIydZsO",
+        "mode": "party"
       }
     ],
     "enabled": true,
     "slug": "enduring-soul-fs",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "enduring-soul",
     "schema": {
       "version": 0.116,
       "lastMigration": {
@@ -27,7 +37,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.bwQniJ8g4OIydZsO",
+    "referenceEffect": null,
     "source": {
       "value": "PTR Compendiums"
     },
@@ -48,7 +58,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -61,17 +72,17 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Focus"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Enduring Soul",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "friendship-spirit",
-    "replacesSlug": "enduring-soul"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -79,15 +90,17 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "prereqBackup": "Novice Focus"
+      "prereqBackup": "Novice Focus",
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079037,
-    "modifiedTime": 1778200829324,
+    "modifiedTime": 1797124016544,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

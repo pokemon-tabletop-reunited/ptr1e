@@ -17,6 +17,7 @@ import { ActionPointsRuleElement } from "./rule-element/ap.js";
 import { ApplyEffectRuleElement } from "./rule-element/apply-effect.js";
 import { ReminderRuleElement } from "./rule-element/reminder.js";
 import { HealOnDamageDealtRuleElement } from "./rule-element/heal-on-damage-dealt.js";
+import { MassApplyEffectRuleElement } from "./rule-element/mass-apply-effect.js";
 
 class RuleElements {
     static builtin = {
@@ -38,6 +39,7 @@ class RuleElements {
         "Reminder": ReminderRuleElement,
         "HealOnDamageDealt": HealOnDamageDealtRuleElement,
         "InstantChange": InstantChangeRuleElement,
+        "MassApplyEffect": MassApplyEffectRuleElement,
     }
 
     static custom = {}
@@ -83,4 +85,4 @@ class RuleElements {
     }
 }
 
-export { RuleElements, RuleElementPTU }
+export { RuleElements, RuleElementPTU, MassApplyEffectRuleElement }

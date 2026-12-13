@@ -40,6 +40,10 @@ class PTUItem extends Item {
         return !!this.flags?.ptu?.weatherEffect;
     }
 
+    get isMassApplyEffect() {
+        return !!this.flags?.ptu?.massApplyEffect;
+    }
+
     get hasAutomation() {
         return this.rules.length > 0 && this.rules.some((rule) => !rule.ignored);
     }
@@ -416,6 +420,16 @@ class PTUItem extends Item {
                 for (const item of [...items]) {
                     if (item.flags?.ptu?.weatherEffect) {
                         ui.notifications.warn(`${item.name} cannot be deleted because it is applied by the Weather system.`);
+                        items.splice(items.indexOf(item), 1);
+                    }
+                }
+            }
+
+            // Prevent UI deletion of items applied by a MassApplyEffect rule element
+            if (!context.massApplyEffect) {
+                for (const item of [...items]) {
+                    if (item.flags?.ptu?.massApplyEffect) {
+                        ui.notifications.warn(`${item.name} cannot be deleted because it is applied by a Mass Apply Effect.`);
                         items.splice(items.indexOf(item), 1);
                     }
                 }
