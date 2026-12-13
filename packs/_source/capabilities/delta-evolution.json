@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Rayquaza may Mega-Evolve without holding a Mega Stone as long as it knows the Move Dragon Ascent.",
+    "effect": "Rayquaza may Mega-Evolve without holding a @UUID[Compendium.ptu.items.Item.EFdgPv7MYTY5YwPS]{Mega Stone} as long as it knows the Move @UUID[Compendium.ptu.moves.Item.PUR8PycHNB73yZHz]{Dragon Ascent}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,7 +27,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -50,16 +51,22 @@
       "bind": false
     },
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false
   },
   "_id": "eixJHbqDinkcCLd1",
   "effects": [],
-  "folder": null,
   "sort": 8100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",
