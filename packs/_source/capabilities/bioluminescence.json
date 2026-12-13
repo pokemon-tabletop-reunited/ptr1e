@@ -6,7 +6,15 @@
     "origin": "",
     "effect": "The user generates a 5-meter radius of bright light when in dark areas with a 5-meter dim illumination beyond that. This light reveals invisible creatures and psychic residue.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "TokenLight",
+        "value": {
+          "bright": 5,
+          "dim": 10
+        }
+      }
+    ],
     "enabled": true,
     "slug": "bioluminescence",
     "schema": {
@@ -27,7 +35,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -36,7 +44,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -50,16 +59,22 @@
       "bind": false
     },
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false
   },
   "_id": "h9ZPDMNiqGTivW2f",
   "effects": [],
-  "folder": null,
   "sort": 8600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "Light radius set, invisible revealing not",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",
