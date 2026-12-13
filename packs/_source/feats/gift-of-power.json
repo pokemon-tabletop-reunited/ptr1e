@@ -2,9 +2,51 @@
   "name": "Gift of Power",
   "system": {
     "origin": "",
-    "effect": "Target: A Trainer\nEffect: You gift your target with a Blessing of your own. Whether this makes them Touched, a Signer, or Branded is at your discretion. The actual Blessings may not need be the one listed here for your Legendary Form, but ones of your own creation at your GM’s discretion.",
+    "effect": "Target: A Trainer\nEffect: You gift your target with a Blessing of your own. Whether this makes them @UUID[Compendium.ptu.edges.Item.myj0FseiQgRlfH2D]{Touched}, a @UUID[Compendium.ptu.feats.Item.5B2wuKKqsSaVOPG2]{Signer}, or @UUID[Compendium.ptu.feats.Item.6DYDUGOCvhy09xs5]{Branded} is at your discretion. The actual Blessings may not need be from among the ones listed for your Legendary Form, but ones of your own creation at your GM’s discretion.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "allowedDrops": null,
+        "flag": "giftofpower",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.giftofpower}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": 20
+      }
+    ],
     "enabled": true,
     "slug": "gift-of-power",
     "schema": {
@@ -62,7 +104,8 @@
     "automation": [],
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -74,7 +117,7 @@
     "ptu": {
       "prereqBackup": "Pokemon Form Level 60",
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
@@ -89,5 +132,6 @@
     "exportSource": null
   },
   "sort": 46600000,
-  "_id": "fzXLeuACihpsJXpE"
+  "_id": "fzXLeuACihpsJXpE",
+  "folder": null
 }

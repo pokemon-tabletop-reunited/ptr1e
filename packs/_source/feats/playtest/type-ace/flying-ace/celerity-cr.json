@@ -2,7 +2,7 @@
   "name": "Celerity",
   "system": {
     "origin": "",
-    "effect": "Target: A Flying-Type Pokémon, or a Pokémon with a Sky or Levitate Speed\nEffect: While this Feature is Bound, add your Type-Linked Skill to the target’s Initiative. Additionally, if the Target uses a Disengage Maneuver, they may Shift as if Slowed instead of shifting only 1 Meter.",
+    "effect": "Target: A Flying-Type Pokémon, or a Pokémon with a Sky or Levitate Speed\nEffect: While this Feature is Bound, add your Acrobatics or Perception Rank to the target’s Initiative. Additionally, if the Target uses a @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} Maneuver, they may Shift as if @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} instead of shifting only 1 Meter.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -40,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -53,7 +54,9 @@
       "cost": 2,
       "bind": true
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Flying)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Flying)",
@@ -61,7 +64,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "celerity"
+    "replacesSlug": "celerity",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -69,7 +74,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Flying as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "kBRyXSueIYERrDWQ",

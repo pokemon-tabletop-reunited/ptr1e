@@ -2,7 +2,7 @@
   "name": "Glacial Ice",
   "system": {
     "origin": "",
-    "effect": "Your Ice-Type Pokémon gain Damage Reduction equal to your Type-Linked Skill Rank against Fighting, Fire, Rock, and Steel-Typed Attacks from which they would take Super-Effective Damage.",
+    "effect": "Effect: Your Ice-Type Pokémon gain Damage Reduction equal to your Athletics or Survival Rank against Fighting, Fire, Rock, and Steel-Typed Attacks from which they would take Super-Effective Damage.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,7 +50,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Ice)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Ice)",
@@ -57,7 +60,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Ice as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -81,7 +88,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 34600000,
   "_id": "Vdsv3DmTNYYI4hwp"
 }

@@ -8,79 +8,78 @@
       {
         "key": "ChoiceSet",
         "flag": "typebooster",
-        "adjustName": true,
         "choices": [
           {
-            "label": "Bug",
-            "value": "bug"
+            "value": "bug",
+            "label": "Bug"
           },
           {
-            "label": "Dark",
-            "value": "dark"
+            "value": "dark",
+            "label": "Dark"
           },
           {
-            "label": "Dragon",
-            "value": "dragon"
+            "value": "dragon",
+            "label": "Dragon"
           },
           {
-            "label": "Electric",
-            "value": "electric"
+            "value": "electric",
+            "label": "Electric"
           },
           {
-            "label": "Fairy",
-            "value": "fairy"
+            "value": "fairy",
+            "label": "Fairy"
           },
           {
-            "label": "Fighting",
-            "value": "fighting"
+            "value": "fighting",
+            "label": "Fighting"
           },
           {
-            "label": "Fire",
-            "value": "fire"
+            "value": "fire",
+            "label": "Fire"
           },
           {
-            "label": "Flying",
-            "value": "flying"
+            "value": "flying",
+            "label": "Flying"
           },
           {
-            "label": "Ghost",
-            "value": "ghost"
+            "value": "ghost",
+            "label": "Ghost"
           },
           {
-            "label": "Grass",
-            "value": "grass"
+            "value": "grass",
+            "label": "Grass"
           },
           {
-            "label": "Ground",
-            "value": "ground"
+            "value": "ground",
+            "label": "Ground"
           },
           {
-            "label": "Ice",
-            "value": "ice"
+            "value": "ice",
+            "label": "Ice"
           },
           {
-            "label": "Normal",
-            "value": "normal"
+            "value": "normal",
+            "label": "Normal"
           },
           {
-            "label": "Poison",
-            "value": "poison"
+            "value": "poison",
+            "label": "Poison"
           },
           {
-            "label": "Psychic",
-            "value": "psychic"
+            "value": "psychic",
+            "label": "Psychic"
           },
           {
-            "label": "Rock",
-            "value": "rock"
+            "value": "rock",
+            "label": "Rock"
           },
           {
-            "label": "Steel",
-            "value": "steel"
+            "value": "steel",
+            "label": "Steel"
           },
           {
-            "label": "Water",
-            "value": "water"
+            "value": "water",
+            "label": "Water"
           }
         ]
       },
@@ -111,7 +110,10 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Artificer"
+      "Artificer",
+      "Type Booster",
+      "Held Item",
+      "Accessory"
     ],
     "frequency": {
       "type": "at-will",
@@ -123,7 +125,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -146,14 +149,17 @@
     "name": "Type Booster",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false
   },
   "type": "item",
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": false
+      "showInTokenPanel": false,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -172,7 +178,6 @@
       "systemVersion": "4.2.4"
     }
   },
-  "folder": null,
   "ownership": {
     "default": 0
   },

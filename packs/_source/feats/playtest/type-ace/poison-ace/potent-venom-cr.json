@@ -2,7 +2,7 @@
   "name": "Potent Venom",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Poison-Type Pokémon inflicts Poison on a foe\nEffect: The foe does not lose Special Defense Combat Stages from Poison; instead, they lose Combat Stages in the Combat Stat of your choice.\nBonus: the Effect Range of your Poison-Type Pokémon's Moves increases by +2.",
+    "effect": "Trigger: Your Poison-Type Pokémon inflicts @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poison} on a foe\nEffect: The foe does not lose Special Defense Combat Stages from Poison; instead, they lose Combat Stages in the Combat Stat of your choice.\nBonus: the Effect Range of your Poison-Type Pokémon's Moves increases by +2.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,7 +52,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Poison)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Poison)",
@@ -60,7 +63,8 @@
     "automation": [],
     "contentSet": "class-rework",
     "replacesSlug": "potent-venom",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +72,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Poison as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "Bonus effect configured. Infliction on foes effect needed."
     }
   },
   "folder": "E8wJQDEhEHa6JamL",

@@ -2,7 +2,7 @@
   "name": "Cross-Pollinate",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Grass-Type Pokémon uses a damaging Grass-Type Move\nEffect: Your Pokémon may immediately use a Grass-Type Status-Class move as a Free Action.",
+    "effect": "Trigger: Your Grass-Type Pokémon uses a damaging Grass-Type Move\nEffect: Your Pokémon may immediately use a Grass-Type Status-Class move as a Free Action.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "cross-pollinate"
+    "replacesSlug": "cross-pollinate",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Foiling Foliage, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "Ot2b2GN5mLIDAb2Y",

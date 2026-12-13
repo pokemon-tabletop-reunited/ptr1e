@@ -2,7 +2,7 @@
   "name": "Haunting Curse",
   "system": {
     "origin": "",
-    "effect": "Target: Your Ghost-Type Pokémon\nEffect: While this Feature is Bound, the user gains a Curse Token each time the target 1) uses a Ghost-Type Move, 2) is hit by an attack, 3) fails a Save Roll, and 4) uses Ghost Step. Ghost-Type Moves with a Set-Up and Resolution Phase give a Curse Token for each Phase, and Ghost Step gives 2 Curse Tokens, rather than 1. As a Standard Action during their turn, or as Free Action Interrupt upon the target Fainting, the user may spend any number of their Curse Tokens to apply conditions to a foe within X meters of the Bound Target, where X is equal to your Type-Linked Skill Rank plus 2. The user may only spend Curse Tokens while this Feature is Bound.\n\n- 1 Curse Token: The target loses a Combat Stage of your choice.\n- 2 Curse Tokens: The target becomes your choice of Flinched or Suppressed.\n- 3 Curse Tokens: The target becomes Confused.\n- 4 Curse Tokens: The target becomes Cursed.\n- 5 Curse Tokens: The target falls Asleep and gains Bad Sleep.",
+    "effect": "Target: Your Ghost-Type Pokémon\nEffect: While this Feature is Bound, the user gains a Curse Token each time the target 1) uses a Ghost-Type Move, 2) is hit by an attack, 3) fails a Save Roll, and 4) uses Ghost Step. Ghost-Type Moves with a Set-Up and Resolution Phase give a Curse Token for each Phase, and Ghost Step gives 2 Curse Tokens, rather than 1. As a Standard Action during their turn, or as Free Action Interrupt upon the target Fainting, the user may spend any number of their Curse Tokens to apply conditions to a foe within X meters of the Bound Target, where X is equal to your Intimidate or Occult Education Rank plus 2. The user may only spend Curse Tokens while this Feature is Bound.\n\n- 1 Curse Token: The target loses a Combat Stage of your choice.\n- 2 Curse Tokens: The target becomes your choice of @UUID[Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA]{Flinched} or @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}.\n- 3 Curse Tokens: The target becomes @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confused}.\n- 4 Curse Tokens: The target becomes @UUID[Compendium.ptu.effects.Item.Su7r4LU2xSVK9WY6]{Cursed}.\n- 5 Curse Tokens: The target falls @UUID[Compendium.ptu.effects.Item.RekZDOcIsADhrfH3]{Asleep} and gains @UUID[Compendium.ptu.effects.Item.eV20dozhkjLHhciF]{Bad Sleep}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -40,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -64,7 +65,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "haunting-curse"
+    "replacesSlug": "haunting-curse",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -72,7 +75,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Ghost Step, Type-Linked Skill at Adept",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "QoPoCi8w8GC1CwOW",

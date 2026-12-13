@@ -2,7 +2,7 @@
   "name": "Space Distortion",
   "system": {
     "origin": "",
-    "effect": "You learn the Moves Teleport and Ally Switch.",
+    "effect": "You learn the Moves @UUID[Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ]{Teleport} and @UUID[Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7]{Ally Switch}.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,20 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7"
       }
     ],
     "enabled": true,
@@ -33,7 +46,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "+Speed"
+      "+Speed",
+      "Legacy"
     ],
     "frequency": {
       "type": "static",
@@ -45,7 +59,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -68,7 +83,9 @@
     "name": "Space Distortion",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -78,7 +95,10 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Warper"
+      "prereqBackup": "Warper",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
@@ -91,7 +111,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 68100000,
   "_id": "zGUatyiTP9Tkh1YM"
 }

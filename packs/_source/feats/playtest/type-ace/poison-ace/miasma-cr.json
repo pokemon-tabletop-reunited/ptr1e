@@ -2,7 +2,7 @@
   "name": "Miasma",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon misses with a Poison-Type Move\nEffect: Your Pokémon may use either Smokescreen or Poison Gas as if they were on their Move List. When used this way, these Moves ignore Frequency Limitations, and are used as a Ranged Blast 3, with the blast centered on the square targeted by the triggering attack. Poison-Type Pokémon are not negatively affected by Smoke Screens created this way. Your Pokémon may also trigger Miasma deliberately as a Standard Action. In Acid Rain Weather Conditions, Miasma may be used ignoring Frequency, and your Pokémon may trigger Miasma deliberately as a Rapid Action.\n@Embed[Compendium.ptu.moves.Item.kvvdzOdMFvhMbQga] @Embed[Compendium.ptu.moves.Item.2YHDxImu2aLCkeYO]",
+    "effect": "Trigger: Your Pokémon misses with a Poison-Type Move\nEffect: Your Pokémon may use either @UUID[Compendium.ptu.moves.Item.kvvdzOdMFvhMbQga]{Smokescreen} or @UUID[Compendium.ptu.moves.Item.2YHDxImu2aLCkeYO]{Poison Gas} as if they were on their Move List. When used this way, these Moves ignore Frequency Limitations, and are used as a Ranged Blast 3, with the blast centered on the square targeted by the triggering attack. Poison-Type Pokémon are not negatively affected by Smokescreens created this way. Your Pokémon may also trigger Miasma deliberately as a Standard Action. In Acid Rain Weather Conditions, Miasma may be used ignoring Frequency, and your Pokémon may trigger Miasma deliberately as a Rapid Action.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "miasma"
+    "replacesSlug": "miasma",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",

@@ -2,9 +2,51 @@
   "name": "Shared Strengths Rank 2",
   "system": {
     "origin": "",
-    "effect": "You gain your Legendary Form’s Types while in your Avatar Form.",
+    "effect": "Effect: You gain your Legendary Form’s Types while in your Avatar Form.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "allowedDrops": null,
+        "flag": "sharedstrengths2",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.sharedstrengths2}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": 20
+      }
+    ],
     "enabled": true,
     "slug": "shared-strengths-rank-2",
     "schema": {
@@ -63,7 +105,8 @@
     "automation": [],
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -74,8 +117,8 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Pokemon Form Level 35",
-      "automationStatus": "needs-automation",
-      "devNote": "",
+      "automationStatus": "completed",
+      "devNote": "WW - Type overrides would be needed on a case-by-case basis",
       "showInTokenPanel": false
     }
   },
@@ -90,5 +133,6 @@
     "exportSource": null
   },
   "sort": 47900000,
-  "_id": "hJuOjcCjQLjKmrVj"
+  "_id": "hJuOjcCjQLjKmrVj",
+  "folder": null
 }

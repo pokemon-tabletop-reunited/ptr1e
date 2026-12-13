@@ -1,0 +1,110 @@
+{
+  "name": "Condition: Hyper Mode - Hardened Heart",
+  "type": "condition",
+  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "system": {
+    "origin": "Shadow Subsytem",
+    "effect": "While this feature is bound, the target gains +5 Bonus to initiative, cannot end Hyper Mode with a successful save, and receives +2 Damage Reduction for each Injury it has.\n@Embed[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "EphemeralEffect",
+        "predicate": [
+          "move:type:shadow"
+        ],
+        "affects": "target",
+        "selectors": "damage-received",
+        "uuid": "Compendium.ptu.effects.Item.tCWGZzg8ULG353Dw"
+      },
+      {
+        "key": "EphemeralEffect",
+        "predicate": [
+          "move:type:shadow"
+        ],
+        "affects": "origin",
+        "selectors": "shadow-attack",
+        "uuid": "Compendium.ptu.effects.Item.iMEih8csttUKHcVd"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.initiative.mod",
+        "phase": "applyAEs",
+        "value": 5,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.damageReduction.physical.mod",
+        "phase": "applyAEs",
+        "value": "@actor.system.health.injuries*2",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.damageReduction.special.mod",
+        "phase": "applyAEs",
+        "value": "@actor.system.health.injuries*2",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "condition-hyper-mode-hardened-heart",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": -1,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": true,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "",
+      "type": "",
+      "dc": null,
+      "decrease": false,
+      "saveEnds": false
+    },
+    "level": {
+      "value": 1
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "dDpOEXjREUS6rAWH",
+  "_id": "uEiaM7BqC0bSNZdG"
+}

@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon uses a Physical attack on a Frozen creature.\nEffect: The triggering attack is one step more effective, and cures the attacked creature of Frozen.",
+    "effect": "Trigger: Your Pokémon uses a Physical attack on a @UUID[Compendium.ptu.effects.Item.7F4dkJoDuD7wNcEK]{Frozen} creature\nEffect: The triggering attack is one step more effective, and cures the attacked creature of Frozen.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,12 +63,17 @@
     "free": false,
     "class": "Type Ace (Ice)",
     "contentSet": "class-rework",
-    "replacesSlug": "avalanche-hammer"
+    "replacesSlug": "avalanche-hammer",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "used": null
     }
   },
   "_id": "9wmFnfPOb5n0fdOf",
