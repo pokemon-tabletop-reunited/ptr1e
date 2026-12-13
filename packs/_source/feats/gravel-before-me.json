@@ -2,7 +2,7 @@
   "name": "Gravel Before Me",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a Critical Hit, or Faints.\nEffect: Create a Stealth Rock Hazard adjacent to your Pokémon.",
+    "effect": "Trigger: Your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a Critical Hit, or Faints.\nEffect: Create a @UUID[Compendium.ptu.moves.Item.XklsarNBfkknbU8O]{Stealth Rock} Hazard adjacent to your Pokémon.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,7 +50,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Rock)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Rock)",
@@ -57,7 +60,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Rock as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -81,7 +88,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 43800000,
   "_id": "dLHpsJEBRNVt8XOv"
 }
