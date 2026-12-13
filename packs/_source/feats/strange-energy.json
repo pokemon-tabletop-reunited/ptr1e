@@ -2,14 +2,29 @@
   "name": "Strange Energy",
   "system": {
     "origin": "",
-    "effect": "You learn the Moves Heal Block and Magic Coat.",
+    "effect": "You learn the Moves @UUID[Compendium.ptu.moves.Item.sc65MsNIR00dmyTY]{Heal Block} and @UUID[Compendium.ptu.moves.Item.qfZVvzSa9Pytij7O]{Magic Coat}.",
     "snippet": "",
     "rules": [
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spd.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.sc65MsNIR00dmyTY"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.qfZVvzSa9Pytij7O"
       }
     ],
     "enabled": true,
@@ -31,7 +46,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "+Speed"
+      "+Speed",
+      "Legacy"
     ],
     "frequency": {
       "type": "static",
@@ -43,7 +59,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -67,7 +84,9 @@
     "name": "Strange Energy",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -77,7 +96,10 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Warping Ground, Space Distortion"
+      "prereqBackup": "Warping Ground, Space Distortion",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
@@ -90,7 +112,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 60300000,
   "_id": "rlloSmjPbC4tcUiB"
 }

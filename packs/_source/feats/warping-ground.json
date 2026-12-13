@@ -2,7 +2,7 @@
   "name": "Warping Ground",
   "system": {
     "origin": "",
-    "effect": "You learn the Moves Gravity and Trick.",
+    "effect": "You learn the Moves @UUID[Compendium.ptu.moves.Item.IuGk58XiaSA0Gypi]{Gravity} and @UUID[Compendium.ptu.moves.Item.5f5SrSIiFCEOkSWm]{Trick}.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,8 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "GrantItem",
@@ -23,7 +24,7 @@
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.Uut6FpUzRObtZvBm"
+        "uuid": "Compendium.ptu.moves.Item.5f5SrSIiFCEOkSWm"
       }
     ],
     "enabled": true,
@@ -45,7 +46,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "+Speed"
+      "+Speed",
+      "Legacy"
     ],
     "frequency": {
       "type": "static",
@@ -57,7 +59,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -80,7 +83,9 @@
     "name": "Warping Ground",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -90,7 +95,10 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Warper"
+      "prereqBackup": "Warper",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
@@ -103,7 +111,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 12900000,
   "_id": "C8P7EwtNbzXO7EeO"
 }
