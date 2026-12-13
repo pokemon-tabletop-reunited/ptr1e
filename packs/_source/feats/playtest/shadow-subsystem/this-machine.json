@@ -6,9 +6,34 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Shadow Pokémon is afflicted with a Volatile Status Affliction.\nEffect: Make a flat DC 11 Save. If successful, the target is not afflicted with the triggering Volatile Status Affliction.\nBonus: Your Shadow Pokémon receives +5 Bonus Damage for each Status Affliction they have.",
+    "effect": "Target: Your Shadow Pokémon is afflicted with a Volatile Status Affliction\nEffect: Make a flat DC 11 Save. If successful, the target is not afflicted with the triggering Volatile Status Affliction.\nBonus: Your Shadow Pokémon receives +5 Bonus Damage for each Status Affliction they have.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "thismachine",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.thismachine}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "this-machine",
     "schema": {
@@ -40,7 +65,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,8 +86,10 @@
     "notes": "",
     "free": false,
     "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "sort": 0,
@@ -70,7 +98,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

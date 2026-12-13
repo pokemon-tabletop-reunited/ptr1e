@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Rock-Type Pokémon\nEffect: The target deals +X bonus damage with its Physical Attacks, where X is equal to three times their Weight Class.",
+    "effect": "Target: Your Rock-Type Pokémon\nEffect: While this Feature is Bound, the target deals +X bonus damage with its Physical Attacks, where X is equal to three times their Weight Class.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -43,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -64,12 +65,16 @@
     "free": false,
     "class": "Type Ace (Rock)",
     "contentSet": "class-rework",
-    "replacesSlug": "heavy-as-schist"
+    "replacesSlug": "heavy-as-schist",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "eTjOwFWUyiZo2NRS",

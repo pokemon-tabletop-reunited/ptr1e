@@ -2,14 +2,17 @@
   "name": "Warped Transmission",
   "system": {
     "origin": "",
-    "effect": "Trigger - You activate the Teleporter Capability or use the Move Ally Switch\nEffect: All adjacent foes to the square you end in after teleporting or using Ally Switch have their Evasion lowered by 3 for one full round and cannot trigger Attacks of Opportunity against you for Shifting until the end of your next turn.",
+    "effect": "Trigger: You activate the @UUID[Compendium.ptu.capabilities.Item.ylhIk5i0Xtp65asH]{Teleporter} Capability or use the Move @UUID[Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7]{Ally Switch}\nEffect: All adjacent foes to the square you end in after teleporting or using Ally Switch have their Evasion lowered by 3 for one full round and cannot trigger @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attacks of Opportunity} against you for Shifting until the end of your next turn.",
     "snippet": "",
     "rules": [
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spd.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -31,7 +34,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "+Speed"
+      "+Speed",
+      "Legacy"
     ],
     "frequency": {
       "type": "at-will",
@@ -43,7 +47,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -67,7 +72,9 @@
     "name": "Warped Transmission",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -77,7 +84,10 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Farcast, Master Guile"
+      "prereqBackup": "Farcast, Master Guile",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
@@ -90,7 +100,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 5200000,
   "_id": "4cKdLZbsuKAv3inL"
 }

@@ -2,7 +2,7 @@
   "name": "Debilitate",
   "system": {
     "origin": "",
-    "effect": "Target: Your Poison-Type Pokémon\nEffect: While this Feature is Bound, when the target inflicts Poison onto a creature, the foe is instead Badly Poisoned.",
+    "effect": "Target: Your Poison-Type Pokémon\nEffect: While this Feature is Bound, when the target inflicts @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poison} onto a creature, the foe is instead @UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -40,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -64,7 +65,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "debilitate"
+    "replacesSlug": "debilitate",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -72,7 +75,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Potent Venom, Type-Linked Skill at Adept",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "E8wJQDEhEHa6JamL",

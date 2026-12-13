@@ -6,9 +6,34 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: You use an Order with a frequency of At-Will on a Pokémon in Hyper Mode.\nEffect: The Pokémon gains the effect of the Order as normal. You must still spend all required AP costs for any Orders that need them.",
+    "effect": "Trigger: You use an Order with a frequency of At-Will on a Pokémon in @UUID[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]{Hyper Mode}.\nEffect: The Pokémon gains the effect of the Order as normal. You must still spend all required AP costs for any Orders that need them.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "obeyme",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.obeyme}.mod",
+        "phase": "applyAEs",
+        "value": "",
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "obey-me",
     "schema": {
@@ -40,7 +65,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,8 +86,10 @@
     "notes": "",
     "free": false,
     "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "sort": 0,
@@ -70,7 +98,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "_stats": {

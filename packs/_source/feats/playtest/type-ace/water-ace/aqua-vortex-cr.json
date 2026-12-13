@@ -2,7 +2,7 @@
   "name": "Aqua Vortex",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon hits with a damaging Water- Type attack\nEffect: All targets of the attack are put in a Vortex, and take a penalty to all Damage Rolls equal to your Type-Linked Skill Rank while in the Vortex.",
+    "effect": "Trigger: Your Pokémon hits with a damaging Water-Type attack\nEffect: All targets of the attack are put in a @UUID[Compendium.ptu.effects.Item.BuK1xNKNhBn1DZDu]{Vortex}, and take a penalty to all Damage Rolls equal to your Athletics or Intuition Rank while in the Vortex.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "aqua-vortex"
+    "replacesSlug": "aqua-vortex",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Flood!, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "XcQUaI99fZwCqY8z",

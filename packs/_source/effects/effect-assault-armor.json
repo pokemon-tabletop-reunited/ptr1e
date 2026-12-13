@@ -1,0 +1,94 @@
+{
+  "name": "Effect: Assault Armor",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "While this Feature is Bound, when the target uses a Steel-Type attack, it may use its Defense for their Damage Roll in place of the attack’s normal offensive stat.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": {
+          "gte": [
+            "{actor|system.stats.def.total}",
+            "{actor|system.stats.spatk.total}"
+          ],
+          "and": "move:type:steel"
+        },
+        "hideIfDisabled": false,
+        "selectors": "special-damage",
+        "value": "@actor.system.stats.def.total - @actor.system.stats.spatk.total"
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": {
+          "gte": [
+            "{actor|system.stats.def.total}",
+            "{actor|system.stats.atk.total}"
+          ],
+          "and": "move:type:steel"
+        },
+        "hideIfDisabled": false,
+        "selectors": "physical-damage",
+        "value": "@actor.system.stats.def.total - @actor.system.stats.atk.total"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-assault-armor",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null,
+      "round": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null,
+    "contentSet": "class-rework",
+    "replacesSlug": ""
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.2.6",
+    "coreVersion": "13.351",
+    "createdTime": 1714253056945,
+    "modifiedTime": 1714662841708,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "xyvgdG4xqWrAAPHV",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

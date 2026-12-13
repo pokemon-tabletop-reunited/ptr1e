@@ -1,7 +1,13 @@
 {
   "name": "Celestial Shifter",
   "type": "capability",
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "effects": [],
   "_id": "eSAtXF23EomKYrXx",
   "system": {
@@ -38,14 +44,15 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -53,8 +60,9 @@
     },
     "name": "",
     "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": ""
+    "contentSet": "homebrew",
+    "replacesSlug": "",
+    "leagueLegal": false
   },
   "ownership": {
     "default": 0

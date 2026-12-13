@@ -27,8 +27,8 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "daily",
+      "max": 1,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -36,30 +36,38 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
       "bind": false
     },
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false
   },
   "_id": "oUu1gl2PSeNeepXc",
   "effects": [],
-  "folder": null,
   "sort": 9500000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",

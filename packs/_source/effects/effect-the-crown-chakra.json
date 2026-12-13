@@ -1,12 +1,11 @@
 {
-  "folder": null,
   "name": "Effect: The Crown Chakra",
   "type": "effect",
   "_id": "SfaUAdwU628l0iUp",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Your Psychic Type Pokémon's Psychic-Type Moves can hit and affect Dark-Type targets, and the target can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effects from those.",
+    "effect": "Your Psychic Type Pokémon's Psychic-Type Moves can hit and affect Dark-Type targets (effectiveness modifiers from additional Types still apply), and the target can see through the @UUID[Compendium.ptu.abilities.Item.hm6xNix5GQLmHa2r]{Illusion} Ability, Moves with the @CompSearch[Moves keywords=Illusion]{Illusion} keyword, and effect created by the @UUID[Compendium.ptu.capabilities.Item.fzzVyOiDHNP0Aiuf]{Illusionist} Capability, ignoring all effects from those.",
     "snippet": "",
     "rules": [
       {
@@ -16,7 +15,7 @@
     ],
     "enabled": true,
     "slug": "effect-the-crown-chakra",
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
       "version": 0.119,
@@ -57,7 +56,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   }
 }

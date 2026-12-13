@@ -2,7 +2,7 @@
   "name": "Psionic Sponge",
   "system": {
     "origin": "",
-    "effect": "Your Psychic-Type Pokémon may activate Psychic Sponge as a Shift Action to add a Psychic Type Move known by an ally within X meters to their Move List until the end of their turn. This does not allow them to have duplicate Moves in their Move List. This Feature may only be used once per Pokémon per Scene, and X is equal to your Type-Linked Skill Rank.",
+    "effect": "Effect: Your Psychic-Type Pokémon may activate Psychic Sponge as a Shift Action to add a Psychic Type Move known by an ally within X meters to their Move List until the end of their turn. This does not allow them to have duplicate Moves in their Move List. This Feature may only be used once per Pokémon per Scene, and X is equal to your Focus or Occult Education Rank.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,7 +27,7 @@
       "Legacy"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "custom",
       "max": 0,
       "custom": "At-Will - Special",
       "modifiers": {
@@ -36,10 +36,11 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
-      "standard": true,
+      "standard": false,
       "rapid": false,
       "shift": false,
       "free": false,
@@ -49,7 +50,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Psychic)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Psychic)",
@@ -57,7 +60,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Psychic as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
@@ -81,7 +89,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 31200000,
   "_id": "Swu8DO9Lcw7Di721"
 }

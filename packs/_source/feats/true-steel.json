@@ -2,7 +2,7 @@
   "name": "True Steel",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Steel-Type Pokémon is hit by a damaging attack\nEffect: Your Pokémon gains Damage Reduction against the attack equal to your Type-Linked Skill Rank. Additionally, calculate Type Effectiveness with this attack as if your Pokémon has no Typings besides Steel.",
+    "effect": "Trigger: Your Steel-Type Pokémon is hit by a damaging attack\nEffect: Your Pokémon gains Damage Reduction against the attack equal to your Athletics or Intimidate Rank. Additionally, calculate Type Effectiveness with this attack as if your Pokémon has no Typings besides Steel.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,7 +61,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -71,7 +74,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Polished Shine, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
@@ -84,7 +90,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 61100000,
   "_id": "sVMw85mCkzSb9lCE"
 }

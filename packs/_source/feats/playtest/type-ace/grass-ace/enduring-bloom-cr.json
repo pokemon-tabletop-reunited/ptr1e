@@ -2,7 +2,7 @@
   "name": "Enduring Bloom",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Grass-Type Pokémon is hit by a damaging Bug, Fire, Flying, Ice, or Poison attack\nEffect: Your Pokémon gains Temporary Hit Points equal to twice your Type-Linked Skill Rank, and gains +1 Combat Stage in the Stat of your choice. If a Sun Weather Condition is present, they may gain +1 Combat Stage in a second, different Stat. You may activate Enduring Bloom only once per Scene per Pokémon. This effect resolves after damage has been applied.",
+    "effect": "Trigger: Your Grass-Type Pokémon is hit by a damaging Bug, Fire, Flying, Ice, or Poison attack\nEffect: Your Pokémon gains Temporary Hit Points equal to twice your Survival or General Education Rank, and gains +1 Combat Stage in the Stat of your choice. If a Sun Weather Condition is present, they may gain +1 Combat Stage in a second, different Stat. You may activate Enduring Bloom only once per Scene per Pokémon. This effect resolves after damage has been applied.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "enduring-bloom"
+    "replacesSlug": "enduring-bloom",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Foiling Foliage, Type-Linked Skill at Expert",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "Ot2b2GN5mLIDAb2Y",

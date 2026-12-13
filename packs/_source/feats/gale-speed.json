@@ -2,7 +2,7 @@
   "name": "Gale Speed",
   "system": {
     "origin": "",
-    "effect": "Choose Celebrate or Gale Wings. You gain the chosen Ability.",
+    "effect": "Choose @UUID[Compendium.ptu.abilities.Item.xhjgbopRyNS1nOHB]{Celebrate} or @UUID[Compendium.ptu.abilities.Item.M8S9REAd5icUN9Kg]{Gale Wings}. You gain the chosen Ability.",
     "snippet": "",
     "rules": [
       {
@@ -16,14 +16,16 @@
       },
       {
         "key": "ChoiceSet",
-        "flag": "move",
+        "flag": "galespeed",
         "adjustName": false,
         "choices": [
           {
-            "value": "Compendium.ptu.abilities.Item.xhjgbopRyNS1nOHB"
+            "value": "Compendium.ptu.abilities.Item.xhjgbopRyNS1nOHB",
+            "label": "Celebrate"
           },
           {
-            "value": "Compendium.ptu.abilities.Item.M8S9REAd5icUN9Kg"
+            "value": "Compendium.ptu.abilities.Item.M8S9REAd5icUN9Kg",
+            "label": "Gale Wings"
           }
         ]
       },
@@ -31,7 +33,7 @@
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "{item|flags.ptu.rulesSelections.move}"
+        "uuid": "{item|flags.ptu.rulesSelections.galespeed}"
       }
     ],
     "enabled": true,
@@ -66,7 +68,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -90,7 +93,9 @@
     "name": "Gale Speed",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -101,7 +106,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Raging Winds Rank 1, Master Acrobatics or Perception",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -114,7 +121,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 13300000,
   "_id": "CPgRy9YRYBwHysIY"
 }

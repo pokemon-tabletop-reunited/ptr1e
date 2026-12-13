@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Your Pokémon’s damaging Ice-Type Moves Freeze their target on a roll of 19+. If a Move already has a chance to Freeze a target, this Effect Range is instead increased by +2. Additionally, your Pokémon’s damaging Physical Moves deal additional damage equal to twice your Type-Linked Skill Rank against Frozen targets.",
+    "effect": "Effect: Your Pokémon’s damaging Ice-Type Moves @UUID[Compendium.ptu.effects.Item.7F4dkJoDuD7wNcEK]{Freeze} their target on a roll of 19+. If a Move already has a chance to Freeze a target, this Effect Range is instead increased by +2. Additionally, your Pokémon’s damaging Physical Moves deal additional damage equal to twice your Athletics or Survival Rank against Frozen targets.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -61,7 +62,9 @@
     "free": false,
     "class": "Type Ace (Ice)",
     "contentSet": "class-rework",
-    "replacesSlug": "glacial-floe"
+    "replacesSlug": "glacial-floe",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {

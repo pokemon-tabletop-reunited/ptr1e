@@ -2,9 +2,50 @@
   "name": "Shared Strengths Rank 3",
   "system": {
     "origin": "",
-    "effect": "You gain access to your Legendary Form’s Move List while in your Avatar Form.",
+    "effect": "Effect: You gain access to your Legendary Form’s Move List while in your Avatar Form.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "sharedstrengths3",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.sharedstrengths3}.mod",
+        "phase": "applyAEs",
+        "value": "",
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "shared-strengths-rank-3",
     "schema": {
@@ -64,7 +105,8 @@
     "automation": [],
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -75,7 +117,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "True Power, Pokemon Form Level 50",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -91,5 +133,6 @@
     "exportSource": null
   },
   "sort": 62700000,
-  "_id": "uE0ftvExGmIe5g6Z"
+  "_id": "uE0ftvExGmIe5g6Z",
+  "folder": null
 }

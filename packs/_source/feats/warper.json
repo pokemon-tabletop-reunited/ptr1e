@@ -2,7 +2,7 @@
   "name": "Warper",
   "system": {
     "origin": "",
-    "effect": "You gain the Probability Control Ability.",
+    "effect": "You gain the @UUID[Compendium.ptu.abilities.Item.gLhfLgMdZn8Fhx4N]{Probability Control} Ability.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,14 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.gLhfLgMdZn8Fhx4N"
       }
     ],
     "enabled": true,
@@ -35,7 +42,8 @@
     "keywords": [
       "Class",
       "+Speed",
-      "Type Linked (Psychic)"
+      "Type Linked (Psychic)",
+      "Legacy"
     ],
     "frequency": {
       "type": "static",
@@ -47,7 +55,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -66,12 +75,14 @@
     ],
     "notes": "",
     "free": false,
-    "class": "",
+    "class": "Warper",
     "automation": [],
     "name": "Warper",
     "useCount": 0,
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -82,7 +93,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Elemental Connection (Psychic), Novice Guile",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -95,7 +108,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 31800000,
   "_id": "TMPCa2JNiX0o2a7Y"
 }

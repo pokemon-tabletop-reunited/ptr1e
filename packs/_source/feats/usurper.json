@@ -2,9 +2,51 @@
   "name": "Usurper",
   "system": {
     "origin": "",
-    "effect": "Your human form is now considered your Avatar, and you gain a second set of stats for your Pokémon form. This form is that of the Legendary you usurped, starts at level 1 with the nature and abilities of your choice, and may gain experience as if it were a Pokémon you owned. Switching between your human form and this one takes a Standard Action. Usurpers cannot receive Gifts or Blessings from other Legendaries, as they are divinity themselves now. Any Touched, Branded, Messiah, and Signer Edges and Features you possessed up until this point are refunded. The Patron Stats for this Feature and all other Usurper Features matches the stats of the Legendary you Usurped.",
+    "effect": "Effect: Your human form is now considered your Avatar, and you gain a second set of stats for your Pokémon form. This form is that of the Legendary you usurped, starts at level 1 with the nature and abilities of your choice, and may gain experience as if it were a Pokémon you owned. Switching between your human form and this one takes a Standard Action. Usurpers cannot receive Gifts or Blessings from other Legendaries, as they are divinity themselves now. Any @UUID[Compendium.ptu.edges.Item.myj0FseiQgRlfH2D]{Touched}, @UUID[Compendium.ptu.feats.Item.6DYDUGOCvhy09xs5]{Branded}, @UUID[Compendium.ptu.feats.Item.kNFe3VaimLkzLQtj]{Messiah}, and @UUID[Compendium.ptu.feats.Item.5B2wuKKqsSaVOPG2]{Signer} Edges and Features you possessed up until this point are refunded. The Patron Stats for this Feature and all other Usurper Features matches the stats of the Legendary you Usurped.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "allowedDrops": null,
+        "flag": "usurper",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.usurper}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": 20
+      }
+    ],
     "enabled": true,
     "slug": "usurper",
     "contentSet": "blessed-and-damned",
@@ -53,7 +95,7 @@
       "bind": false
     },
     "prerequisites": [
-      "You have slain a God and through occult ritual or technology have absorbed its essence."
+      "You have slain a God and through occult ritual or technology have absorbed its essence"
     ],
     "notes": "",
     "free": false,
@@ -62,7 +104,8 @@
     "useCount": 0,
     "automation": [],
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -73,7 +116,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "You have slain a God and through occult ritual or technology have absorbed its essence.",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -89,5 +132,6 @@
     "exportSource": null
   },
   "sort": 5800000,
-  "_id": "578ctC6AeULm409a"
+  "_id": "578ctC6AeULm409a",
+  "folder": null
 }

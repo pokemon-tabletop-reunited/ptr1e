@@ -13,6 +13,16 @@
         "priority": 20,
         "predicate": [],
         "phase": "applyAEs"
+      },
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "origin",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.QSBfXnEJ10NZnk0Z",
+        "range": "",
+        "linked": false,
+        "value": ""
       }
     ],
     "enabled": true,
@@ -48,7 +58,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -69,7 +80,9 @@
     "class": "Wind Runner",
     "name": "One With the Winds [CR]",
     "contentSet": "class-rework",
-    "replacesSlug": "one-with-the-winds"
+    "replacesSlug": "one-with-the-winds",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -82,7 +95,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

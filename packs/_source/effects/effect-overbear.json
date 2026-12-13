@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Effect: Overbear",
   "type": "effect",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "This Pokemon ignores all immunities to damage it would deal. Immune attacks instead deal normal damage",
+    "effect": "This Pokemon ignores all immunities to damage it would deal. Immune attacks instead deal Neutral damage. Effectiveness modifiers from additional Types still apply.",
     "snippet": "",
     "rules": [
       {
@@ -124,7 +123,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",

@@ -2,7 +2,7 @@
   "name": "Flood!",
   "system": {
     "origin": "",
-    "effect": "Your Water-Type Pokemon may activate Flood! as a Rapid Action to use a damaging Water-Type Move as if had a range of Line 4 or Close Blast 2 instead of its usual range.",
+    "effect": "Effect: Your Water-Type Pokemon may activate Flood! as a Rapid Action to use a damaging Water-Type Move as if had a range of Line 4 or Close Blast 2 instead of its usual range.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,7 +52,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Water)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Water)",
@@ -59,7 +62,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "flood"
+    "replacesSlug": "flood",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -67,7 +72,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Water as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "folder": "XcQUaI99fZwCqY8z",

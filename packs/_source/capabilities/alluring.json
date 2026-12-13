@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon who are Alluring smell very pleasant. Once per day, they may act as if they were a Bait Item. If a Pokémon learns the Move Sweet Scent and does not have the Alluring Capability, they gain the Alluring Capability.",
+    "effect": "Pokémon who are Alluring smell very pleasant. Once per day, they may act as if they were a @UUID[Compendium.ptu.items.Item.hTnlXJmwPgdbDWXL]{Bait} Item. If a Pokémon learns the Move @UUID[Compendium.ptu.moves.Item.nJhqaS0PzJJ7w1pS]{Sweet Scent} and does not have the Alluring Capability, they gain the Alluring Capability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,8 +27,8 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "daily",
+      "max": 1,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -50,16 +51,23 @@
       "bind": false
     },
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false
   },
   "_id": "kxQazrYjhK3WLEXG",
   "effects": [],
-  "folder": null,
   "sort": 8900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",
