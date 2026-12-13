@@ -2,9 +2,51 @@
   "name": "Shared Strengths Rank 1",
   "system": {
     "origin": "",
-    "effect": "You gain access to your Legendary Form’s Abilities while in your Avatar form.",
+    "effect": "Effect: You gain access to your Legendary Form’s Abilities while in your Avatar form.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "allowedDrops": null,
+        "flag": "sharedstrengths1",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.sharedstrengths1}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": 20
+      }
+    ],
     "enabled": true,
     "slug": "shared-strengths-rank-1",
     "schema": {
@@ -63,7 +105,8 @@
     "automation": [],
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -74,7 +117,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Pokemon Form Level 20",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -90,5 +133,6 @@
     "exportSource": null
   },
   "sort": 43700000,
-  "_id": "dCyNLCURRVelzaFn"
+  "_id": "dCyNLCURRVelzaFn",
+  "folder": null
 }
