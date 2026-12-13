@@ -38,6 +38,14 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Allowed Weather effects to be applied via the Apply Effect rule element
+- [Automated AP Use/Binding/Draining](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/911)
+- [Added Mass Apply Effect rule element type](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/866)
+- Improved Hyper Mode/Hardened Heart condition automation
+- [Automated the Seeded condition](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/977)
+- [Made skill edge requirements variable per-advancement track](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/985)
+- Added Recipe item type, for keeping track of crafting recipes
+- Added automatic Critical Capture catching bonus
 - Added Maneuver toggle in token panel
 - Fixed some issues with unlinked tokens + damage application
 - Added a "no level cap" option for Pokémon level progression, which sets the cap to 100.
