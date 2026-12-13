@@ -19,24 +19,27 @@
         "choices": [
           {
             "value": "Compendium.ptu.abilities.Item.rTE4w4C9aplyiUtk",
+            "label": "Windveiled",
             "predicate": {
               "not": "ability:windveiled"
             }
           },
           {
             "value": "Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK",
+            "label": "Wind Rider",
             "predicate": {
               "not": "ability:wind-rider"
             }
           }
         ],
-        "adjustName": false
+        "adjustName": false,
+        "flag": "forceofwinds"
       },
       {
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "{item|flags.ptu.rulesSelections.forceOfWindsCR}"
+        "uuid": "{item|flags.ptu.rulesSelections.forceofwinds}"
       }
     ],
     "enabled": true,
@@ -72,7 +75,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -94,7 +98,9 @@
     "class": "Wind Runner",
     "name": "Gale Speed [CR]",
     "contentSet": "class-rework",
-    "replacesSlug": "force-of-winds"
+    "replacesSlug": "force-of-winds",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -107,7 +113,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
