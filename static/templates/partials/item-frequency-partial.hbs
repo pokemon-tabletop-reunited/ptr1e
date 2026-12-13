@@ -81,7 +81,11 @@
     <label for="system.ap.cost">{{localize "ITEM.AP"}}</label>
     <input class="ml-1 mr-1" name="system.ap.cost" type="number" value="{{item.system.ap.cost}}" placeholder="0" min="0" {{#if editLocked}}disabled{{/if}}/>
     {{#if item.system.ap.cost}}
-    <input type="checkbox" name="system.ap.bind" {{checked item.system.ap.bind}} {{#if editLocked}}disabled{{/if}}/><label class="unit">{{localize "ITEM.APBind"}}</label>
+    <select name="system.ap.type" {{#if editLocked}}disabled{{/if}}>
+        <option value="use" {{#if (is item.system.ap.type "use")}}selected{{/if}}>{{localize "ITEM.APType.Use"}}</option>
+        <option value="bind" {{#if (is item.system.ap.type "bind")}}selected{{/if}}>{{localize "ITEM.APType.Bind"}}</option>
+        <option value="drain" {{#if (is item.system.ap.type "drain")}}selected{{/if}}>{{localize "ITEM.APType.Drain"}}</option>
+    </select>
     {{/if}}
 </div>
 {{/if}}

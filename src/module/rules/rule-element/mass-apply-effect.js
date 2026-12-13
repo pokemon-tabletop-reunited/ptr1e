@@ -78,7 +78,6 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
         for (const sourceToken of sourceTokens) {
             for (const targetToken of targetTokens) {
                 const dist = sourceToken.document.distanceTo(targetToken.document, { burst: true });
-                console.log({targetToken, dist});
                 if (!isNaN(dist) && dist < range) return true;
             }
         }

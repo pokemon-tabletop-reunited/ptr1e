@@ -39,7 +39,8 @@ function _registerPTUHelpers() {
             const apString = (()=>{
                 if (!ap || !ap?.cost) return "";
                 let apString = `${ap.cost} AP`;
-                if (ap.bind) apString = "Bind " + apString;
+                if (ap.type === "bind") apString = "Bind " + apString;
+                else if (ap.type === "drain") apString = "Drain " + apString;
                 return apString;
             })();
             const freqModString = (()=>{
