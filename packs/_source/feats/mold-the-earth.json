@@ -2,7 +2,7 @@
   "name": "Mold the Earth",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon with the Groundshaper Capability uses a Ground-Type Move\nEffect: Your Pokémon may use the Groundshaper Capability as a Free Action. When used this way, Groundshaper creates Spike Hazards in each square turned into Rough or Slow Terrain. If you wish, instead of Groundshaper’s normal range, you may choose to affect the square targeted by the attack and all cardinally adjacent squares. If the triggering Move is a Burst, Blast, Line, or Cone, you may choose to affect all squares in the targeted area instead.",
+    "effect": "Trigger: Your Pokémon with the @UUID[Compendium.ptu.capabilities.Item.gneJRPErFFv5Kz3g]{Groundshaper} Capability uses a Ground-Type Move\nEffect: Your Pokémon may use the Groundshaper Capability as a Free Action. When used this way, Groundshaper creates @UUID[Compendium.ptu.moves.Item.nJnfeqvu1znRWtOl]{Spike} Hazards in each square turned into Rough or Slow Terrain. If you wish, instead of Groundshaper’s normal range, you may choose to affect the square targeted by the attack and all cardinally adjacent squares. If the triggering Move is a Burst, Blast, Line, or Cone, you may choose to affect all squares in the targeted area instead.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,7 +50,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Ground)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Ground)",
@@ -57,7 +60,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Ground as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
@@ -81,7 +89,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 66900000,
   "_id": "yYweYFovssH01ZQJ"
 }
