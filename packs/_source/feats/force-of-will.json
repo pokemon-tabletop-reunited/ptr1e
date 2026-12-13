@@ -2,7 +2,7 @@
   "name": "Force of Will",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon uses a Psychic-Type Status Move with a range of Blessing, Field, Hazard, or Self.\nEffect: Your Pokémon may immediately use another Psychic-Type Status Move from its Move List with a range of Blessing, Field, Hazard, or Self.",
+    "effect": "Trigger: Your Pokémon uses a Psychic-Type Status Move with a range of Blessing, Field, Hazard, or Self.\nEffect: Your Pokémon may immediately use another Psychic-Type Status Move from its Move List with a range of Blessing, Field, Hazard, or Self.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,7 +61,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -71,7 +74,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Psionic Sponge, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
@@ -84,7 +90,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 10300000,
   "_id": "9WXiGBG03PCMZv3M"
 }

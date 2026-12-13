@@ -2,7 +2,7 @@
   "name": "Corrosive Blight",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon hits a foe with a Poison-Type Attack\nEffect: The target gains the Blight Condition. Blighted targets lose a Tick of Hit Points upon being hit by any attack, and can be cured with a Save of 15+ or methods that cure Poison. In Acid Rain Weathers, Blighted creatures are also Blinded and the Save to cure Blight is instead 17+.",
+    "effect": "Trigger: Your Pokémon hits a foe with a Poison-Type Attack\nEffect: The target gains the Blight Condition. Blighted targets lose a Tick of Hit Points upon being hit by any attack, and can be cured with a Save of 15+ or methods that cure @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poison}. In Acid Rain Weathers, Blighted creatures are also @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} and the Save to cure Blight is instead 17+.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "corrosive-blight"
+    "replacesSlug": "corrosive-blight",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Potent Venom, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "E8wJQDEhEHa6JamL",

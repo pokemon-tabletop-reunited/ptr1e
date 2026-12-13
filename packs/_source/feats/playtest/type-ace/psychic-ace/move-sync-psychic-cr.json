@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon.\nEffect: Pick a Move in the target’s Move List. The picked move is now permanently Psychic Type, and may have different effects. See the @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.kU0R3FuHkZagi7Un] section for more information and suggestions.",
+    "effect": "Target: Your Pokémon\nEffect: Pick a Move in the target’s Move List. The picked move is now permanently Psychic Type, and may have different effects. See the @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.kU0R3FuHkZagi7Un] section for more information and suggestions.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,13 +63,14 @@
     "class": "Type Ace (Psychic)",
     "contentSet": "class-rework",
     "replacesSlug": "move-sync-psychic",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "no-automation-needed",
       "devNote": ""
     }
   },

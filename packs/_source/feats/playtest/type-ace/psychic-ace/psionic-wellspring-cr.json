@@ -6,12 +6,12 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Psychic-Type Pokémon.\nEffect: The target loses 2 Tutor Points, and gains the Cluster Mind Ability.",
+    "effect": "Target: Your Psychic-Type Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot, and gains the @UUID[Compendium.ptu.abilities.Item.f8tIfjUCzGkIOah4]{Cluster Mind} Ability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "psionic-wellspring-cr",
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
       "version": 0.119,
@@ -32,7 +32,7 @@
     "keywords": [
       "Branch",
       "Playtest",
-      "CR"
+      "Class Rework"
     ],
     "frequency": {
       "type": "at-will",
@@ -44,7 +44,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -59,11 +60,12 @@
     },
     "leagueLegal": false,
     "prerequisites": [
-      "Type Ace (Psychic) [CR]"
+      "Type Ace (Psychic)"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Psychic)"
+    "class": "Type Ace (Psychic)",
+    "repeatable": false
   },
   "effects": [],
   "flags": {

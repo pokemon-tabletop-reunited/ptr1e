@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user’s Moves treat immunity against Normal and Fighting-Type Moves as neutral.",
+    "effect": "Ghost Types are not immune to the user's Normal and Fighting-Type Moves, dealing Neutral damage instead. Effectiveness modifiers from additional Types still apply.",
     "snippet": "",
     "rules": [
       {
@@ -60,7 +60,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",

@@ -2,7 +2,7 @@
   "name": "Extra Ordinary",
   "system": {
     "origin": "",
-    "effect": "Target: Your Normal-Type Pokémon with Last Chance or Normal Strategist\nEffect: Your Pokémon gains the Last Chance or Normal Strategist Ability, whichever one they do not already have. Extra Ordinary can target a Pokémon only once.\n\n@Embed[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b] @Embed[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]",
+    "effect": "Target: Your Normal-Type Pokémon with @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b]{Last Chance (Normal)} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Normal)}\nEffect: Your Pokémon gains the Last Chance or Type Strategist Ability, whichever one they do not already have. Extra Ordinary can target a Pokémon only once.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,7 +52,9 @@
       "cost": 0,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Normal)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Normal)",
@@ -59,7 +62,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "extra-ordinary"
+    "replacesSlug": "extra-ordinary",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -67,7 +72,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Normal as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "folder": "WVBFF3ZyFObbFqhH",

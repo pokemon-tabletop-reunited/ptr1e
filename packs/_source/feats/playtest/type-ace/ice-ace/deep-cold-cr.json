@@ -2,7 +2,7 @@
   "name": "Deep Cold",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon inflicts Frozen on a creature.\nEffect: The Frozen creature, and has their Attack, Defense, Special Attack, Special Defense, and Speed Combat Stages lowered by 1 each. A foe may be affected by Deep Cold only once per Scene.",
+    "effect": "Trigger: Your Pokémon inflicts @UUID[Compendium.ptu.effects.Item.7F4dkJoDuD7wNcEK]{Frozen} on a creature\nEffect: The Frozen creature has their Attack, Defense, Special Attack, Special Defense, and Speed Combat Stages lowered by 1 each. A foe may be affected by Deep Cold only once per Scene.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -18,7 +18,7 @@
         }
       }
     },
-    "referenceEffect": "",
+    "referenceEffect": "Compendium.ptu.effects.Item.B6CI1YvWd0WJ1CEi",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "deep-cold"
+    "replacesSlug": "deep-cold",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Glacial Ice, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "WFnk0S5IBTgc21Ft",

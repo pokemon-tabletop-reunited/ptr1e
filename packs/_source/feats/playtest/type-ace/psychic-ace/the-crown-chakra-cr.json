@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Your Psychic Type Pokémon's Psychic-Type Moves can hit and affect Dark-Type targets, and the target can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effects from those.\n\n@UUID[Compendium.ptu.capabilities.Item.ToLo2O89su4dpqHQ]",
+    "effect": "Effect: Your Psychic Type Pokémon's Psychic-Type Moves can hit and affect Dark-Type targets (effectiveness modifiers from additional Types still apply), and the target can see through the @UUID[Compendium.ptu.abilities.Item.hm6xNix5GQLmHa2r]{Illusion} Ability, Moves with the @CompSearch[Moves keywords=Illusion]{Illusion} keyword, and effect created by the @UUID[Compendium.ptu.capabilities.Item.fzzVyOiDHNP0Aiuf]{Illusionist} Capability, ignoring all effects from those.\n\n@UUID[Compendium.ptu.capabilities.Item.ToLo2O89su4dpqHQ]",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -21,7 +21,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.SfaUAdwU628l0iUp",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -63,7 +64,8 @@
     "class": "Type Ace (Psychic)",
     "contentSet": "class-rework",
     "replacesSlug": "the-crown-chakra",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {

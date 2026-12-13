@@ -37,7 +37,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -50,7 +51,9 @@
       "cost": 2,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Ghost)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Ghost)",
@@ -58,7 +61,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "type-refresh-ghost"
+    "replacesSlug": "type-refresh-ghost",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -66,7 +71,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "folder": "QoPoCi8w8GC1CwOW",

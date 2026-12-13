@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Rock-Type Pokémon.\nEffect: The target loses 2 Tutor Points, and gains the Heavy Metal Ability.\n@Embed[Compendium.ptu.abilities.Item.af9Spqi2HBsMlq5r]",
+    "effect": "Target: Your Rock-Type Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Point, and gains the @UUID[Compendium.ptu.abilities.Item.af9Spqi2HBsMlq5r]{Heavy Metal} Ability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -61,12 +62,16 @@
     "free": false,
     "class": "Type Ace (Rock)",
     "contentSet": "class-rework",
-    "replacesSlug": "bedrock-foundation"
+    "replacesSlug": "bedrock-foundation",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "gRZN13ouEf5JC0PY",
