@@ -286,7 +286,7 @@ class PTUTokenDocument extends TokenDocument {
     distanceTo(targetToken, options) {
         const gridSize = game.canvas.grid.size;
         // let's just use x, y, and elevation directly
-        const dist = Math.sqrt(Math.pow(this.x - targetToken.x, 2) + Math.pow(this.y - targetToken.y, 2) + Math.pow(((this.elevation ?? 0) - (targetToken.elevation ?? 0)) * gridSize, 2));
+        const dist = Math.sqrt(Math.pow(this._source.x - targetToken._source.x, 2) + Math.pow(this._source.y - targetToken._source.y, 2) + Math.pow(((this._source.elevation ?? 0) - (targetToken._source.elevation ?? 0)) * gridSize, 2));
         const radii = (Math.max(this.width / 2, this.height / 2) + Math.max(targetToken.width / 2, targetToken.height / 2)) * gridSize;
         return Math.max(( dist - radii ) / gridSize, 0);
     }
