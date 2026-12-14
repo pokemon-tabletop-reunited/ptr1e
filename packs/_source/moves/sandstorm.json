@@ -7,7 +7,18 @@
     "origin": "",
     "effect": "The weather changes to a Sandstorm for 5 rounds. While it is Sandstorming, all non-Ground, Rock, or Steel Type Pokémon lose a Tick of Hit Points at the beginning of their turn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.pw8n9xAbsIOZwn5o",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "all"
+      }
+    ],
     "enabled": true,
     "slug": "sandstorm",
     "contentSet": "",
@@ -85,7 +96,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "requires-system-changes",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null,
       "showInTokenPanel": true
@@ -96,7 +107,7 @@
     "systemVersion": "4.4.3.61",
     "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1797210812323,
+    "modifiedTime": 1797219400034,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

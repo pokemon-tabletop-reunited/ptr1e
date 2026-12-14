@@ -7,7 +7,18 @@
     "origin": "",
     "effect": "The weather changes to Hail for 5 rounds. While it is Hailing, all non-Ice Type Pokemon lose a Tick of Hit Points at the beginning of their turn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.eMb1c1n8jgqQ0KxW",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "hail",
     "contentSet": "",
@@ -86,7 +97,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "requires-system-changes",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null
     }
@@ -96,7 +107,7 @@
     "systemVersion": "4.4.3.61",
     "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1797210814203,
+    "modifiedTime": 1797219205764,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

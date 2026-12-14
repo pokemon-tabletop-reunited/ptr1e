@@ -1,0 +1,85 @@
+{
+  "folder": "qTpnO40ECElzVbUP",
+  "name": "Effect: Hail",
+  "type": "effect",
+  "_id": "eMb1c1n8jgqQ0KxW",
+  "img": "systems/ptu/static/css/images/icons/effect_weather_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "While it is Hailing, all non-Ice Type Pokemon lose a Tick of Hit Points at the beginning of their turn.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "predicate": {
+          "and": [
+            {
+              "not": "self:type:ice"
+            }
+          ]
+        },
+        "trigger": "onTurnStart",
+        "mode": "subtract",
+        "path": "system.health.value",
+        "value": "",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-hail",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797219128654,
+    "modifiedTime": 1797219524507,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}
