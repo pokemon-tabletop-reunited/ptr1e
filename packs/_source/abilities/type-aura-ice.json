@@ -6,7 +6,21 @@
     "origin": "",
     "effect": "The user and all allies within 3 meters gain a +5 Bonus to Damage Rolls with Ice-Type Moves.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": {
+          "and": [
+            "self:alliance:{actor|system.alliance}"
+          ]
+        },
+        "mode": "emanation",
+        "range": 3,
+        "uuid": "Compendium.ptu.effects.Item.IRVrH5iNku2MUMcc",
+        "includeSelf": true
+      }
+    ],
     "enabled": true,
     "slug": "type-aura-ice",
     "contentSet": "",
@@ -67,13 +81,19 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1692968394056,
-    "modifiedTime": 1797210808855,
+    "modifiedTime": 1797271961875,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

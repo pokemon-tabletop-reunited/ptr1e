@@ -6,7 +6,21 @@
     "origin": "",
     "effect": "The user and all allies within 3 meters gain a +5 Bonus to Damage Rolls with Grass-Type Moves.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": {
+          "and": [
+            "self:alliance:{actor|system.alliance}"
+          ]
+        },
+        "includeSelf": true,
+        "mode": "emanation",
+        "uuid": "Compendium.ptu.effects.Item.YT7mT9klCrzON6Hn",
+        "range": 3
+      }
+    ],
     "enabled": true,
     "slug": "type-aura-grass",
     "contentSet": "",
@@ -65,13 +79,19 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1692968394056,
-    "modifiedTime": 1797210810500,
+    "modifiedTime": 1797272209695,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

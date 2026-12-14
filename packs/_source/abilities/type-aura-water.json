@@ -6,7 +6,21 @@
     "origin": "",
     "effect": "The user and all allies within 3 meters gain a +5 Bonus to Damage Rolls with Water-Type Moves.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": {
+          "and": [
+            "self:alliance:{actor|system.alliance}"
+          ]
+        },
+        "mode": "emanation",
+        "uuid": "Compendium.ptu.effects.Item.7Xvdlzozy9DacaJO",
+        "range": 3,
+        "includeSelf": true
+      }
+    ],
     "enabled": true,
     "slug": "type-aura-water",
     "contentSet": "",
@@ -67,15 +81,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1692968394056,
-    "modifiedTime": 1797210809399,
+    "modifiedTime": 1797272159186,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -6,7 +6,21 @@
     "origin": "",
     "effect": "The user and all allies within 3 meters gain a +5 Bonus to Damage Rolls with Fairy-Type Moves.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": {
+          "and": [
+            "self:alliance:{actor|system.alliance}"
+          ]
+        },
+        "mode": "emanation",
+        "range": 3,
+        "uuid": "Compendium.ptu.effects.Item.Srla7jG7VjnC84xn",
+        "includeSelf": true
+      }
+    ],
     "enabled": true,
     "slug": "type-aura-fairy",
     "contentSet": "",
@@ -66,15 +80,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1692968394056,
-    "modifiedTime": 1797210809655,
+    "modifiedTime": 1797272077846,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
