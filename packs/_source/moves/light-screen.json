@@ -6,7 +6,18 @@
     "origin": "",
     "effect": "Any user affected by Light Screen may activate it when receiving Special Damage to resist the Damage one step. Light Screen may be activated 2 times, and then disappears.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.lHbOTVKuG3cpleBW",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "allies"
+      }
+    ],
     "enabled": true,
     "slug": "light-screen",
     "contentSet": "",
@@ -95,7 +106,7 @@
     "systemVersion": "4.4.3.61",
     "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1797210815037,
+    "modifiedTime": 1797222058529,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

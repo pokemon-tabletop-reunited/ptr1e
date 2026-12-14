@@ -46,7 +46,7 @@ export const RenderChatMessage = {
 
                     const hasEffects = domains.some(domain => {
                         const entry = originActor.synthetics.applyEffects[domain];
-                        return (entry?.target?.length > 0) || (entry?.origin?.length > 0);
+                        return (entry?.target?.length > 0) || (entry?.origin?.length > 0) || (entry?.allies?.length > 0) || (entry?.enemies?.length > 0) || (entry?.all?.length > 0);
                     });
 
                     if (hasEffects) $applyButton.show();

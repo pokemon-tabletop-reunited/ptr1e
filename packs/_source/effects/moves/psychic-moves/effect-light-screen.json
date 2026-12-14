@@ -1,0 +1,78 @@
+{
+  "name": "Effect: Light Screen",
+  "type": "effect",
+  "_id": "lHbOTVKuG3cpleBW",
+  "img": "systems/ptu/static/css/images/icons/effect_buff_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Any ally affected by Light Screen may activate it when receiving Special Damage to resist the Damage one step. Light Screen may be activated 2 times, and then disappears.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "Reminder",
+        "predicate": [],
+        "selectors": "special-attack",
+        "message": "{actor|name} can resist the damage of this attack by one step!",
+        "frequency": "always",
+        "affects": "target"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-light-screen",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Blessing"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "SZNYZczlGhPPYLhI",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "requires-system-changes",
+      "devNote": "I've got an idea for this, but I need to add a way for players to store and share data -Dylan",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797221667547,
+    "modifiedTime": 1797223658635,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0
+}
