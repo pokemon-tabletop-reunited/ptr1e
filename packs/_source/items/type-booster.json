@@ -93,14 +93,16 @@
     ],
     "enabled": true,
     "slug": "type-booster",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:42.044Z",
+        "datetime": "2026-12-14T01:13:31.323Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -137,8 +139,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "1800",
@@ -147,10 +151,7 @@
     "container": false,
     "automation": [],
     "name": "Type Booster",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "useCount": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
@@ -164,10 +165,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368786291,
-    "modifiedTime": 1778200842056,
+    "modifiedTime": 1797210811453,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
@@ -182,5 +183,6 @@
     "default": 0
   },
   "_id": "iE24HRf5UlABgjhy",
-  "sort": 400000
+  "sort": 400000,
+  "folder": null
 }

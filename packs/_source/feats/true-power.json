@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "true-power",
+    "contentSet": "blessed-and-damned",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.766Z",
+        "datetime": "2026-12-14T01:13:31.996Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -49,21 +51,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Shared Strengths Rank 2",
       "Pokemon Form Level 40"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "True Power",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "blessed-and-damned",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -81,14 +83,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368078945,
-    "modifiedTime": 1778200829837,
+    "modifiedTime": 1797210812238,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 25300000,
-  "_id": "MyrMVydPrMB3UeJ0"
+  "_id": "MyrMVydPrMB3UeJ0",
+  "folder": null
 }

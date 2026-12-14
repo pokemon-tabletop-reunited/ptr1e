@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "charcoal",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:41.117Z",
+        "datetime": "2026-12-14T01:13:28.014Z",
         "version": {
-          "schema": 0.114,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -61,8 +63,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "1800",
@@ -71,10 +75,7 @@
     "container": false,
     "automation": [],
     "name": "Charcoal",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "useCount": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/images/item_icons/Dream_Charcoal_Sprite.png",
@@ -93,11 +94,11 @@
   "_id": "7DyUOQnYFrs93o0E",
   "sort": 0,
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710773503174,
-    "modifiedTime": 1778200841159,
+    "modifiedTime": 1797210808139,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

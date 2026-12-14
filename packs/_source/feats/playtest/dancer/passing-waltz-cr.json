@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "passing-waltz-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "passing-waltz",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.850Z",
+        "datetime": "2026-12-14T01:13:35.213Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -60,19 +62,19 @@
     },
     "ap": {
       "cost": 1,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Dance Practice",
       "Master Acrobatics or Athletics or Charm"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Dancer",
-    "name": "Passing Waltz [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "passing-waltz",
-    "leagueLegal": false
+    "name": "Passing Waltz [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -92,10 +94,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830876,
+    "modifiedTime": 1797210815362,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

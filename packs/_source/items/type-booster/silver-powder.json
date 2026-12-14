@@ -19,14 +19,16 @@
     ],
     "enabled": true,
     "slug": "silver-powder",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:42.108Z",
+        "datetime": "2026-12-14T01:13:31.599Z",
         "version": {
-          "schema": 0.114,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -63,8 +65,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "1800",
@@ -73,10 +77,7 @@
     "container": false,
     "automation": [],
     "name": "Silver Powder",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "useCount": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/images/item_icons/Dream_Silver_Powder_Sprite.png",
@@ -95,11 +96,11 @@
   "_id": "mSDoRkF5Rnt83jct",
   "sort": 0,
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710773503174,
-    "modifiedTime": 1778200842152,
+    "modifiedTime": 1797210811748,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

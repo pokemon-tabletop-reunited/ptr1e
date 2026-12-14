@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "quick-gymnastics-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "quick-gymnastics",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.475Z",
+        "datetime": "2026-12-14T01:13:36.475Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -60,21 +62,20 @@
     },
     "ap": {
       "cost": 1,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Tumbler"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Tumbler",
     "automation": [],
     "name": "Quick Gymnastics",
-    "useCount": 0,
-    "contentSet": "class-rework",
-    "replacesSlug": "quick-gymnastics",
-    "leagueLegal": false,
-    "repeatable": false
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -91,11 +92,11 @@
     }
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1706116152349,
-    "modifiedTime": 1778200831544,
+    "modifiedTime": 1797210816596,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

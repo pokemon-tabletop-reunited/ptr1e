@@ -155,14 +155,16 @@
     ],
     "enabled": true,
     "slug": "street-brawler-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "street-brawler-rank-2",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.598Z",
+        "datetime": "2026-12-14T01:13:34.162Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -199,19 +201,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Two of Athletics or Acrobatics or Stealth at Expert"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Rogue",
-    "name": "Street Brawler [CR]Rank 2 [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "street-brawler-rank-2",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Street Brawler [CR]Rank 2 [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -230,10 +231,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830629,
+    "modifiedTime": 1797210814335,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

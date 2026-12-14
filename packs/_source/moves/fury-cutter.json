@@ -30,8 +30,15 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.11,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.343Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -72,7 +79,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "type": "Bug",
@@ -84,8 +92,8 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": [],
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "effects": [],
   "flags": {
@@ -105,17 +113,18 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.367",
-    "systemId": null,
-    "systemVersion": null,
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null,
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781589,
+    "modifiedTime": 1797210807875,
+    "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 0,
   "ownership": {
     "default": 0
-  }
+  },
+  "folder": null
 }

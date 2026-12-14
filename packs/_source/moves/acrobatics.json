@@ -9,14 +9,16 @@
     "rules": [],
     "enabled": true,
     "slug": "acrobatics",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:24.486Z",
+        "datetime": "2026-12-14T01:13:31.715Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -59,8 +61,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Flying",
     "category": "Physical",
     "damageBase": "6",
@@ -70,11 +74,8 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "_id": "VsFJounIwoSOu8g4",
   "effects": [],
@@ -89,12 +90,13 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1778200824529,
+    "modifiedTime": 1797210811965,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

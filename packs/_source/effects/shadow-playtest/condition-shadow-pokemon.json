@@ -79,9 +79,18 @@
     ],
     "enabled": true,
     "slug": "condition-shadow-pokemon",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.985Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -106,11 +115,11 @@
     },
     "overrides": [],
     "persistent": {
+      "formula": "",
+      "type": "save",
       "dc": 5,
       "decrease": false,
-      "type": "save",
-      "saveEnds": false,
-      "formula": ""
+      "saveEnds": false
     },
     "level": {
       "value": 1
@@ -124,9 +133,7 @@
       "show": true
     },
     "badge": null,
-    "context": null,
-    "contentSet": "",
-    "replacesSlug": ""
+    "context": null
   },
   "effects": [],
   "folder": "dDpOEXjREUS6rAWH",
@@ -135,10 +142,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699753663348,
-    "modifiedTime": 1710763532578,
+    "modifiedTime": 1797210808078,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
@@ -150,5 +157,6 @@
     }
   },
   "_id": "80KB09PboWA3jxOK",
-  "sort": 200000
+  "sort": 200000,
+  "flags": {}
 }

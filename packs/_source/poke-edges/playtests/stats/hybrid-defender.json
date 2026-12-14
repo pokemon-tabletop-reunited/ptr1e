@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "hybrid-defender",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:41:01.473Z",
+        "datetime": "2026-12-14T01:13:24.323Z",
         "version": {
-          "schema": 0.112,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -37,7 +39,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -48,16 +51,16 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Do not have Hybrid Attacker"
     ],
     "cost": 0,
-    "category": "",
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "tutorSlotCost": 0,
+    "category": ""
   },
   "effects": [],
   "ownership": {
@@ -71,11 +74,11 @@
     }
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1706453263165,
-    "modifiedTime": 1778200861487,
+    "modifiedTime": 1797210805253,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

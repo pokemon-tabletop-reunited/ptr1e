@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "stat-embodiment-special-attack-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "stat-embodiment-special-attack",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.293Z",
+        "datetime": "2026-12-14T01:13:33.190Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,19 +55,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "4 Stat Ace Features",
       "Master Command or Focus"
     ],
     "notes": "",
     "free": false,
-    "class": "Stat Ace (Special Attack)",
-    "contentSet": "class-rework",
-    "replacesSlug": "stat-embodiment-special-attack",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Stat Ace (Special Attack)"
   },
   "effects": [],
   "flags": {
@@ -81,11 +82,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710766845014,
-    "modifiedTime": 1778200830363,
+    "modifiedTime": 1797210813457,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

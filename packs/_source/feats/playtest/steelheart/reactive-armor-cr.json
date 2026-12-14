@@ -24,13 +24,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:35.393Z",
+        "datetime": "2026-12-14T01:13:29.668Z",
         "version": {
-          "schema": null,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -66,7 +66,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
@@ -75,9 +76,9 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Steelheart",
-    "name": "Reactive Armour [CR]",
-    "repeatable": false
+    "name": "Reactive Armour [CR]"
   },
   "effects": [],
   "flags": {
@@ -87,5 +88,19 @@
       "automationStatus": "needs-automation",
       "devNote": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210783128,
+    "modifiedTime": 1797210809806,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

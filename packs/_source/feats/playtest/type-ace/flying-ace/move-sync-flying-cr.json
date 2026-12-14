@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "move-sync-flying-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "move-sync-flying",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.522Z",
+        "datetime": "2026-12-14T01:13:33.830Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,18 +55,17 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "3 Type Ace (Flying) Features"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Flying)",
-    "contentSet": "class-rework",
-    "replacesSlug": "move-sync-flying",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Type Ace (Flying)"
   },
   "effects": [],
   "flags": {
@@ -80,11 +81,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767054040,
-    "modifiedTime": 1778200830555,
+    "modifiedTime": 1797210813993,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

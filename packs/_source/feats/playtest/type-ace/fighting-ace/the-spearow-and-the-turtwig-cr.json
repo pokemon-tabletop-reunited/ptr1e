@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "the-spearow-and-the-turtwig-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "the-spearow-and-the-turtwig",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.127Z",
+        "datetime": "2026-12-14T01:13:35.743Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,19 +55,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Bend Like Reeds",
       "Expert Combat or Intuition"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Fighting)",
-    "contentSet": "class-rework",
-    "replacesSlug": "the-spearow-and-the-turtwig",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Type Ace (Fighting)"
   },
   "effects": [],
   "flags": {
@@ -81,11 +82,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767018129,
-    "modifiedTime": 1778200831195,
+    "modifiedTime": 1797210815863,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

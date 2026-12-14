@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "poke-ball-crafter",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.764Z",
+        "datetime": "2026-12-14T01:13:31.995Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -46,8 +48,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Basic Balls",
       "Poké Ball Repair",
@@ -55,14 +59,11 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Poke Ball Crafter",
     "automation": [],
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -80,10 +81,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079326,
-    "modifiedTime": 1778200829837,
+    "modifiedTime": 1797210812236,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

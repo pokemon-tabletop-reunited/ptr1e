@@ -8,14 +8,16 @@
     "rules": [],
     "enabled": true,
     "slug": "brightest-flame-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "brightest-flame",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.446Z",
+        "datetime": "2026-12-14T01:13:33.542Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -51,19 +53,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Type Ace (Fire)"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Fire)",
-    "category": "",
-    "contentSet": "class-rework",
-    "replacesSlug": "brightest-flame",
-    "leagueLegal": false,
-    "repeatable": false
+    "category": ""
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "effects": [],
@@ -81,11 +82,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767036465,
-    "modifiedTime": 1778200830478,
+    "modifiedTime": 1797210813659,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

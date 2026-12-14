@@ -10,13 +10,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:41.230Z",
+        "datetime": "2026-12-14T01:13:29.930Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,8 +50,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "",
@@ -59,8 +62,7 @@
     "container": false,
     "automation": [],
     "name": "Malamarite",
-    "useCount": 0,
-    "leagueLegal": false
+    "useCount": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/images/item_icons/malamarite.webp",
@@ -76,16 +78,17 @@
   "_stats": {
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.32",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1781745680016,
-    "modifiedTime": 1781745680016,
+    "modifiedTime": 1797210810122,
     "lastModifiedBy": "ptubuilder000000"
   },
   "folder": "3aYHO5npuCcYqxoX",
   "ownership": {
     "default": 0
   },
-  "_id": "TcG0z2gyNlkfw9cD"
+  "_id": "TcG0z2gyNlkfw9cD",
+  "sort": 0
 }

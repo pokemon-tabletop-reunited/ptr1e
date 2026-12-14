@@ -35,14 +35,16 @@
     ],
     "enabled": true,
     "slug": "miasmas-call-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "miasmas-call",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.764Z",
+        "datetime": "2026-12-14T01:13:31.995Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -78,20 +80,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Vile Body",
       "Expert Stealth or Guile"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Miasmic",
-    "name": "Miasma’s Call [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "miasmas-call",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Miasma’s Call [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -111,10 +112,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200829837,
+    "modifiedTime": 1797210812235,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

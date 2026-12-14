@@ -114,14 +114,16 @@
     ],
     "enabled": true,
     "slug": "heart-of-darkness-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "heart-of-darkness",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.650Z",
+        "datetime": "2026-12-14T01:13:36.476Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -157,20 +159,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Sharpen Shadows",
       "Master Guile or Stealth"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Shade Caller",
-    "name": "Heart of Darkness [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "heart-of-darkness",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Heart of Darkness [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -190,10 +191,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200831721,
+    "modifiedTime": 1797210816598,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

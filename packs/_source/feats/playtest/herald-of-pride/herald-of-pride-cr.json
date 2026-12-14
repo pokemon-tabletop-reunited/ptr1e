@@ -30,8 +30,15 @@
     "contentSet": "class-rework",
     "replacesSlug": "herald-of-pride",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.877Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "Compendium.ptu.effects.Item.xxnFUnD1nGthmJj3",
     "source": {
@@ -68,7 +75,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
@@ -77,9 +85,9 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Herald of Pride",
-    "name": "Herald of Pride [CR]",
-    "repeatable": false
+    "name": "Herald of Pride [CR]"
   },
   "folder": "lZqjsR5bQoFGXnFK",
   "effects": [],
@@ -89,5 +97,19 @@
       "automationStatus": "needs-automation",
       "devNote": "Ignorning DR doesn't appear to calculate correctly as of v4.4.3.54"
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210787261,
+    "modifiedTime": 1797210815055,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

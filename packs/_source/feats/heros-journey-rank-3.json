@@ -199,13 +199,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:34.967Z",
+        "datetime": "2026-12-14T01:13:32.503Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -228,7 +228,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -239,7 +240,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
@@ -248,6 +250,7 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Backpacker",
     "automation": [],
     "name": "Hero's Journey Rank 3",
@@ -261,5 +264,20 @@
       "automationStatus": "completed",
       "devNote": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210785546,
+    "modifiedTime": 1797210812743,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

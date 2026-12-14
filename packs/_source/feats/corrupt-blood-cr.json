@@ -30,13 +30,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:34.391Z",
+        "datetime": "2026-12-14T01:13:35.987Z",
         "version": {
-          "schema": null,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -72,7 +72,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
@@ -80,9 +81,9 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Miasmic",
-    "name": "Corrupt Blood [CR]",
-    "repeatable": false
+    "name": "Corrupt Blood [CR]"
   },
   "effects": [],
   "flags": {
@@ -91,5 +92,20 @@
       "automationStatus": "needs-automation",
       "devNote": "Can be removed in favor of Compendium.ptu.feats.Item.TVdZh7CgKI9m1FhW"
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210788187,
+    "modifiedTime": 1797210816095,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "telepath-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "telepath",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.766Z",
+        "datetime": "2026-12-14T01:13:31.996Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -62,8 +64,10 @@
     },
     "ap": {
       "cost": 2,
-      "bind": true
+      "bind": true,
+      "type": "bind"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection (Psychic)",
       "Iron Mind",
@@ -71,12 +75,9 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Telepath",
-    "name": "Telepath [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "telepath",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Telepath [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -96,10 +97,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200829837,
+    "modifiedTime": 1797210812238,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

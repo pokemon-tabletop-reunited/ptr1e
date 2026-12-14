@@ -49,14 +49,15 @@
     "enabled": true,
     "slug": "branded",
     "contentSet": "blessed-and-damned",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.627Z",
+        "datetime": "2026-12-14T01:13:28.519Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -91,19 +92,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "GM Permission"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Branded",
     "name": "Branded",
     "useCount": 0,
-    "automation": [],
-    "replacesSlug": "",
-    "leagueLegal": false
+    "automation": []
   },
   "type": "feat",
   "img": "systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -121,10 +123,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.23",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079207,
-    "modifiedTime": 1778665123471,
+    "modifiedTime": 1797210808841,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

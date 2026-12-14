@@ -20,9 +20,18 @@
     ],
     "enabled": true,
     "slug": "bubblebeam",
+    "contentSet": "homebrew",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.11,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.197Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "Compendium.ptu.effects.Item.kjC2cYH3BwlhXga6",
     "source": {
@@ -40,16 +49,30 @@
     "megaLauncher": false,
     "punkRock": false,
     "strongJaw": false,
+    "frequency": "At-Will",
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
     "type": "Water",
     "category": "Special",
     "damageBase": "7",
-    "frequency": "At-Will",
     "ac": "2",
     "range": "Range 4",
     "contestType": "Beauty - Desperation",
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
+    "tutorSlotCost": 0,
     "automation": []
   },
   "_id": "MkQLfqYsti5jwzTm",
@@ -65,10 +88,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1710782150946,
+    "modifiedTime": 1797210810439,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

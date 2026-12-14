@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/types2/GrassIC_Icon.png",
   "system": {
     "origin": "",
-    "effect": "At the beginning of each of the target's turns, Leech Seed's target loses 1/10th of their full HP. Leech Seed's user then gains HP equal to the amount the target lost. Leech Seed lasts until the target faints or is returned to a Pok\u00e9 Ball. Grass Types and targets immune to Grass Attacks are immune to Leech Seed",
+    "effect": "At the beginning of each of the target's turns, Leech Seed's target loses 1/10th of their full HP. Leech Seed's user then gains HP equal to the amount the target lost. Leech Seed lasts until the target faints or is returned to a Poké Ball. Grass Types and targets immune to Grass Attacks are immune to Leech Seed",
     "snippet": "",
     "rules": [
       {
@@ -19,14 +19,16 @@
     ],
     "enabled": true,
     "slug": "leech-seed",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:23.801Z",
+        "datetime": "2026-12-14T01:13:25.757Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -68,8 +70,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Grass",
     "category": "Status",
     "damageBase": "--",
@@ -79,11 +83,8 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "_id": "Jx4TeOVUk1DX8R45",
   "effects": [],
@@ -101,12 +102,13 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1778200823854,
+    "modifiedTime": 1797210806402,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

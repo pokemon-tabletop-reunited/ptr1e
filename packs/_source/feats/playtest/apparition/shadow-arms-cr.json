@@ -45,13 +45,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "shadow-arms",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:35.394Z",
+        "datetime": "2026-12-14T01:13:35.986Z",
         "version": {
-          "schema": null,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -76,7 +76,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -87,7 +88,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
@@ -95,6 +97,7 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Apparition",
     "name": "Shadow Arms [CR]"
   },
@@ -114,5 +117,19 @@
       "LBFormulaOverrideFlag": false,
       "ReplacementItemFlag": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210788187,
+    "modifiedTime": 1797210816093,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

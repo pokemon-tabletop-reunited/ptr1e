@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "psychic-resonance",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.599Z",
+        "datetime": "2026-12-14T01:13:34.509Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -48,22 +50,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Psionic Sponge",
       "Expert Focus or Occult Education"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Psychic)",
     "name": "Psychic Resonance",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -82,14 +83,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368081761,
-    "modifiedTime": 1778200830629,
+    "modifiedTime": 1797210814655,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 41000000,
-  "_id": "bF7k45zB11Z5H6qZ"
+  "_id": "bF7k45zB11Z5H6qZ",
+  "folder": null
 }

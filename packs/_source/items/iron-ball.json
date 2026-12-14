@@ -21,14 +21,16 @@
     ],
     "enabled": true,
     "slug": "iron-ball",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:42.005Z",
+        "datetime": "2026-12-14T01:13:31.066Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -52,7 +54,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -63,8 +66,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "900",
@@ -74,10 +79,7 @@
     "automation": [],
     "name": "Iron Ball",
     "useCount": 0,
-    "modifier": null,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "modifier": null
   },
   "type": "item",
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
@@ -94,14 +96,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368783783,
-    "modifiedTime": 1778200842020,
+    "modifiedTime": 1797210811189,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 47800000,
-  "_id": "ewGvyFGcqKkMAOS3"
+  "_id": "ewGvyFGcqKkMAOS3",
+  "folder": null
 }

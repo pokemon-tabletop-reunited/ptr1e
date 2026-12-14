@@ -20,14 +20,16 @@
     ],
     "enabled": true,
     "slug": "ravager-orders-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "ravager-orders",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:32.008Z",
+        "datetime": "2026-12-14T01:13:37.250Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -62,20 +64,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Expert Command or Intimidate"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Ravager Orders",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "ravager-orders",
-    "leagueLegal": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -90,10 +92,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079131,
-    "modifiedTime": 1778200832080,
+    "modifiedTime": 1797210817402,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

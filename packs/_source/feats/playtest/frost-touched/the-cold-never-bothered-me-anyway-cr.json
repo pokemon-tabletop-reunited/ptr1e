@@ -37,14 +37,16 @@
     ],
     "enabled": true,
     "slug": "the-cold-never-bothered-me-anyway-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "the-cold-never-bothered-me-anyway",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.599Z",
+        "datetime": "2026-12-14T01:13:34.163Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -80,19 +82,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Frost Touched"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Frost Touched",
-    "name": "The Cold Never Bothered Me Anyway [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "the-cold-never-bothered-me-anyway",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "The Cold Never Bothered Me Anyway [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -112,10 +113,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830629,
+    "modifiedTime": 1797210814337,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

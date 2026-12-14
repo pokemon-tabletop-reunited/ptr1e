@@ -18,14 +18,16 @@
     "rules": [],
     "enabled": true,
     "slug": "tempest-wp",
+    "contentSet": "weather-playtest",
+    "replacesSlug": "tempest",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:25.202Z",
+        "datetime": "2026-12-14T01:13:33.432Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -70,8 +72,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Flying",
     "category": "Special",
     "damageBase": "6",
@@ -81,13 +85,10 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
+    "tutorSlotCost": 0,
     "name": "",
     "automation": [],
-    "useCount": 0,
-    "contentSet": "weather-playtest",
-    "replacesSlug": "tempest",
-    "leagueLegal": false,
-    "tutorSlotCost": 0
+    "useCount": 0
   },
   "ownership": {
     "default": 0
@@ -96,11 +97,11 @@
   "folder": "9RUwT68fcksatpSD",
   "sort": 200000,
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.21",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1707854135403,
-    "modifiedTime": 1778568351871,
+    "modifiedTime": 1797210813507,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

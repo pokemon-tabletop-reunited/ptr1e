@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "parfumier",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.522Z",
+        "datetime": "2026-12-14T01:13:33.830Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -46,22 +48,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Fashionista",
       "One Fashionista Skill at Expert"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Fashionista",
     "name": "Parfumier",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -79,14 +80,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368078987,
-    "modifiedTime": 1778200830555,
+    "modifiedTime": 1797210813993,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 36700000,
-  "_id": "XHyFPw5lAuRv92iK"
+  "_id": "XHyFPw5lAuRv92iK",
+  "folder": null
 }

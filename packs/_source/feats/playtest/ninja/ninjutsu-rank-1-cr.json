@@ -127,14 +127,16 @@
     ],
     "enabled": true,
     "slug": "ninjutsu-rank-1-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "ninjutsu-rank-1",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.914Z",
+        "datetime": "2026-12-14T01:13:35.524Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -171,20 +173,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Poison Weapons",
       "Master Stealth"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Ninja",
-    "name": "Ninjutsu [CR]Rank 1 [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "ninjutsu-rank-1",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Ninjutsu [CR]Rank 1 [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -204,10 +205,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830936,
+    "modifiedTime": 1797210815626,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "debilitate-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "debilitate",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.128Z",
+        "datetime": "2026-12-14T01:13:35.744Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -52,22 +54,21 @@
     },
     "ap": {
       "cost": 2,
-      "bind": true
+      "bind": true,
+      "type": "bind"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Potent Venom",
       "Adept Intimidate or Stealth"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Poison)",
     "name": "Debilitate",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "debilitate",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -87,11 +88,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767150956,
-    "modifiedTime": 1778200831195,
+    "modifiedTime": 1797210815863,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

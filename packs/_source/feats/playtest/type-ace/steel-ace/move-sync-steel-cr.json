@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "move-sync-steel-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "move-sync-steel",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.933Z",
+        "datetime": "2026-12-14T01:13:29.667Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,18 +55,17 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "3 Type Ace (Steel) Features"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Steel)",
-    "contentSet": "class-rework",
-    "replacesSlug": "move-sync-steel",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Type Ace (Steel)"
   },
   "effects": [],
   "flags": {
@@ -80,11 +81,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767205181,
-    "modifiedTime": 1778200829000,
+    "modifiedTime": 1797210809805,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

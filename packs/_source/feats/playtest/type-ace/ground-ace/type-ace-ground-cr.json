@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "type-ace-ground-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-ace-ground",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.941Z",
+        "datetime": "2026-12-14T01:13:32.502Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -51,8 +53,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "All A or B options",
       "A: 2 Different Ground Type Pokémon",
@@ -63,14 +67,11 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Ground)",
     "name": "Type Ace",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "type-ace-ground",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -90,11 +91,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767103373,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210812742,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

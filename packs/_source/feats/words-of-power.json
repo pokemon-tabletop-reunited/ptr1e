@@ -32,14 +32,16 @@
     ],
     "enabled": true,
     "slug": "words-of-power",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.465Z",
+        "datetime": "2026-12-14T01:13:27.963Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -73,22 +75,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Adept Occult Education",
       "Hidden Power"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Rune Master",
     "name": "Words of Power",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -106,14 +107,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079046,
-    "modifiedTime": 1778200828533,
+    "modifiedTime": 1797210808245,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 4600000,
-  "_id": "4A0VMGV7WRG94jgn"
+  "_id": "4A0VMGV7WRG94jgn",
+  "folder": null
 }

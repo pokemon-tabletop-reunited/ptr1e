@@ -20,14 +20,16 @@
     ],
     "enabled": true,
     "slug": "one-of-the-classic-blunders-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "one-of-the-classic-blunders",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.116Z",
+        "datetime": "2026-12-14T01:13:33.190Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -64,19 +66,18 @@
     },
     "ap": {
       "cost": 1,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Provocateur",
       "Two Provocateur Skills at Adept Rank"
     ],
     "notes": "",
     "free": false,
-    "class": "Provocateur",
-    "contentSet": "class-rework",
-    "replacesSlug": "one-of-the-classic-blunders",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Provocateur"
   },
   "effects": [],
   "flags": {
@@ -92,11 +93,11 @@
   "_id": "ST1NH01lICJGG7II",
   "sort": 100000,
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710765908090,
-    "modifiedTime": 1778200830186,
+    "modifiedTime": 1797210813457,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

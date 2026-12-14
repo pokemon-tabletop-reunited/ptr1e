@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "enduring-bloom-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "enduring-bloom",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.940Z",
+        "datetime": "2026-12-14T01:13:32.501Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -50,22 +52,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Foiling Foliage",
       "Expert Survival or General Education"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Grass)",
     "name": "Enduring Bloom",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "enduring-bloom",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -85,11 +86,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767085805,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210812740,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

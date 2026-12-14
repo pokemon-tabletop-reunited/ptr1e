@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "highlander",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.128Z",
+        "datetime": "2026-12-14T01:13:35.744Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -48,22 +50,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Tyrant's Roar",
       "Adept Command or Intimidate"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Dragon)",
     "name": "Highlander",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -81,14 +82,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368078901,
-    "modifiedTime": 1778200831195,
+    "modifiedTime": 1797210815863,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 53300000,
-  "_id": "l2nTzGL3agQTtSyZ"
+  "_id": "l2nTzGL3agQTtSyZ",
+  "folder": null
 }

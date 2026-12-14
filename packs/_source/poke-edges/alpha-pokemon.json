@@ -63,8 +63,15 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -94,13 +101,15 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
       "GM Permission"
     ],
-    "cost": 0
+    "cost": 0,
+    "tutorSlotCost": 0
   },
   "effects": [],
   "folder": null,
@@ -115,11 +124,11 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.367",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.54",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1792639349988,
-    "modifiedTime": 1792639349988,
+    "modifiedTime": 1797210805253,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

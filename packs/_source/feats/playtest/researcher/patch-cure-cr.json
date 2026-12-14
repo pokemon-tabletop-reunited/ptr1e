@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "patch-cure-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "patch-cure",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.773Z",
+        "datetime": "2026-12-14T01:13:29.129Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -49,20 +51,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Apothecary",
       "Adept Medicine Education"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Researcher (Apothecary)",
-    "name": "Patch Cure [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "patch-cure",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Patch Cure [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -82,10 +83,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200828835,
+    "modifiedTime": 1797210809415,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
