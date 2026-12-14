@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "resilience-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "resilience",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.116Z",
+        "datetime": "2026-12-14T01:13:32.941Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -52,18 +54,17 @@
     },
     "ap": {
       "cost": 1,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Enduring Soul"
     ],
     "notes": "",
     "free": false,
-    "class": "Enduring Soul",
-    "contentSet": "class-rework",
-    "replacesSlug": "resilience",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Enduring Soul"
   },
   "effects": [],
   "flags": {
@@ -79,11 +80,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710766706059,
-    "modifiedTime": 1778200830186,
+    "modifiedTime": 1797210813062,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

@@ -4,7 +4,7 @@
   "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
   "system": {
     "origin": "Shadow Subsytem",
-    "effect": "",
+    "effect": "While in Hyper Mode, a Shadow Pokémon:\n• Loses the effects of any [Orders] or [Stratagem] it has, and cannot receive more while in Hyper Mode.\n• Cannot benefit from the effects of applied, non-Held items (such as from a Trainer or an allied Pokemon).\n• Deals Super-Effective damage to Trainers with its Shadow-type Moves.\n• Receives +2 Critical Range and Effect Range to its Damaging Shadow-type Moves.\n• Gains “Priority” for its Status Shadow-type Moves.",
     "snippet": "",
     "rules": [
       {
@@ -28,9 +28,18 @@
     ],
     "enabled": true,
     "slug": "condition-hyper-mode",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.245Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -40,7 +49,7 @@
     "keywords": [],
     "duration": {
       "value": -1,
-      "unit": "unlimited",
+      "unit": "encounter",
       "expiry": null
     },
     "value": {
@@ -55,10 +64,10 @@
     },
     "overrides": [],
     "persistent": {
+      "formula": "",
+      "type": "save",
       "dc": 20,
       "decrease": true,
-      "type": "save",
-      "formula": "",
       "saveEnds": true
     },
     "level": {
@@ -73,9 +82,7 @@
       "show": true
     },
     "badge": null,
-    "context": null,
-    "contentSet": "",
-    "replacesSlug": ""
+    "context": null
   },
   "effects": [],
   "folder": "dDpOEXjREUS6rAWH",
@@ -84,10 +91,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.0.3",
-    "coreVersion": "13.350",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699753663348,
-    "modifiedTime": 1699894229152,
+    "modifiedTime": 1797210809381,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
@@ -99,5 +106,6 @@
     }
   },
   "_id": "NegVrXO5uxnkiyIZ",
-  "sort": 300000
+  "sort": 300000,
+  "flags": {}
 }

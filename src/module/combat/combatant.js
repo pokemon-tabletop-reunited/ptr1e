@@ -110,6 +110,8 @@ class PTUCombatant extends Combatant {
         if (paralyzed) await PTUCondition.HandleParalyzed(actor, paralyzed);
         const hyperMode = actor.conditions.active.find(c => c.slug == "hyper-mode");
         if (hyperMode) await PTUCondition.HandleHyperMode(actor, hyperMode);
+        const seeded = actor.conditions.active.find(c => c.slug == "seeded");
+        if (seeded) await PTUCondition.HandleSeeded(actor, seeded);
 
         if (this.isBoss) {
             await this.bossTurns.mainTurn.update({ "flags.ptu.roundOfLastTurn": encounter.round });

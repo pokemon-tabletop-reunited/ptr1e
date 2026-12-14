@@ -6,19 +6,21 @@
   "img": "systems/ptu/static/css/images/icons/class_feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Any Shadow Pokémon you own can level up from experience, evolve and spend Tutor Points. All other conditions and restrictions still apply as normal.\n\nNote: this Feature is exclusive from Redeemer, you cannot select Tyrant if you already have Redeemer.",
+    "effect": "Effect: Any Shadow Pokémon you own can level up from experience, evolve and spend Tutor Slots. All other conditions and restrictions still apply as normal.\n\nNote: this Feature is exclusive from @UUID[Compendium.ptu.feats.Item.wDsf5DqEBlaBFwgN]{Redeemer}, you cannot select Tyrant if you already have Redeemer.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "tyrant",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.422Z",
+        "datetime": "2026-12-14T01:13:31.041Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -41,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -52,8 +55,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Adept Intimidation",
       "Novice Command",
@@ -62,9 +67,8 @@
     ],
     "notes": "",
     "free": false,
-    "class": "",
-    "contentSet": "",
-    "replacesSlug": ""
+    "repeatable": false,
+    "class": ""
   },
   "effects": [],
   "sort": 0,
@@ -73,15 +77,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697680486198,
-    "modifiedTime": 1778200829484,
+    "modifiedTime": 1797210811266,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

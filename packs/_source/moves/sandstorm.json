@@ -7,17 +7,30 @@
     "origin": "",
     "effect": "The weather changes to a Sandstorm for 5 rounds. While it is Sandstorming, all non-Ground, Rock, or Steel Type Pokémon lose a Tick of Hit Points at the beginning of their turn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.pw8n9xAbsIOZwn5o",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "all"
+      }
+    ],
     "enabled": true,
     "slug": "sandstorm",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:24.629Z",
+        "datetime": "2026-12-14T01:13:32.155Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -47,7 +60,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -58,8 +72,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Rock",
     "category": "Status",
     "damageBase": "--",
@@ -69,9 +85,8 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "_id": "XC3ObpOOy8mGk8s8",
   "effects": [],
@@ -81,7 +96,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "requires-system-changes",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null,
       "showInTokenPanel": true
@@ -89,10 +104,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.21",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1778568300529,
+    "modifiedTime": 1797219400034,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

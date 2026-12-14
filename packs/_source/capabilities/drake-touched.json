@@ -15,14 +15,16 @@
     ],
     "enabled": true,
     "slug": "drake-touched",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:49.843Z",
+        "datetime": "2026-12-14T01:13:27.185Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -35,7 +37,7 @@
       "Struggle"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -56,10 +58,9 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "contentSet": "",
-    "replacesSlug": "",
     "leagueLegal": false
   },
   "_id": "I2xn0KXaXJeVGksE",
@@ -70,19 +71,20 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1693042188180,
-    "modifiedTime": 1778200849867,
+    "modifiedTime": 1797210807534,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

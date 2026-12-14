@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "maneuver-disengage",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:24.397Z",
+        "datetime": "2026-12-14T01:13:31.348Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -47,7 +49,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -58,8 +61,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Untyped",
     "category": "Status",
     "damageBase": "",
@@ -69,8 +74,7 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "contentSet": "",
-    "replacesSlug": ""
+    "tutorSlotCost": 0
   },
   "effects": [],
   "sort": 500000,
@@ -86,10 +90,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1696797763032,
-    "modifiedTime": 1778200824437,
+    "modifiedTime": 1797210811537,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

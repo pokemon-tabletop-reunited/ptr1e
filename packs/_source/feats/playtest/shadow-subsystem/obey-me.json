@@ -6,19 +6,46 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: You use an Order with a frequency of At-Will on a Pokémon in Hyper Mode.\nEffect: The Pokémon gains the effect of the Order as normal. You must still spend all required AP costs for any Orders that need them.",
+    "effect": "Trigger: You use an Order with a frequency of At-Will on a Pokémon in @UUID[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]{Hyper Mode}.\nEffect: The Pokémon gains the effect of the Order as normal. You must still spend all required AP costs for any Orders that need them.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "obeyme",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.obeyme}.mod",
+        "phase": "applyAEs",
+        "value": "",
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "obey-me",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.463Z",
+        "datetime": "2026-12-14T01:13:27.962Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -40,7 +67,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,17 +79,18 @@
     },
     "ap": {
       "cost": 1,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Tyrant",
       "Adept Command"
     ],
     "notes": "",
     "free": false,
-    "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "repeatable": false,
+    "class": "Tyrant"
   },
   "effects": [],
   "sort": 0,
@@ -70,15 +99,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697680771997,
-    "modifiedTime": 1778200828533,
+    "modifiedTime": 1797210808242,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

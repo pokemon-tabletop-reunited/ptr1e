@@ -4,19 +4,21 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "If this Pokémon’s Confined Form is exposed to its Prison Bottle and the bottle is uncorked, the dark spirit within the bottle will change it to its Unbound Forme for three full days. After that, the Prison Bottle cannot be activated again for three days. If the Prison Bottle is destroyed, this Pokémon becomes permanently Unbound until a new Prison Bottle is created and used to seal the dark power controlling this Pokémon.\n While Unbound, this Pokémon is always Enraged and cannot be cured of this condition.\n This Pokémon has a different set of Moves for each Forme. However, some of this Pokémon’s Moves in one Forme are linked to other moves in its other Forme, as listed in its statblock. If one of this Pokémon’s Formes learns one of the linked moves, the other Forme automatically learns the associated Move, replacing another Move if necessary. If one of the linked Moves is forgotten, the associated Move on the other Forme is also forgotten.",
+    "effect": "If this Pokémon’s Confined Form is exposed to its Prison Bottle and the bottle is uncorked, the dark spirit within the bottle will change it to its Unbound Forme for three full days. After that, the Prison Bottle cannot be activated again for three days. If the Prison Bottle is destroyed, this Pokémon becomes permanently Unbound until a new Prison Bottle is created and used to seal the dark power controlling this Pokémon.\nWhile Unbound, this Pokémon is always @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Enraged} and cannot be cured of this condition.\nThis Pokémon has a different set of Moves for each Forme. However, some of this Pokémon’s Moves in one Forme are linked to other moves in its other Forme, as listed in its statblock. If one of this Pokémon’s Formes learns one of the linked moves, the other Forme automatically learns the associated Move, replacing another Move if necessary. If one of the linked Moves is forgotten, the associated Move on the other Forme is also forgotten.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "confined",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:49.842Z",
+        "datetime": "2026-12-14T01:13:24.531Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -27,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,27 +50,33 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "contentSet": "",
-    "replacesSlug": ""
+    "leagueLegal": false
   },
   "_id": "7D8VYeirfZnajRHl",
   "effects": [],
-  "folder": null,
   "sort": 1400000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1693042188180,
-    "modifiedTime": 1778200849867,
+    "modifiedTime": 1797210805338,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

@@ -40,6 +40,10 @@ class PTUItem extends Item {
         return !!this.flags?.ptu?.weatherEffect;
     }
 
+    get isMassApplyEffect() {
+        return !!this.flags?.ptu?.massApplyEffect;
+    }
+
     get hasAutomation() {
         return this.rules.length > 0 && this.rules.some((rule) => !rule.ignored);
     }
@@ -421,6 +425,16 @@ class PTUItem extends Item {
                 }
             }
 
+            // Prevent UI deletion of items applied by a MassApplyEffect rule element
+            if (!context.massApplyEffect) {
+                for (const item of [...items]) {
+                    if (item.flags?.ptu?.massApplyEffect) {
+                        ui.notifications.warn(`${item.name} cannot be deleted because it is applied by a Mass Apply Effect.`);
+                        items.splice(items.indexOf(item), 1);
+                    }
+                }
+            }
+
             for (const item of [...items]) {
                 for (const rule of item.rules) {
                     await rule.preDelete?.({ pendingItems: items, context });
@@ -553,7 +567,61 @@ class PTUItem extends Item {
             keywordRules.push(rule);
         }
 
-        return (this.rules = [...baseRules, ...keywordRules]);
+        this.rules = [...baseRules, ...keywordRules];
+        this._prepareAPSynthetics();
+        return this.rules;
+    }
+
+    /**
+     * If this item has a bind/drain AP cost and at least one ApplyEffect rule element,
+     * register a synthetic origin-side construct so the pipeline automatically creates
+     * the AP Effect alongside any apply-effects when they fire.
+     */
+    _prepareAPSynthetics() {
+        const ap = this.system.ap;
+        if (!ap?.cost || !["bind", "drain"].includes(ap?.type)) return;
+        if (!this.actor?.synthetics?.applyEffects) return;
+
+        const { ApplyEffect } = RuleElements.builtin;
+        const selectors = [];
+        let anyLinked = false;
+        for (const rule of this.rules) {
+            if (!(rule instanceof ApplyEffect)) continue;
+            if (rule.ignored) continue;
+            const resolvedSelectors = (rule.selectors ?? [])
+                .map(s => rule.resolveInjectedProperties(s))
+                .filter(s => !!s);
+            selectors.push(...resolvedSelectors);
+            if (rule.linked) anyLinked = true;
+        }
+        if (selectors.length === 0) return; // no apply-effects REs — handled in use()
+
+        const item = this;
+        const cost = ap.cost;
+        const type = ap.type;
+        const linked = anyLinked && type === "bind";
+
+        const construct = async () => {
+            const effectData = {
+                name: `${type === "bind" ? "Bind" : "Drain"} ${cost} AP: ${item.name}`,
+                type: "effect",
+                img: 'systems/ptu/static/css/images/icons/effect_debuff_icon.png',
+                system: {
+                    rules: [{
+                        key: "ActionPoint",
+                        drainedValue: type === "drain" ? cost : 0,
+                        boundValue: type === "bind" ? cost : 0,
+                    }],
+                },
+            };
+            if (linked) foundry.utils.setProperty(effectData, "flags.ptu.linked", true);
+            return effectData;
+        };
+
+        for (const selector of [...new Set(selectors)]) {
+            const synthetics = (this.actor.synthetics.applyEffects[selector] ??= { target: [], origin: [] });
+            synthetics.origin.push(construct);
+        }
     }
 
     async refreshFromCompendium() {
@@ -593,6 +661,20 @@ class PTUItem extends Item {
             if (notify) ui.notifications.warn("PTU.Action.DisabledMove", { localize: true });
             return true;
         }
+
+        // AP sufficiency check
+        const ap = this.system.ap;
+        if (ap?.cost > 0) {
+            const actorAP = this.actor.system.ap;
+            if (actorAP !== undefined && actorAP !== null) {
+                const available = Number(actorAP.value) || 0;
+                if (ap.cost > available) {
+                    if (notify) ui.notifications.warn(game.i18n.format("PTU.Action.InsufficientAP", { cost: ap.cost, available }));
+                    return true;
+                }
+            }
+        }
+
         return false;
     }
 
@@ -600,7 +682,33 @@ class PTUItem extends Item {
         if (!this.actor) return;
         if (this.isUsageProhibited()) return;
         await this.consume();
+        await this._applyAPEffectIfNeeded();
         await sendUsageMessage({ item: this, actor: this.actor });
+    }
+
+    /**
+     * For bind/drain AP costs on items with no ApplyEffect rule elements, create the
+     * AP Effect directly on the actor (the pipeline cannot do it without a selector).
+     */
+    async _applyAPEffectIfNeeded() {
+        const ap = this.system.ap;
+        if (!ap?.cost || !["bind", "drain"].includes(ap?.type)) return;
+
+        const { ApplyEffect } = RuleElements.builtin;
+        if (this.rules.some(r => r instanceof ApplyEffect)) return; // handled via synthetics
+
+        await this.actor.createEmbeddedDocuments("Item", [{
+            name: `AP: ${this.name}`,
+            type: "effect",
+            img: this.img,
+            system: {
+                rules: [{
+                    key: "ActionPoint",
+                    drainedValue: ap.type === "drain" ? ap.cost : 0,
+                    boundValue: ap.type === "bind" ? ap.cost : 0,
+                }],
+            },
+        }]);
     }
 
     async consume() {
@@ -624,6 +732,13 @@ class PTUItem extends Item {
         }
         
         if (Object.keys(updates).length > 0) await this.update(updates);
+
+        // AP deduction for "use" mode (immediate spend, no persistent effect needed)
+        const ap = this.system.ap;
+        if (ap?.cost > 0 && ap?.type === "use" && this.actor?.system?.ap !== undefined) {
+            const current = Number(this.actor.system.ap.value) || 0;
+            await this.actor.update({ "system.ap.value": Math.max(0, current - ap.cost) });
+        }
     }
 
     async sendToChat() {

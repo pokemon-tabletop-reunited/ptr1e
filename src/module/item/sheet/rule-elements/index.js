@@ -1,3 +1,4 @@
+import { MassApplyEffectForm } from "./mass-apply-effect-form.js"
 import { AELikeForm } from "./ae-like-form.js"
 import { ActionPointForm } from "./action-point-form.js"
 import { ApplyEffectForm } from "./apply-effect-form.js"
@@ -37,6 +38,7 @@ const RULE_ELEMENT_FORMS = {
     TokenName: TokenNameForm,
     TypeOverwrite: TypeOverwriteForm,
     ActionPoint: ActionPointForm,
+    MassApplyEffect: MassApplyEffectForm,
 }
 
 export { RULE_ELEMENT_FORMS, RuleElementForm}

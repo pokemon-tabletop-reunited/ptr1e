@@ -2,19 +2,21 @@
   "name": "Celerity",
   "system": {
     "origin": "",
-    "effect": "Target: A Flying-Type Pokémon, or a Pokémon with a Sky or Levitate Speed\nEffect: While this Feature is Bound, add your Type-Linked Skill to the target’s Initiative. Additionally, if the Target uses a Disengage Maneuver, they may Shift as if Slowed instead of shifting only 1 Meter.",
+    "effect": "Target: A Flying-Type Pokémon, or a Pokémon with a Sky or Levitate Speed\nEffect: While this Feature is Bound, add your Acrobatics or Perception Rank to the target’s Initiative. Additionally, if the Target uses a @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} Maneuver, they may Shift as if @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} instead of shifting only 1 Meter.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "celerity-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "celerity",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.256Z",
+        "datetime": "2026-12-14T01:13:30.622Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -40,7 +42,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -51,17 +54,20 @@
     },
     "ap": {
       "cost": 2,
-      "bind": true
+      "bind": true,
+      "type": "bind"
     },
-    "prerequisites": [],
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Flying)"
+    ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Flying)",
     "name": "Celerity",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "celerity"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -69,7 +75,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Flying as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "kBRyXSueIYERrDWQ",
@@ -79,11 +87,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767054040,
-    "modifiedTime": 1778200829324,
+    "modifiedTime": 1797210810778,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

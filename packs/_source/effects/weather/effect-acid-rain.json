@@ -1,0 +1,88 @@
+{
+  "folder": "qTpnO40ECElzVbUP",
+  "name": "Effect: Acid Rain",
+  "type": "effect",
+  "_id": "tsaBhP8Xb68OQFki",
+  "img": "systems/ptu/static/css/images/icons/effect_weather_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "While in Acid Rain, all non-Poison or Steel Type Pokmon lose a Tick of Hit Points at the beginning of their turn. In addition, Venoshock counts targets in Acid Rain as being Poisoned.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "predicate": {
+          "and": [
+            {
+              "not": "self:type:poison"
+            },
+            {
+              "not": "self:type:steel"
+            }
+          ]
+        },
+        "trigger": "onTurnStart",
+        "mode": "subtract",
+        "path": "system.health.value",
+        "value": "{actor|system.health.tick}",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-acid-rain",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797215371649,
+    "modifiedTime": 1797215499989,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

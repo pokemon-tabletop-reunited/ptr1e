@@ -6,23 +6,70 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Shadow Pokémon\nEffect: The target enters Hyper Mode immediately. While this feature is bound, the target gains +5 Bonus to initiative, cannot end Hyper Mode with a successful save, and receives +2 Damage Reduction for each Injury it has.\n\n",
+    "effect": "Target: Your Shadow Pokémon\nEffect: The target enters @UUID[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]{Hyper Mode} immediately. While this feature is bound, the target gains +5 Bonus to initiative, cannot end Hyper Mode with a successful save, and receives +2 Damage Reduction for each Injury it has.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "target",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.uEiaM7BqC0bSNZdG",
+        "range": "",
+        "linked": true,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "origin",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.VCbLNzKb3IprNHhX",
+        "range": "",
+        "linked": true,
+        "value": ""
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "hardenedheart",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.hardenedheart}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "hardened-heart",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.943Z",
+        "datetime": "2026-12-14T01:13:32.940Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
-    "referenceEffect": "",
+    "referenceEffect": "Compendium.ptu.effects.Item.uEiaM7BqC0bSNZdG",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -42,7 +89,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -53,17 +101,18 @@
     },
     "ap": {
       "cost": 2,
-      "bind": true
+      "bind": true,
+      "type": "bind"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Tyrant",
       "Expert Intimidate"
     ],
     "notes": "",
     "free": false,
-    "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "repeatable": false,
+    "class": "Tyrant"
   },
   "effects": [],
   "sort": 0,
@@ -72,15 +121,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "Alternate Hyper Mode works with intended modifiers, but does not suppress the standard Hyper Mode checks"
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697680717341,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210813058,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -2,19 +2,21 @@
   "name": "True Steel",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Steel-Type Pokémon is hit by a damaging attack\nEffect: Your Pokémon gains Damage Reduction against the attack equal to your Type-Linked Skill Rank. Additionally, calculate Type Effectiveness with this attack as if your Pokémon has no Typings besides Steel.",
+    "effect": "Trigger: Your Steel-Type Pokémon is hit by a damaging attack\nEffect: Your Pokémon gains Damage Reduction against the attack equal to your Athletics or Intimidate Rank. Additionally, calculate Type Effectiveness with this attack as if your Pokémon has no Typings besides Steel.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "true-steel",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.651Z",
+        "datetime": "2026-12-14T01:13:36.476Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,20 +50,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Polished Shine",
       "Master Athletics or Intimidate"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Steel)",
     "name": "True Steel",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -71,20 +75,23 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Polished Shine, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079161,
-    "modifiedTime": 1778200831721,
+    "modifiedTime": 1797210816599,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 61100000,
-  "_id": "sVMw85mCkzSb9lCE"
+  "_id": "sVMw85mCkzSb9lCE",
+  "folder": null
 }

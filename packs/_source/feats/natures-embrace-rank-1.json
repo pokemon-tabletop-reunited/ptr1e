@@ -211,14 +211,16 @@
     ],
     "enabled": true,
     "slug": "natures-embrace-rank-1",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.256Z",
+        "datetime": "2026-12-14T01:13:30.621Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -253,20 +255,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Druid"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Druid",
     "name": "Nature's Embrace Rank 1",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -284,14 +286,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368084443,
-    "modifiedTime": 1778200829324,
+    "modifiedTime": 1797210810777,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 15900000,
-  "_id": "FgK1CtFVfyaahIDF"
+  "_id": "FgK1CtFVfyaahIDF",
+  "folder": null
 }

@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "type-sync",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.314Z",
+        "datetime": "2026-12-14T01:13:25.997Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -48,8 +50,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection",
       "A Type-Linked Class",
@@ -57,14 +61,11 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace",
     "name": "Type Sync",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -82,14 +83,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079293,
-    "modifiedTime": 1778200828364,
+    "modifiedTime": 1797210807504,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 1900000,
-  "_id": "1PCj8ZQqb4zilz6d"
+  "_id": "1PCj8ZQqb4zilz6d",
+  "folder": null
 }

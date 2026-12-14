@@ -168,13 +168,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:34.390Z",
+        "datetime": "2026-12-14T01:13:32.501Z",
         "version": {
-          "schema": null,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -211,7 +211,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
@@ -219,9 +220,9 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Maelstrom",
-    "name": "Call The Current [CR]Rank 1 [CR]",
-    "repeatable": false
+    "name": "Call The Current [CR]Rank 1 [CR]"
   },
   "effects": [],
   "flags": {
@@ -230,5 +231,19 @@
       "automationStatus": "completed",
       "devNote": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210785544,
+    "modifiedTime": 1797210812740,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

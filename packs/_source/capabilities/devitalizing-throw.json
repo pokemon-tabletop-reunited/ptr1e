@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "1 AP – Free Action\nTrigger: A Pokémon escapes from a Poké Ball you threw\nChoose One Effect: The triggering target becomes Slowed; The triggering target loses one Combat Stage in a Stat of your choice; or the triggering target suffers a -3 penalty to their next Save Roll.",
+    "effect": "1 AP – Free Action\nTrigger: A Pokémon escapes from a Poké Ball you threw\nChoose One Effect: The triggering target becomes @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}; The triggering target loses one Combat Stage in a Stat of your choice; or the triggering target suffers a -3 penalty to their next Save Roll.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:41:18.336Z",
+        "datetime": "2026-12-14T01:13:24.531Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -31,9 +31,9 @@
       "Capture Technique"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "custom",
       "max": 0,
-      "custom": "",
+      "custom": "1 AP - Free",
       "modifiers": {
         "priorityLimited": false,
         "priorityAdvanced": false,
@@ -52,10 +52,34 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false
   },
   "effects": [],
-  "_id": "95Z0ep7uSZb4GYce"
+  "_id": "95Z0ep7uSZb4GYce",
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
+  "folder": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210779538,
+    "modifiedTime": 1797210805338,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
 }

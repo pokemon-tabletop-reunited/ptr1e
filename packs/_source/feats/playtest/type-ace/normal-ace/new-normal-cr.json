@@ -2,19 +2,21 @@
   "name": "New Normal",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon hits with a Normal-Type Move with conditional modifiers which increase or decrease its damage\nEffect: You use the highest damage value for the triggering Move. New Normal may only be used once per Scene per Pokémon. New Normal may not raise a Move’s Damage Base above 14; if a Move would have its Damage Base raised above that value, it is instead raised to 14. (Examples: Return is DB 9, Wring Out never has its damage decreased due to the target’s Hit Points, Retaliate is DB 14.)",
+    "effect": "Trigger: Your Pokémon hits with a Normal-Type Move with conditional modifiers which increase or decrease its damage\nEffect: You use the highest damage value for the triggering Move. New Normal may only be used once per Scene per Pokémon. New Normal may not raise a Move’s Damage Base above 14; if a Move would have its Damage Base raised above that value, it is instead raised to 14. (Examples: @UUID[Compendium.ptu.moves.Item.eRjK7eB733bE0D8o]{Return} is DB 12, @UUID[Compendium.ptu.moves.Item.xAO18rDS7MeuEeKh]{Wring Out} never has its damage decreased due to the target’s Hit Points, @UUID[Compendium.ptu.moves.Item.P0VBbEO76A1KyQIM]{Retaliate} is DB 14.)",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "new-normal-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "new-normal",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.297Z",
+        "datetime": "2026-12-14T01:13:33.191Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -38,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,20 +52,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Extra Ordinary",
       "Expert Charm or Intuition"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Normal)",
     "name": "New Normal",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "new-normal"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +74,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Extra Ordinary, Type-Linked Skill at Expert",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "WVBFF3ZyFObbFqhH",
@@ -80,11 +87,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767134914,
-    "modifiedTime": 1778200830363,
+    "modifiedTime": 1797210813459,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

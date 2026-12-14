@@ -23,14 +23,16 @@
     ],
     "enabled": true,
     "slug": "telekinetic-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "telekinetic",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.941Z",
+        "datetime": "2026-12-14T01:13:32.502Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -68,20 +70,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection (Psychic)",
       "Iron Mind"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Telekinetic",
-    "name": "Telekinetic [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "telekinetic",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Telekinetic [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -101,10 +102,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210812741,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -20,14 +20,16 @@
     ],
     "enabled": true,
     "slug": "fiery-wrath-fire",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:24.631Z",
+        "datetime": "2026-12-14T01:13:32.532Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -57,7 +59,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -68,8 +71,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Fire",
     "category": "Special",
     "damageBase": "9",
@@ -79,9 +84,8 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "effects": [],
   "flags": {
@@ -108,11 +112,11 @@
   "_id": "Y3Ufl4BicEz44u1y",
   "sort": 100000,
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1709369364766,
-    "modifiedTime": 1778200824685,
+    "modifiedTime": 1797210812722,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

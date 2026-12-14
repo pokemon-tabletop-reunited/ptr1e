@@ -2,19 +2,21 @@
   "name": "Flood!",
   "system": {
     "origin": "",
-    "effect": "Your Water-Type Pokemon may activate Flood! as a Rapid Action to use a damaging Water-Type Move as if had a range of Line 4 or Close Blast 2 instead of its usual range.",
+    "effect": "Effect: Your Water-Type Pokemon may activate Flood! as a Rapid Action to use a damaging Water-Type Move as if had a range of Line 4 or Close Blast 2 instead of its usual range.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "flood-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "flood",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.650Z",
+        "datetime": "2026-12-14T01:13:36.476Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -38,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,17 +52,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "prerequisites": [],
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Water)"
+    ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Water)",
     "name": "Flood!",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "flood"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -67,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Water as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "folder": "XcQUaI99fZwCqY8z",
@@ -77,11 +85,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767228309,
-    "modifiedTime": 1778200831721,
+    "modifiedTime": 1797210816598,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

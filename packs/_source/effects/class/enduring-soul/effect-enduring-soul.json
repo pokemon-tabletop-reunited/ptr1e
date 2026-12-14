@@ -23,16 +23,7 @@
         "trigger": "onCombatStart",
         "mode": "upgrade",
         "path": "system.tempHp.value",
-        "value": "max({trainer|system.skills.athletics.value.value},0)",
-        "priority": null
-      },
-      {
-        "key": "InstantChange",
-        "predicate": [],
-        "trigger": "onCombatStart",
-        "mode": "upgrade",
-        "path": "system.tempHp.value",
-        "value": "max({trainer|system.skills.focus.value.value},0)",
+        "value": "max({trainer|system.skills.athletics.value.value}, {trainer|system.skills.focus.value.value},0)",
         "priority": null
       }
     ],
@@ -41,13 +32,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.112,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2024-01-15T01:45:48.387Z",
+        "datetime": "2026-12-14T01:13:30.402Z",
         "version": {
-          "schema": 0.111,
-          "foundry": "11.315",
-          "system": "4.0.9"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -89,10 +80,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.39",
-    "coreVersion": "14.367",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1694533590342,
-    "modifiedTime": 1789291483030,
+    "modifiedTime": 1797210810536,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

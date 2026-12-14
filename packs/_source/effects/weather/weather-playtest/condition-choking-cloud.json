@@ -1,0 +1,87 @@
+{
+  "name": "Condition: Choking Cloud",
+  "type": "condition",
+  "img": "systems/ptu/static/images/conditions/Poisoned.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "All non-Poison and Steel-Type creatures lose a Tick of Hit Points at the end of their turn.\n\nWhile a creature is afflicted with Poisoned or Badly Poisoned, they are Vulnerable.\n<blockquote>Add this condition to any non-Poison & non-Steel type to automate Vulnerable on Poison + Tick damage</blockquote>\n<blockquote>You cannot add this as a global effect</blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [
+          "condition:poisoned"
+        ],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI",
+        "reevaluateOnUpdate": true
+      }
+    ],
+    "enabled": true,
+    "slug": "condition-choking-cloud",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.089Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "td",
+      "type": "persistent",
+      "dc": 10,
+      "decrease": false,
+      "saveEnds": false
+    },
+    "name": "",
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "VXd9n6naiPNthfVe",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_id": "XbtFo6c8W2cEt7U8",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710770552884,
+    "modifiedTime": 1797210810224,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

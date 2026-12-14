@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "tyrants-roar-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "tyrants-roar",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.522Z",
+        "datetime": "2026-12-14T01:13:33.830Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -50,19 +52,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Dragon)",
     "name": "Tyrant's Roar",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "tyrants-roar",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -83,11 +84,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710766944910,
-    "modifiedTime": 1778200830555,
+    "modifiedTime": 1797210813993,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

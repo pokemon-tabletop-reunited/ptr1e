@@ -5,19 +5,21 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Rock-Type Pokémon\nEffect: The target deals +X bonus damage with its Physical Attacks, where X is equal to three times their Weight Class.",
+    "effect": "Target: Your Rock-Type Pokémon\nEffect: While this Feature is Bound, the target deals +X bonus damage with its Physical Attacks, where X is equal to three times their Weight Class.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "heavy-as-schist-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "heavy-as-schist",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.849Z",
+        "datetime": "2026-12-14T01:13:34.878Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -43,7 +45,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -54,22 +57,25 @@
     },
     "ap": {
       "cost": 2,
-      "bind": true
+      "bind": true,
+      "type": "bind"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Bedrock Foundation",
       "Expert Combat or Survival"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Rock)",
-    "contentSet": "class-rework",
-    "replacesSlug": "heavy-as-schist"
+    "repeatable": false,
+    "class": "Type Ace (Rock)"
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "eTjOwFWUyiZo2NRS",
@@ -78,11 +84,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767188045,
-    "modifiedTime": 1778200830876,
+    "modifiedTime": 1797210815057,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

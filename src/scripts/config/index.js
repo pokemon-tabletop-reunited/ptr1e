@@ -1,6 +1,6 @@
 import { automation } from './automation.js';
 import { PTUActor, PTUTrainerActor, PTUPokemonActor, PTUCharacterSheet, PTUPokemonSheet } from '../../module/actor/index.js';
-import { PTUItemProxy, PTUItem, PTUEffect, PTUEdge, PTUFeat, PTUMove, PTUPokeEdge, PTUSpecies, PTUSpeciesSheet, PTUItemItem, PTUCondition, PTUSpiritAction } from '../../module/item/index.js';
+import { PTUItemProxy, PTUItem, PTUEffect, PTUEdge, PTUFeat, PTUMove, PTUPokeEdge, PTUSpecies, PTUSpeciesSheet, PTUItemItem, PTUCondition, PTUSpiritAction, PTURecipe, PTURecipeSheet } from '../../module/item/index.js';
 import { PTUItemSheet, PTUEffectSheet, PTUEdgeSheet, PTUFeatSheet, PTUMoveSheet, PTUPokeEdgeSheet } from '../../module/item/index.js';
 import { PTUSkills } from '../../module/actor/index.js';
 import { PTUCombat } from '../../module/combat/document.js';
@@ -390,6 +390,7 @@ export const PTUCONFIG = {
       condition: PTUCondition,
       reference: PTUItem,
       spiritaction: PTUSpiritAction,
+      recipe: PTURecipe,
     },
     sheetClasses: {
       item: PTUItemSheet,
@@ -401,6 +402,7 @@ export const PTUCONFIG = {
       contestmove: PTUContestMoveSheet,
       effect: PTUEffectSheet,
       species: PTUSpeciesSheet,
+      recipe: PTURecipeSheet,
     },
     baseEffect: BaseEffectPTU
   },

@@ -9,14 +9,16 @@
     "rules": [],
     "enabled": true,
     "slug": "shadow-crash",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:23.518Z",
+        "datetime": "2026-12-14T01:13:29.051Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -47,7 +49,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -58,8 +61,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Shadow",
     "category": "Physical",
     "damageBase": "8",
@@ -69,8 +74,7 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "contentSet": "",
-    "replacesSlug": ""
+    "tutorSlotCost": 0
   },
   "effects": [],
   "folder": "O2vsL1IY0u9DOERr",
@@ -81,10 +85,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1694872136642,
-    "modifiedTime": 1778200823571,
+    "modifiedTime": 1797210809297,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

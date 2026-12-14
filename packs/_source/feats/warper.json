@@ -2,7 +2,7 @@
   "name": "Warper",
   "system": {
     "origin": "",
-    "effect": "You gain the Probability Control Ability.",
+    "effect": "You gain the @UUID[Compendium.ptu.abilities.Item.gLhfLgMdZn8Fhx4N]{Probability Control} Ability.",
     "snippet": "",
     "rules": [
       {
@@ -11,19 +11,28 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.gLhfLgMdZn8Fhx4N"
       }
     ],
     "enabled": true,
     "slug": "warper",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.295Z",
+        "datetime": "2026-12-14T01:13:33.191Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -35,7 +44,8 @@
     "keywords": [
       "Class",
       "+Speed",
-      "Type Linked (Psychic)"
+      "Type Linked (Psychic)",
+      "Legacy"
     ],
     "frequency": {
       "type": "static",
@@ -47,7 +57,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -58,20 +69,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection (Psychic)",
       "Novice Guile"
     ],
     "notes": "",
     "free": false,
-    "class": "",
+    "repeatable": false,
+    "class": "Warper",
     "automation": [],
     "name": "Warper",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": ""
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -82,20 +94,22 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Elemental Connection (Psychic), Novice Guile",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368081770,
-    "modifiedTime": 1778200830363,
+    "modifiedTime": 1797210813458,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 31800000,
-  "_id": "TMPCa2JNiX0o2a7Y"
+  "_id": "TMPCa2JNiX0o2a7Y",
+  "folder": null
 }

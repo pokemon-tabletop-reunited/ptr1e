@@ -5,19 +5,21 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Rock-Type Pokémon.\nEffect: The target loses 2 Tutor Points, and gains the Heavy Metal Ability.\n@Embed[Compendium.ptu.abilities.Item.af9Spqi2HBsMlq5r]",
+    "effect": "Target: Your Rock-Type Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Point, and gains the @UUID[Compendium.ptu.abilities.Item.af9Spqi2HBsMlq5r]{Heavy Metal} Ability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "bedrock-foundation-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "bedrock-foundation",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.913Z",
+        "datetime": "2026-12-14T01:13:35.214Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -41,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -52,21 +55,24 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Type Ace (Rock)"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Rock)",
-    "contentSet": "class-rework",
-    "replacesSlug": "bedrock-foundation"
+    "repeatable": false,
+    "class": "Type Ace (Rock)"
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "gRZN13ouEf5JC0PY",
@@ -75,11 +81,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767188045,
-    "modifiedTime": 1778200830936,
+    "modifiedTime": 1797210815365,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

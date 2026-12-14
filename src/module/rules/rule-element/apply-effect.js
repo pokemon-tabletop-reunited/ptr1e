@@ -21,7 +21,7 @@ class ApplyEffectRuleElement extends RuleElementPTU {
         return {
             ...super.defineSchema(),
             uuid: new foundry.data.fields.StringField({ required: true, nullable: false, blank: false, initial: undefined }),
-            affects: new fields.StringField({ required: true, choices: ["target", "origin"], initial: "target" }),
+            affects: new fields.StringField({ required: true, choices: ["target", "origin", "allies", "enemies", "all"], initial: "target" }),
             selectors: new fields.ArrayField(
                 new fields.StringField({ required: true, blank: false, initial: undefined }),
             ),
@@ -107,8 +107,8 @@ class ApplyEffectRuleElement extends RuleElementPTU {
                 return itemObject;
             }
 
-            const synthetics = ((this.actor.synthetics.applyEffects[selector] ??= { target: [], origin: [] }));
-            synthetics[this.affects].push(construct);
+            (this.actor.synthetics.applyEffects[selector] ??= {});
+            (this.actor.synthetics.applyEffects[selector][this.affects] ??= []).push(construct);
         }
     }
 }

@@ -2,7 +2,7 @@
   "name": "Space Distortion",
   "system": {
     "origin": "",
-    "effect": "You learn the Moves Teleport and Ally Switch.",
+    "effect": "You learn the Moves @UUID[Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ]{Teleport} and @UUID[Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7]{Ally Switch}.",
     "snippet": "",
     "rules": [
       {
@@ -11,19 +11,34 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7"
       }
     ],
     "enabled": true,
     "slug": "space-distortion",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:32.181Z",
+        "datetime": "2026-12-14T01:13:37.251Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -33,7 +48,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "+Speed"
+      "+Speed",
+      "Legacy"
     ],
     "frequency": {
       "type": "static",
@@ -45,7 +61,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -56,19 +73,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Warper"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Warper",
     "automation": [],
     "name": "Space Distortion",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": ""
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -78,20 +96,23 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Warper"
+      "prereqBackup": "Warper",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368081747,
-    "modifiedTime": 1778200832242,
+    "modifiedTime": 1797210817404,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 68100000,
-  "_id": "zGUatyiTP9Tkh1YM"
+  "_id": "zGUatyiTP9Tkh1YM",
+  "folder": null
 }

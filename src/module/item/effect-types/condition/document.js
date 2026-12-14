@@ -148,7 +148,10 @@ class PTUCondition extends BaseEffectPTU {
 
         if (type !== "save") return;
         // If this is shadow pokemon's save but you already have the hyper mode condition; skip
-        if (this.slug === "condition-shadow-pokemon" && this.actor.conditions.bySlug('condition-hyper-mode').length > 0) return;
+        if (this.slug === "condition-shadow-pokemon" && (
+            this.actor.conditions.bySlug('condition-hyper-mode').length > 0 ||
+            this.actor.conditions.bySlug('condition-hyper-mode-hardened-heart').length > 0
+        )) return;
 
         const dcModifiers = (() => {
             if (!decrease) return [new PTUModifier({ slug: "dc", label: "DC", modifier: Number(dc) || 0 })];
@@ -402,6 +405,38 @@ class PTUCondition extends BaseEffectPTU {
             flavor: `<div class="header-bar"><p class="action">${game.i18n.format(`PTU.Action.Hypermode.${effective ? "Success" : "Fail"}`, { name: actor.name })}</p></div>`,
             content: `<p class="p-1">${game.i18n.localize(`PTU.Action.Hypermode.${effective ? "Suppressed" : "Applicable"}.One`)} @UUID[${hypermode.uuid}] ${game.i18n.localize(`PTU.Action.Hypermode.${effective ? "Suppressed" : "Applicable"}.Two`)}</p>`,
         })
+    }
+    /**
+     * @param {PTUActor} actor
+     * @param {PTUCondition} seeded
+     */
+    static async HandleSeeded(actor, seeded) {
+        const totalHp = actor.system.health.total ?? 0;
+        const amount = Math.floor(totalHp * 0.1);
+        if (amount <= 0) return;
+
+        const currentHp = actor.system.health.value ?? 0;
+        await actor.update({ "system.health.value": Math.max(0, currentHp - amount) });
+
+        // Heal the origin actor that used Leech Seed
+        const originUUID = seeded.flags?.ptu?.originActorUUID;
+        if (originUUID) {
+            try {
+                const origin = await fromUuid(originUUID);
+                if (origin?.system?.health) {
+                    const originHp = origin.system.health.value ?? 0;
+                    const originMax = origin.system.health.max ?? origin.system.health.total ?? originHp;
+                    await origin.update({ "system.health.value": Math.min(originMax, originHp + amount) });
+                }
+            } catch (err) {
+                console.warn("PTU | HandleSeeded: could not heal origin actor", err);
+            }
+        }
+
+        await ChatMessage.create({
+            speaker: ChatMessage.getSpeaker({ actor }),
+            content: `<p>${actor.name} loses ${amount} HP from Leech Seed!</p>`,
+        });
     }
 }
 

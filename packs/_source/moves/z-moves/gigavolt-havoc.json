@@ -11,14 +11,16 @@
     "rules": [],
     "enabled": true,
     "slug": "gigavolt-havoc",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:23.948Z",
+        "datetime": "2026-12-14T01:13:30.196Z",
         "version": {
-          "schema": 0.112,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -61,8 +63,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Electric",
     "category": "Physical",
     "damageBase": "18",
@@ -72,9 +76,6 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
     "tutorSlotCost": 0
   },
   "effects": [],
@@ -92,10 +93,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1704882433174,
-    "modifiedTime": 1778200824000,
+    "modifiedTime": 1797210810435,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -179,14 +179,16 @@
     ],
     "enabled": true,
     "slug": "unrivaled-battle-power-rank-1",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.650Z",
+        "datetime": "2026-12-14T01:13:36.476Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -221,18 +223,17 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Heartless"
     ],
     "notes": "",
     "free": false,
-    "class": "Heartless",
-    "contentSet": "class-rework",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "repeatable": false,
+    "class": "Heartless"
   },
   "effects": [],
   "sort": 0,
@@ -248,10 +249,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697669940555,
-    "modifiedTime": 1778200831721,
+    "modifiedTime": 1797210816598,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

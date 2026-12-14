@@ -18,14 +18,16 @@
     ],
     "enabled": true,
     "slug": "condition-bane-3-turns",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.11,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2023-09-18T08:52:04.635Z",
+        "datetime": "2026-12-14T01:13:31.377Z",
         "version": {
-          "schema": null,
-          "foundry": "11.308",
-          "system": "4.0.0.beta.3"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,23 +55,24 @@
     "overrides": [],
     "persistent": {
       "formula": "td",
-      "type": "persistent"
+      "type": "persistent",
+      "dc": 10,
+      "decrease": false,
+      "saveEnds": false
     },
     "name": "",
     "tokenIcon": {
       "show": true
-    },
-    "contentSet": "",
-    "replacesSlug": ""
+    }
   },
   "effects": [],
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1691878068601,
-    "modifiedTime": 1710853872229,
+    "modifiedTime": 1797210811519,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

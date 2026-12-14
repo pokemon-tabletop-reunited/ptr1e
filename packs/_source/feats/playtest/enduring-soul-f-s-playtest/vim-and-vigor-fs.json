@@ -2,7 +2,7 @@
   "name": "Vim and Vigor",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "Target: Your Pokémon with at least 2 Tutor Points\nEffect: You spend an hour with the target. The target loses 2 Tutor Points, and gains the Vigor Ability. ",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot\nEffect: You spend an hour with the target. The target loses 1 Tutor Slot, and gains the Vigor Ability. ",
     "snippet": "",
     "rules": [
       {
@@ -16,14 +16,16 @@
     ],
     "enabled": true,
     "slug": "vim-and-vigor-fs",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "vim-and-vigor",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.972Z",
+        "datetime": "2026-12-14T01:13:35.524Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -47,7 +49,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -58,20 +61,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Shrug Off",
       "Master Athletics or Focus"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Enduring Soul",
     "name": "Vim and Vigor",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "friendship-spirit",
-    "replacesSlug": "vim-and-vigor"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -84,10 +88,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368078876,
-    "modifiedTime": 1778200831019,
+    "modifiedTime": 1797210815630,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

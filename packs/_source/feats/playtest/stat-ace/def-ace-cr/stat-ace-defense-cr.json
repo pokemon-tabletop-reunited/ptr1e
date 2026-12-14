@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "stat-ace-defense-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "stat-ace-defense",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.730Z",
+        "datetime": "2026-12-14T01:13:34.510Z",
         "version": {
-          "schema": 0.114,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -61,8 +63,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "All A or B options",
       "A: 1 Pokémon with Defense of 30",
@@ -72,15 +76,12 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "tags": "[Class][Branch]",
     "name": "Stat Ace",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "stat-ace-defense",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -100,11 +101,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710766811909,
-    "modifiedTime": 1778200830795,
+    "modifiedTime": 1797210814657,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

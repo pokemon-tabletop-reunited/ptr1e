@@ -22,6 +22,7 @@ import { ChatContextMenu } from "./chat-context-menu.js";
 import { Keywords } from "./keywords.js";
 import { LowHpReminder } from "./low-hp-reminder.js";
 import { WeatherHooks } from "./weather-hooks.js";
+import { MassApplyEffectHooks } from "./mass-apply-effect-hooks.js";
 import { MacroLinkContext } from "./macro-link-context.js";
 import { LinkedEffects } from "./linked-effects.js";
 import { ConditionalContentEnricher } from "./conditional-enricher.js";
@@ -60,6 +61,7 @@ export const PtuHooks = {
             Keywords,
             LowHpReminder,
             WeatherHooks,
+            MassApplyEffectHooks,
             MacroLinkContext,
             LinkedEffects,
             ConditionalContentEnricher,

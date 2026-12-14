@@ -7,17 +7,30 @@
     "origin": "",
     "effect": "The weather becomes a Thunderstorm for 5 rounds. While in a Thunderstorm, all non-Electric or Ground Type Pokémon lose a Tick of Hit Points at the beginning of their turn. Thunder never misses in a Thunderstorm.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.if04l0bjJi29sB4o",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "all"
+      }
+    ],
     "enabled": true,
     "slug": "thunderstorm",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:24.219Z",
+        "datetime": "2026-12-14T01:13:30.979Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -60,8 +73,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Electric",
     "category": "Status",
     "damageBase": "",
@@ -71,9 +86,6 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
     "tutorSlotCost": 0
   },
   "effects": [],
@@ -83,17 +95,17 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697666872721,
-    "modifiedTime": 1778200824271,
+    "modifiedTime": 1797221070934,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

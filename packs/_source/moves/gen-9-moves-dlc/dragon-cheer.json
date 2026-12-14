@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/types2/DragonIC_Icon.png",
   "system": {
     "origin": "",
-    "effect": "The user and allies within range become Pumped. While Pumped, the user's Critical Range is extended by 2, or 18+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end. @UUID[Compendium.ptu.effects.Item.GGzbwfYV5wqMIF9u]{Dragon Cheer}\n\n\nDragon-Types instead gain the Dragon Cheer effect, extending their Critical Range by 4, or 16+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end. @UUID[Compendium.ptu.effects.Item.n9OtXvRaxOgx1dQc]{Dragon Cheer: Dragon Type}",
+    "effect": "The user and allies within range become Pumped. While Pumped, the user's Critical Range is extended by 2, or 18+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end. @UUID[Compendium.ptu.effects.Item.n9OtXvRaxOgx1dQc]{Dragon Cheer}\n\n\nDragon-Types instead gain the Dragon Cheer effect, extending their Critical Range by 4, or 16+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end. ",
     "snippet": "",
     "rules": [
       {
@@ -24,13 +24,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:25.649Z",
+        "datetime": "2026-12-14T01:13:34.051Z",
         "version": {
-          "schema": 0.115,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -72,7 +72,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "type": "Dragon",
@@ -83,7 +84,8 @@
     "contestType": "",
     "stab": false,
     "damageBonus": 0,
-    "isStruggle": false
+    "isStruggle": false,
+    "tutorSlotCost": 0
   },
   "effects": [],
   "flags": {
@@ -103,11 +105,11 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.367",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.54",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1721747226102,
-    "modifiedTime": 1792740436050,
+    "modifiedTime": 1797210814202,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

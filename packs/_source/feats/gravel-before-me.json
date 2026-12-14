@@ -2,19 +2,21 @@
   "name": "Gravel Before Me",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a Critical Hit, or Faints.\nEffect: Create a Stealth Rock Hazard adjacent to your Pokémon.",
+    "effect": "Trigger: Your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a Critical Hit, or Faints.\nEffect: Create a @UUID[Compendium.ptu.moves.Item.XklsarNBfkknbU8O]{Stealth Rock} Hazard adjacent to your Pokémon.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "gravel-before-me",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.732Z",
+        "datetime": "2026-12-14T01:13:34.876Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,17 +50,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "prerequisites": [],
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Rock)"
+    ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Rock)",
     "name": "Gravel Before Me",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,20 +74,22 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Rock as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368078816,
-    "modifiedTime": 1778200830795,
+    "modifiedTime": 1797210815054,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 43800000,
-  "_id": "dLHpsJEBRNVt8XOv"
+  "_id": "dLHpsJEBRNVt8XOv",
+  "folder": null
 }

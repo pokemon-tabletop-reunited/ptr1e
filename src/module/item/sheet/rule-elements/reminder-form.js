@@ -63,6 +63,19 @@ class ReminderForm extends RuleElementForm {
         if (typeof formData.frequency === "string") {
             formData.frequency = formData.frequency.trim() || undefined;
         }
+
+        // Parse complex (non-tagify) predicate strings back to objects so they don't get
+        // double-encoded on the next render.
+        for (const field of ["predicate", "messagePredicate"]) {
+            if (typeof formData[field] === "string") {
+                if (formData[field].trim() === "") {
+                    delete formData[field];
+                } else {
+                    try { formData[field] = JSON.parse(formData[field]); }
+                    catch { /* sheet.js will surface the syntax error */ }
+                }
+            }
+        }
     }
 }
 

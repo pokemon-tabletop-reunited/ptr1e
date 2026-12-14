@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user’s Moves treat immunity against Normal and Fighting-Type Moves as neutral.",
+    "effect": "Ghost Types are not immune to the user's Normal and Fighting-Type Moves, dealing Neutral damage instead. Effectiveness modifiers from additional Types still apply.",
     "snippet": "",
     "rules": [
       {
@@ -19,14 +19,16 @@
     ],
     "enabled": true,
     "slug": "effect-scrappy",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.112,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2024-01-16T22:16:23.546Z",
+        "datetime": "2026-12-14T01:13:28.304Z",
         "version": {
-          "schema": null,
-          "foundry": "11.315",
-          "system": "4.0.13"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,14 +55,14 @@
       "show": true
     },
     "badge": null,
-    "context": null,
-    "contentSet": "",
-    "replacesSlug": ""
+    "context": null
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",
@@ -74,10 +76,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.6",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1703967350930,
-    "modifiedTime": 1776282766553,
+    "modifiedTime": 1797210808425,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

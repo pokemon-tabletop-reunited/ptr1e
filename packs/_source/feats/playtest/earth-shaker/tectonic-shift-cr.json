@@ -191,14 +191,16 @@
     ],
     "enabled": true,
     "slug": "tectonic-shift-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "tectonic-shift",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.584Z",
+        "datetime": "2026-12-14T01:13:31.492Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -234,20 +236,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Ground Out",
       "Master Focus or Intuition"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Earth Shaker",
-    "name": "Tectonic Shift [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "tectonic-shift",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Tectonic Shift [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -267,10 +268,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200829656,
+    "modifiedTime": 1797210811773,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

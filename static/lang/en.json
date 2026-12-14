@@ -21,10 +21,17 @@
   "TYPES.Item.condition": "Condition",
   "TYPES.Item.reference": "Reference",
   "TYPES.Item.spiritaction": "Spirit Action",
+  "TYPES.Item.recipe": "Recipe",
+  "TYPES.Item.recipePlural": "Recipes",
   "ITEM": {
     "ActionCost": "Action Cost",
     "AP": "Action Point Cost",
     "APBind": "Bind AP",
+    "APType": {
+      "Use": "Use",
+      "Bind": "Bind",
+      "Drain": "Drain"
+    },
     "StackSlugs": "Stack Slugs",
     "AddButton": "Add",
     "AddRulesButton": "New Rule Element",
@@ -181,7 +188,8 @@
     "ApplyEffect": "Apply Effect",
     "Reminder": "Reminder",
     "HealOnDamageDealt": "Heal on Damage Dealt",
-    "InstantChange": "Instant Change"
+    "InstantChange": "Instant Change",
+    "MassApplyEffect": "Mass Apply Effect"
   },
   "PTU": {
     "Skills": {
@@ -290,7 +298,7 @@
     "CapabilityNaturewalk": "Naturewalk",
     "CapabilityOther": "Other Capabilities",
 
-    "TutorPoints": "Tutor Points",
+    "TutorPoints": "Tutor Slots",
     "PokeedgePoints": "Poké Edge Points Used",
 
     "EvasionPhysical": "Physical<br>Evasion",
@@ -440,6 +448,16 @@
         "Off": "Off",
         "Players": "Players",
         "Opposition": "Opposition",
+        "All": "All",
+        "disabled": "Disabled",
+        "players": "Players",
+        "opposition": "Opposition",
+        "all": "All"
+      },
+      "ApplyToWeather": "Apply to Weather",
+      "ApplyEffect": {
+        "Allies": "Allies",
+        "Enemies": "Enemies",
         "All": "All"
       }
     },
@@ -775,6 +793,7 @@
       "MoveWhileSleeping": "You can't use moves while sleeping",
       "StatusAttackWhileRaging": "You cannot use a Status Move while Raging",
       "DisabledMove": "This move is disabled",
+      "InsufficientAP": "Not enough AP — need {cost} but only {available} available",
       "CannotAttack": "You cannot attack",
       "SuppressedMove": "While suppressed you can only use at-will moves",
       "ConfusionFail": "{name} hurt itself in its confusion! and takes {damage} damage.",
@@ -808,6 +827,8 @@
       "Damage": "Damage",
       "Apply": "Apply Damage",
       "CaptureRoll": "Capture Roll",
+      "CaptureCheck": "Capture Check",
+      "CriticalCapture": "Critical Capture",
       "CaptureNoTarget": "You need to target a Pokémon to capture",
       "CaptureWrongTarget": "You need to target a Pokémon to capture",
       "NoPokeballs": "You can't use an empty stack of Pokéballs",
@@ -1016,7 +1037,8 @@
         "ReplaceSelf": "Replace Self"
       },
       "ApplyEffect": {
-        "LinkedGroup": "Linked Group"
+        "LinkedGroup": "Linked Group",
+        "AffectsWeatherHint": "Adds to Weather instead of targeting individual actors. Requires GM to click 'Apply to Weather' in the chat message."
       },
       "Reminder": {
         "Message": "Message",
@@ -1056,6 +1078,16 @@
           "OnRoundStart": "On Round Start",
           "OnRoundEnd": "On Round End",
           "OnRoll": "On Roll"
+        }
+      },
+      "MassApplyEffect": {
+        "Mode": "Mode",
+        "IncludeSelf": "Include Self",
+        "TargetPredicate": "Target Predicate",
+        "Modes": {
+          "Party": "Grant to Trainer's Party",
+          "Allies": "Grant to All Allies",
+          "Emanation": "Grant in Emanation"
         }
       }
     },
@@ -1504,7 +1536,8 @@
         "NeedsAutomation": "Needs Automation",
         "Completed": "Completed",
         "RequiresSystemChanges": "Requires System Changes",
-        "NoAutomationNeeded": "No Automation Needed"
+        "NoAutomationNeeded": "No Automation Needed",
+        "Delete": "Should Be Deleted"
       },
       "Note": {
         "Label": "Dev Note",

@@ -2,19 +2,21 @@
   "name": "Glacial Ice",
   "system": {
     "origin": "",
-    "effect": "Your Ice-Type Pokémon gain Damage Reduction equal to your Type-Linked Skill Rank against Fighting, Fire, Rock, and Steel-Typed Attacks from which they would take Super-Effective Damage.",
+    "effect": "Effect: Your Ice-Type Pokémon gain Damage Reduction equal to your Athletics or Survival Rank against Fighting, Fire, Rock, and Steel-Typed Attacks from which they would take Super-Effective Damage.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "glacial-ice",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.445Z",
+        "datetime": "2026-12-14T01:13:33.542Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,17 +50,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "prerequisites": [],
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Ice)"
+    ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Ice)",
     "name": "Glacial Ice",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,20 +74,22 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Ice as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079263,
-    "modifiedTime": 1778200830478,
+    "modifiedTime": 1797210813657,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 34600000,
-  "_id": "Vdsv3DmTNYYI4hwp"
+  "_id": "Vdsv3DmTNYYI4hwp",
+  "folder": null
 }

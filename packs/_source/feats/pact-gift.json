@@ -48,14 +48,16 @@
     ],
     "enabled": true,
     "slug": "pact-gift",
+    "contentSet": "blessed-and-damned",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.972Z",
+        "datetime": "2026-12-14T01:13:35.524Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -90,22 +92,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "All your Patron's Major Gifts",
       "GM Permission"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Touched",
     "name": "Pact Gift",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "blessed-and-damned",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -123,10 +124,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368084371,
-    "modifiedTime": 1778200831019,
+    "modifiedTime": 1797210815627,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -175,14 +175,16 @@
     ],
     "enabled": true,
     "slug": "fire-bringer-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "fire-bringer",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.849Z",
+        "datetime": "2026-12-14T01:13:34.878Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -220,20 +222,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection (Fire)",
       "Novice Combat"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Fire Bringer",
-    "name": "Fire Bringer [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "fire-bringer",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Fire Bringer [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -253,10 +254,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830876,
+    "modifiedTime": 1797210815057,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

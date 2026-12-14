@@ -2,19 +2,21 @@
   "name": "Type Ace (Flying)",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon with at least 2 Tutor Points remaining.\nEffect: The target loses 2 Tutor Points and learns the Last Chance (Flying) or Type Strategist (Flying) Ability. You may target a Pokémon only once with Type Ace.\n@Embed[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b] @Embed[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b]{Last Chance (Flying)} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Flying)} Ability. You may target a Pokémon only once with Type Ace.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "type-ace-flying-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-ace-flying",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.474Z",
+        "datetime": "2026-12-14T01:13:36.218Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -40,7 +42,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,8 +54,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "All A or B options",
       "A: 2 Different Flying Type Pokémon",
@@ -63,12 +68,11 @@
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Type Ace",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "type-ace-flying"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -76,7 +80,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "2 Different Pokémon of the chosen Type, Type-Linked Skill* at Novice\nOR\nElemental Connection (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice\n*See Extras - Class Mechanics for details.",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "folder": "kBRyXSueIYERrDWQ",
@@ -86,11 +92,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767054040,
-    "modifiedTime": 1778200831544,
+    "modifiedTime": 1797210816349,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

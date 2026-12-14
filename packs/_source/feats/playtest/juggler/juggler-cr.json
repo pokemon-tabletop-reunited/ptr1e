@@ -30,14 +30,16 @@
     ],
     "enabled": true,
     "slug": "juggler-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "juggler",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:32.007Z",
+        "datetime": "2026-12-14T01:13:37.013Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -74,19 +76,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Acrobatics or Novice Guile"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Juggler",
-    "name": "Juggler [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "juggler",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Juggler [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -106,10 +107,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200832080,
+    "modifiedTime": 1797210817128,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

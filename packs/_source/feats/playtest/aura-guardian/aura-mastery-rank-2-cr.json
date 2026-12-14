@@ -220,14 +220,16 @@
     ],
     "enabled": true,
     "slug": "aura-mastery-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "aura-mastery-rank-2",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.301Z",
+        "datetime": "2026-12-14T01:13:35.988Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -252,7 +254,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -263,18 +266,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Aura Guardian",
       "Expert Intuition"
     ],
     "notes": "",
     "free": false,
-    "class": "Aura Guardian",
-    "contentSet": "class-rework",
-    "replacesSlug": "aura-mastery-rank-2",
-    "leagueLegal": false
+    "repeatable": false,
+    "class": "Aura Guardian"
   },
   "effects": [],
   "sort": 0,
@@ -290,10 +293,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1700000012643,
-    "modifiedTime": 1778200831368,
+    "modifiedTime": 1797210816097,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

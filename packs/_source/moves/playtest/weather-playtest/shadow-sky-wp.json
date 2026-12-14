@@ -10,14 +10,16 @@
     "rules": [],
     "enabled": true,
     "slug": "shadow-sky-wp",
+    "contentSet": "weather-playtest",
+    "replacesSlug": "shadow-sky",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:22.990Z",
+        "datetime": "2026-12-14T01:13:25.757Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -61,8 +63,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Shadow",
     "category": "Status",
     "damageBase": "--",
@@ -72,11 +76,8 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": [],
-    "contentSet": "weather-playtest",
-    "replacesSlug": "shadow-sky",
-    "leagueLegal": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "effects": [],
   "sort": 100000,
@@ -92,11 +93,11 @@
     }
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.21",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1707854135403,
-    "modifiedTime": 1778568323182,
+    "modifiedTime": 1797210806406,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

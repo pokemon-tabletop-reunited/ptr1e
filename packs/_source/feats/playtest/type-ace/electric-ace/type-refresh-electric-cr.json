@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "type-refresh-electric-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-refresh-electric",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.943Z",
+        "datetime": "2026-12-14T01:13:32.940Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -49,21 +51,20 @@
     },
     "ap": {
       "cost": 2,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Type Ace (Electric)"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Electric)",
     "name": "Type Refresh",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "type-refresh-electric",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -83,11 +84,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710766980587,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210813058,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

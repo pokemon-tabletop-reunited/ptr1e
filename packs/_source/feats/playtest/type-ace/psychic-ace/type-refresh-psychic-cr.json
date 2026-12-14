@@ -7,14 +7,16 @@
     "rules": [],
     "enabled": true,
     "slug": "type-refresh-psychic-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-refresh-psychic",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.296Z",
+        "datetime": "2026-12-14T01:13:33.191Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -37,7 +39,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -48,17 +51,20 @@
     },
     "ap": {
       "cost": 2,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "prerequisites": [],
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Psychic)"
+    ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Psychic)",
     "name": "Type Refresh",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "type-refresh-psychic"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -66,7 +72,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "folder": "VrgkSS17WexYz7or",
@@ -76,11 +84,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767168043,
-    "modifiedTime": 1778200830363,
+    "modifiedTime": 1797210813458,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

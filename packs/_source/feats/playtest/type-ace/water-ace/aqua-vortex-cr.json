@@ -2,19 +2,21 @@
   "name": "Aqua Vortex",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon hits with a damaging Water- Type attack\nEffect: All targets of the attack are put in a Vortex, and take a penalty to all Damage Rolls equal to your Type-Linked Skill Rank while in the Vortex.",
+    "effect": "Trigger: Your Pokémon hits with a damaging Water-Type attack\nEffect: All targets of the attack are put in a @UUID[Compendium.ptu.effects.Item.BuK1xNKNhBn1DZDu]{Vortex}, and take a penalty to all Damage Rolls equal to your Athletics or Intuition Rank while in the Vortex.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "aqua-vortex-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "aqua-vortex",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.941Z",
+        "datetime": "2026-12-14T01:13:32.502Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -38,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,20 +52,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Flood!",
       "Master Athletics or Intuition"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Water)",
     "name": "Aqua Vortex",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "aqua-vortex"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +74,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Flood!, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "XcQUaI99fZwCqY8z",
@@ -80,11 +87,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767228309,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210812742,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

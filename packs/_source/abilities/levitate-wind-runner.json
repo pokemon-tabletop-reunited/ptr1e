@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The Pokémon is immune to the damage and effects of Ground Type Moves, and gains a Levitate Speed of 4, or has existing Levitate Speeds increased by +2. Defensive.",
+    "effect": "The Pokémon is immune to the damage and effects of Ground Type Moves, and you have a total Levitate Speed equal to 4 plus half of the higher of your Acrobatics or Perception Rank.",
     "snippet": "",
     "rules": [
       {
@@ -13,7 +13,8 @@
         "mode": "add",
         "path": "system.modifiers.capabilities.levitate",
         "phase": "afterDerived",
-        "value": "4 + floor(max(@actor.system.skills.acrobatics.value.total/2,@actor.system.skills.perception.value.total/2))"
+        "value": "4 + floor(max(@actor.system.skills.acrobatics.value.total/2,@actor.system.skills.perception.value.total/2))",
+        "priority": null
       },
       {
         "key": "Effectiveness",
@@ -24,14 +25,16 @@
     ],
     "enabled": true,
     "slug": "levitate-wind-runner",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:16.463Z",
+        "datetime": "2026-12-14T01:13:28.706Z",
         "version": {
-          "schema": 0.112,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -63,13 +66,13 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "tier": "",
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false
+    "tutorSlotCost": 0,
+    "automation": []
   },
   "effects": [],
   "ownership": {
@@ -77,19 +80,22 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1692968394056,
-    "modifiedTime": 1778200816498,
+    "modifiedTime": 1797210808856,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "_id": "SKJicSWmXBMtgNpo",
-  "sort": 0
+  "sort": 0,
+  "folder": null
 }

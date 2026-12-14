@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "apparition-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "apparition",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.650Z",
+        "datetime": "2026-12-14T01:13:36.475Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -51,7 +53,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,19 +65,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection (Ghost)",
       "Novice Intimidate or Novice Occult Education"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Apparition",
-    "name": "Apparition [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "apparition",
-    "leagueLegal": false
+    "name": "Apparition [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -94,10 +97,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200831721,
+    "modifiedTime": 1797210816597,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

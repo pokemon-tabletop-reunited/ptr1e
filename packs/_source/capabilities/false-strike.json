@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:41:18.609Z",
+        "datetime": "2026-12-14T01:13:27.630Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -31,8 +31,8 @@
       "Capture Technique"
     ],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "scene",
+      "max": 2,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -47,22 +47,39 @@
       "standard": false,
       "rapid": false,
       "shift": false,
-      "free": false,
+      "free": true,
       "extended": false
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "no-automation-needed",
       "devNote": "",
-      "showInTokenPanel": false
+      "showInTokenPanel": false,
+      "used": null
     }
   },
-  "_id": "dQ3pQXZtBVg9vEwd"
+  "_id": "dQ3pQXZtBVg9vEwd",
+  "folder": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781472,
+    "modifiedTime": 1797210807728,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
 }

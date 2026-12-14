@@ -4,19 +4,21 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon who are Alluring smell very pleasant. Once per day, they may act as if they were a Bait Item. If a Pokémon learns the Move Sweet Scent and does not have the Alluring Capability, they gain the Alluring Capability.",
+    "effect": "Pokémon who are Alluring smell very pleasant. Once per day, they may act as if they were a @UUID[Compendium.ptu.items.Item.hTnlXJmwPgdbDWXL]{Bait} Item. If a Pokémon learns the Move @UUID[Compendium.ptu.moves.Item.nJhqaS0PzJJ7w1pS]{Sweet Scent} and does not have the Alluring Capability, they gain the Alluring Capability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "alluring",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:49.972Z",
+        "datetime": "2026-12-14T01:13:27.821Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -27,8 +29,8 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "daily",
+      "max": 1,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,27 +50,34 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "contentSet": "",
-    "replacesSlug": ""
+    "leagueLegal": false
   },
   "_id": "kxQazrYjhK3WLEXG",
   "effects": [],
-  "folder": null,
   "sort": 8900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1693042188180,
-    "modifiedTime": 1778200849992,
+    "modifiedTime": 1797210807923,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

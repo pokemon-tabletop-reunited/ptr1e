@@ -2,19 +2,21 @@
   "name": "Mindbreak",
   "system": {
     "origin": "",
-    "effect": "Target: Your Psychic-Type Pokémon\nEffect: While this Feature is Bound, the target’s damaging Psychic-Type Moves gain a +1 Bonus to Effect Range and a +3 Bonus to Damage Rolls for each of the following conditions that the target is suffering: Bad Sleep, Confusion, Curse, Disabled, Flinch, Infatuation, Rage, or Suppression.",
+    "effect": "Target: Your Psychic-Type Pokémon\nEffect: While this Feature is Bound, the target’s damaging Psychic-Type Moves gain a +1 Bonus to Effect Range and a +3 Bonus to Damage Rolls for each of the following conditions that the target is suffering: @UUID[Compendium.ptu.effects.Item.eV20dozhkjLHhciF]{Bad Sleep}, @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confusion}, @UUID[Compendium.ptu.effects.Item.Su7r4LU2xSVK9WY6]{Curse}, @UUID[Compendium.ptu.effects.Item.GUKAMwsFi0EJ56WD]{Disabled}, @UUID[Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA]{Flinch}, @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuation}, @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Rage}, or @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppression}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "mindbreak",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.599Z",
+        "datetime": "2026-12-14T01:13:34.162Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -38,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -49,20 +52,21 @@
     },
     "ap": {
       "cost": 2,
-      "bind": true
+      "bind": true,
+      "type": "bind"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Psionic Sponge",
       "Adept Focus or Occult Education"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Psychic)",
     "name": "Mindbreak",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -73,20 +77,22 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Psionic Sponge, Type-Linked Skill at Adept",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368081709,
-    "modifiedTime": 1778200830629,
+    "modifiedTime": 1797210814336,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 39100000,
-  "_id": "a8gQUwR01VcDN5iE"
+  "_id": "a8gQUwR01VcDN5iE",
+  "folder": null
 }

@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Mind's Eye",
   "type": "ability",
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user’s Accuracy cannot be lowered, their attacks cannot have Accuracy Penalties (such as from Illuminate), the user is immune to the Blind condition (but not Total Blindness), and the user ignores any Evasion not directly derived from Stats (such as from the Sand Veil Ability, or from moves like Minimize).\n\nGhost Types are not immune to the user's Normal and Fighting-Type Moves.",
+    "effect": "The user’s Accuracy cannot be lowered, their attacks cannot have Accuracy Penalties (such as from Illuminate), the user is immune to the Blind condition (but not Total Blindness), and the user ignores any Evasion not directly derived from Stats (such as from the Sand Veil Ability, or from moves like Minimize).\n\nGhost Types are not immune to the user's Normal and Fighting-Type Moves, dealing Neutral damage. Effectiveness modifiers from additional Types still apply.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -13,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:16.010Z",
+        "datetime": "2026-12-14T01:13:27.319Z",
         "version": {
-          "schema": 0.112,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -53,7 +52,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "tier": "",
@@ -65,19 +65,22 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.57",
-    "coreVersion": "14.367",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1705059205287,
-    "modifiedTime": 1793170292987,
+    "modifiedTime": 1797210807691,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "_id": "7CnWHVifBYYddGdw",
-  "sort": 0
+  "sort": 0,
+  "folder": null
 }

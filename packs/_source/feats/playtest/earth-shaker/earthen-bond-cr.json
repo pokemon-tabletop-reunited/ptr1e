@@ -47,14 +47,16 @@
     ],
     "enabled": true,
     "slug": "earthen-bond-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "earthen-bond",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.421Z",
+        "datetime": "2026-12-14T01:13:31.040Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -90,19 +92,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Earth Shaker"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Earth Shaker",
-    "name": "Earthen Bond [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "earthen-bond",
-    "leagueLegal": false,
-    "repeatable": false
+    "name": "Earthen Bond [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -122,10 +123,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200829484,
+    "modifiedTime": 1797210811264,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

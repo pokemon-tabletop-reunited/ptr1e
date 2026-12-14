@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "prism-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "prism",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.292Z",
+        "datetime": "2026-12-14T01:13:33.190Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -50,7 +52,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -61,18 +64,19 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elemental Connection (Normal)",
       "Novice General Education or Novice Charm"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Prism",
-    "name": "Prism [CR]",
-    "contentSet": "class-rework",
-    "replacesSlug": "prism"
+    "name": "Prism [CR]"
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -86,10 +90,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1699736627730,
-    "modifiedTime": 1778200830363,
+    "modifiedTime": 1797210813457,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

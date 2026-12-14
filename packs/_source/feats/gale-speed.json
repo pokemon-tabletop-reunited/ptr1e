@@ -2,7 +2,7 @@
   "name": "Gale Speed",
   "system": {
     "origin": "",
-    "effect": "Choose Celebrate or Gale Wings. You gain the chosen Ability.",
+    "effect": "Choose @UUID[Compendium.ptu.abilities.Item.xhjgbopRyNS1nOHB]{Celebrate} or @UUID[Compendium.ptu.abilities.Item.M8S9REAd5icUN9Kg]{Gale Wings}. You gain the chosen Ability.",
     "snippet": "",
     "rules": [
       {
@@ -16,14 +16,16 @@
       },
       {
         "key": "ChoiceSet",
-        "flag": "move",
+        "flag": "galespeed",
         "adjustName": false,
         "choices": [
           {
-            "value": "Compendium.ptu.abilities.Item.xhjgbopRyNS1nOHB"
+            "value": "Compendium.ptu.abilities.Item.xhjgbopRyNS1nOHB",
+            "label": "Celebrate"
           },
           {
-            "value": "Compendium.ptu.abilities.Item.M8S9REAd5icUN9Kg"
+            "value": "Compendium.ptu.abilities.Item.M8S9REAd5icUN9Kg",
+            "label": "Gale Wings"
           }
         ]
       },
@@ -31,19 +33,21 @@
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "{item|flags.ptu.rulesSelections.move}"
+        "uuid": "{item|flags.ptu.rulesSelections.galespeed}"
       }
     ],
     "enabled": true,
     "slug": "gale-speed",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.102Z",
+        "datetime": "2026-12-14T01:13:30.066Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -66,7 +70,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -77,20 +82,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Raging Winds Rank 1",
       "Master Acrobatics or Perception"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Wind Runner",
     "automation": [],
     "name": "Gale Speed",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": ""
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -101,20 +107,22 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Raging Winds Rank 1, Master Acrobatics or Perception",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079311,
-    "modifiedTime": 1778200829165,
+    "modifiedTime": 1797210810343,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 13300000,
-  "_id": "CPgRy9YRYBwHysIY"
+  "_id": "CPgRy9YRYBwHysIY",
+  "folder": null
 }

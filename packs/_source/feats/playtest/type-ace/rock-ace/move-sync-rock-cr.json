@@ -5,19 +5,21 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon.\nEffect: Pick a Move in the target’s Move List. The picked move is now permanently Rock Type, and may have different effects. See the @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.kU0R3FuHkZagi7Un] section for more information and suggestions.",
+    "effect": "Target: Your Pokémon\nEffect: Pick a Move in the target’s Move List. The picked move is now permanently Rock Type, and may have different effects. See the @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.kU0R3FuHkZagi7Un] section for more information and suggestions.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "move-sync-rock-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "move-sync-rock",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.115Z",
+        "datetime": "2026-12-14T01:13:32.940Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -41,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -52,23 +55,23 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "3 Type Ace (Rock) Features"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Rock)",
-    "contentSet": "class-rework",
-    "replacesSlug": "move-sync-rock",
-    "leagueLegal": false
+    "repeatable": false,
+    "class": "Type Ace (Rock)"
   },
   "effects": [],
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "no-automation-needed",
       "devNote": ""
     }
   },
@@ -78,11 +81,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767188045,
-    "modifiedTime": 1778200830186,
+    "modifiedTime": 1797210813061,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

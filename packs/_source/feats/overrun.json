@@ -17,14 +17,16 @@
     ],
     "enabled": true,
     "slug": "overrun",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.972Z",
+        "datetime": "2026-12-14T01:13:35.525Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -59,22 +61,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Conqueror's March",
       "Expert Acrobatics or Athletics"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Rider",
     "automation": [],
     "name": "Overrun",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -93,14 +94,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368078822,
-    "modifiedTime": 1778200831019,
+    "modifiedTime": 1797210815630,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 50700000,
-  "_id": "jHVvNQeMyWDS7h4n"
+  "_id": "jHVvNQeMyWDS7h4n",
+  "folder": null
 }

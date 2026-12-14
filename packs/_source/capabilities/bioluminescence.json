@@ -6,17 +6,27 @@
     "origin": "",
     "effect": "The user generates a 5-meter radius of bright light when in dark areas with a 5-meter dim illumination beyond that. This light reveals invisible creatures and psychic residue.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "TokenLight",
+        "value": {
+          "bright": 5,
+          "dim": 10
+        }
+      }
+    ],
     "enabled": true,
     "slug": "bioluminescence",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:49.972Z",
+        "datetime": "2026-12-14T01:13:27.821Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -27,7 +37,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -36,7 +46,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,27 +58,33 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
-    "contentSet": "",
-    "replacesSlug": ""
+    "leagueLegal": false
   },
   "_id": "h9ZPDMNiqGTivW2f",
   "effects": [],
-  "folder": null,
   "sort": 8600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "Light radius set, invisible revealing not",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1693042188180,
-    "modifiedTime": 1778200849992,
+    "modifiedTime": 1797210807922,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

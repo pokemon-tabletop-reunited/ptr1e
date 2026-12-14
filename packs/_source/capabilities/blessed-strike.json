@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Messiah: Scene x3 – Free Action\nSigner: Free Action\nTrigger: You hit an enemy with a Struggle Attack\nMessiah Effect: Your Struggle Attack’s Type matches that of your Patron. If your Patron has two Types, choose one.\nSigner Effect: Your Struggle Attack deals Typeless Damage.",
+    "effect": "@UUID[Compendium.ptu.feats.Item.kNFe3VaimLkzLQtj]{Messiah}: Scene x3 – Free Action\n@UUID[Compendium.ptu.feats.Item.5B2wuKKqsSaVOPG2]{Signer}: Free Action\nTrigger: You hit an enemy with a Struggle Attack\nMessiah Effect: Your Struggle Attack’s Type matches that of your Patron. If your Patron has two Types, choose one.\nSigner Effect: Your Struggle Attack deals Typeless Damage.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -13,15 +13,24 @@
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.022Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Legendary Blessing"
+    ],
     "frequency": {
       "type": "custom",
       "max": null,
@@ -44,12 +53,12 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "automationStatus": "needs-automation",
@@ -57,5 +66,20 @@
       "showInTokenPanel": false,
       "used": null
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781907,
+    "modifiedTime": 1797210808066,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

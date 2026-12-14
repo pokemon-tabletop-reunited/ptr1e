@@ -156,6 +156,8 @@
                     <span class="tlu-skill-rank">{{skill.rankLabel}}</span>
                     {{#if skill.maxed}}
                     <span class="tlu-skill-maxed"><i class="fas fa-star"></i></span>
+                    {{else if skill.levelLocked}}
+                    <span class="tlu-skill-na" title="Requires Level {{skill.unlockLevel}} ({{skill.edgeName}})"><i class="fas fa-lock"></i> {{skill.unlockLevel}}</span>
                     {{else if skill.unavailable}}
                     <span class="tlu-skill-na" title="{{skill.edgeName}} not found in compendium">—</span>
                     {{else}}

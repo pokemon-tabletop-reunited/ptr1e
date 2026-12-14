@@ -5,23 +5,25 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Ground-Type Pokémon is hit by a Special attack.\nEffect: The target resists the triggering attack one step further, and gains +1 Attack, Special Attack, and Speed Combat Stages. Geothermal Energy may be used only once per Scene on an specific Pokémon.\nBonus: Your Ground-Type Pokémon are immune to the Frozen condition.",
+    "effect": "Trigger: Your Ground-Type Pokémon is hit by a Special attack\nEffect: The target resists the triggering attack one step further, and gains +1 Attack, Special Attack, and Speed Combat Stages. Geothermal Energy may be used only once per Scene on an specific Pokémon.\nBonus: Your Ground-Type Pokémon are immune to the @UUID[Compendium.ptu.effects.Item.7F4dkJoDuD7wNcEK]{Frozen} condition.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "geothermal-energy-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "geothermal-energy",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.465Z",
+        "datetime": "2026-12-14T01:13:27.964Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
-    "referenceEffect": "",
+    "referenceEffect": "Compendium.ptu.effects.Item.VG6ODuYdcBvmn8Bn",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -41,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -52,21 +55,25 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Type Ace (Ground)"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Ground)",
-    "contentSet": "class-rework",
-    "replacesSlug": "geothermal-energy"
+    "repeatable": false,
+    "class": "Type Ace (Ground)"
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_id": "4JMJN4pXwr5FwpWQ",
@@ -75,11 +82,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767103373,
-    "modifiedTime": 1778200828533,
+    "modifiedTime": 1797210808245,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

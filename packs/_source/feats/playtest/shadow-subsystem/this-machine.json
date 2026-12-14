@@ -6,19 +6,46 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Shadow Pokémon is afflicted with a Volatile Status Affliction.\nEffect: Make a flat DC 11 Save. If successful, the target is not afflicted with the triggering Volatile Status Affliction.\nBonus: Your Shadow Pokémon receives +5 Bonus Damage for each Status Affliction they have.",
+    "effect": "Target: Your Shadow Pokémon is afflicted with a Volatile Status Affliction\nEffect: Make a flat DC 11 Save. If successful, the target is not afflicted with the triggering Volatile Status Affliction.\nBonus: Your Shadow Pokémon receives +5 Bonus Damage for each Status Affliction they have.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "thismachine",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.thismachine}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "this-machine",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.834Z",
+        "datetime": "2026-12-14T01:13:36.727Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -40,7 +67,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,17 +79,18 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Tyrant",
       "Expert Command"
     ],
     "notes": "",
     "free": false,
-    "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "repeatable": false,
+    "class": "Tyrant"
   },
   "effects": [],
   "sort": 0,
@@ -70,15 +99,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697680910062,
-    "modifiedTime": 1778200831899,
+    "modifiedTime": 1797210816859,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

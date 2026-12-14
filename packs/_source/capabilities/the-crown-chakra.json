@@ -1,12 +1,11 @@
 {
-  "folder": null,
   "name": "The Crown Chakra",
   "type": "capability",
   "_id": "ToLo2O89su4dpqHQ",
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Your Psychic Type Pokémon's Psychic-Type Moves can hit and affect Dark-Type targets, and the target can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effects from those.",
+    "effect": "Your Psychic Type Pokémon's Psychic-Type Moves can hit and affect Dark-Type targets (effectiveness modifiers from additional Types still apply), and the target can see through the @UUID[Compendium.ptu.abilities.Item.hm6xNix5GQLmHa2r]{Illusion} Ability, Moves with the @CompSearch[Moves keywords=Illusion]{Illusion} keyword, and effect created by the @UUID[Compendium.ptu.capabilities.Item.fzzVyOiDHNP0Aiuf]{Illusionist} Capability, ignoring all effects from those.",
     "snippet": "",
     "rules": [
       {
@@ -22,13 +21,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:35.540Z",
+        "datetime": "2026-12-14T01:13:27.185Z",
         "version": {
-          "schema": null,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -48,7 +47,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -59,7 +59,8 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false
   },
@@ -70,5 +71,20 @@
       "automationStatus": "needs-automation",
       "devNote": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781393,
+    "modifiedTime": 1797210807538,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

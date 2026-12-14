@@ -1,0 +1,26 @@
+{
+  "folder": "0aGP4ZOu96F0g4tz",
+  "name": "Macro: Light Screen",
+  "type": "script",
+  "_id": "XvH9tqeC0XitmMYH",
+  "author": null,
+  "approver": null,
+  "img": "systems/ptu/static/css/images/icons/automated_icon.png",
+  "scope": "global",
+  "command": "const itemUuid = context.message?.flags?.ptu?.reminder?.item;\nconst item = await fromUuid(itemUuid);\n\nconsole.log(item);",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797221749384,
+    "modifiedTime": 1797221853069,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

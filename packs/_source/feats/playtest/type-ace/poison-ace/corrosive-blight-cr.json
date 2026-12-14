@@ -2,19 +2,21 @@
   "name": "Corrosive Blight",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon hits a foe with a Poison-Type Attack\nEffect: The target gains the Blight Condition. Blighted targets lose a Tick of Hit Points upon being hit by any attack, and can be cured with a Save of 15+ or methods that cure Poison. In Acid Rain Weathers, Blighted creatures are also Blinded and the Save to cure Blight is instead 17+.",
+    "effect": "Trigger: Your Pokémon hits a foe with a Poison-Type Attack\nEffect: The target gains the Blight Condition. Blighted targets lose a Tick of Hit Points upon being hit by any attack, and can be cured with a Save of 15+ or methods that cure @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poison}. In Acid Rain Weathers, Blighted creatures are also @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} and the Save to cure Blight is instead 17+.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "corrosive-blight-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "corrosive-blight",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.464Z",
+        "datetime": "2026-12-14T01:13:27.963Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -38,7 +40,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -49,20 +52,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Potent Venom",
       "Master Intimidate or Stealth"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Poison)",
     "name": "Corrosive Blight",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "class-rework",
-    "replacesSlug": "corrosive-blight"
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +74,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Potent Venom, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "E8wJQDEhEHa6JamL",
@@ -80,11 +87,11 @@
     "default": 0
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1710767150956,
-    "modifiedTime": 1778200828533,
+    "modifiedTime": 1797210808244,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

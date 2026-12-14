@@ -39,14 +39,16 @@
     ],
     "enabled": true,
     "slug": "hidden-power",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.942Z",
+        "datetime": "2026-12-14T01:13:32.502Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -80,21 +82,20 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Rune Master"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Rune Master",
     "name": "Hidden Power",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -112,14 +113,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368084433,
-    "modifiedTime": 1778200830013,
+    "modifiedTime": 1797210812742,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "sort": 27000000,
-  "_id": "P3YHPSP6ZiIlK0lg"
+  "_id": "P3YHPSP6ZiIlK0lg",
+  "folder": null
 }

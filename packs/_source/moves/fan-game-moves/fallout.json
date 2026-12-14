@@ -3,7 +3,7 @@
   "type": "move",
   "flags": {
     "ptu": {
-      "automationStatus": "requires-system-changes",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null,
       "showInTokenPanel": true
@@ -15,17 +15,30 @@
     "origin": "",
     "effect": "The weather becomes Nuclear Fallout for 3 rounds. While in Nuclear Fallout, all non-Nuclear or Steel Type Pokmon lose a Tick of Hit Points at the beginning of their turn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.ng3DWyBY3q82XGhc",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "fallout",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:23.517Z",
+        "datetime": "2026-12-14T01:13:29.050Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -55,7 +68,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -66,8 +80,10 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "type": "Nuclear",
     "category": "Status",
     "damageBase": "--",
@@ -77,11 +93,10 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
+    "tutorSlotCost": 0,
     "name": "",
     "automation": [],
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": ""
+    "useCount": 0
   },
   "ownership": {
     "default": 0
@@ -91,10 +106,10 @@
   "sort": 1200000,
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.21",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1689606523899,
-    "modifiedTime": 1778568005978,
+    "modifiedTime": 1797219050105,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

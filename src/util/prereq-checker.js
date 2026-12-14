@@ -33,6 +33,8 @@ const CLASS_FEATURES_RE = /^(?<n>[0-9]+|A|One|Two|Three|Four|Five|Six|Seven|Eigh
 const POKEMON_FRIENDSHIP_RE = /^(?<n>[0-9]+|A|One|Two|Three|Four|Five|Six|Seven|Eight|Nine) Friendship (?<amount>[0-9]+) Pok[e\u00e9]mon$/i;
 // "[at least] N Feature(s) with the [KEYWORD] tag" e.g. "Two Features with the [Orders] tag"
 const KEYWORD_FEATURES_RE = /^(?:at least )?(?<n>[0-9]+|A|One|Two|Three|Four|Five|Six|Seven|Eight|Nine) Features? with the \[(?<keyword>[^\]]+)\] (tag|keyword)$/i;
+// Skill rank-up unlocks based on trainer progression: "Adept Skills Unlocked", "Virtuoso Unlocked", etc.
+const SKILL_UNLOCK_RE = /^(?<rank>Adept|Expert|Master) Skills Unlocked$|^Virtuoso Unlocked$/i;
 
 // Maps human-readable stat names to actor.system.stats keys
 const STAT_NAME_MAP = {
@@ -184,8 +186,12 @@ export function buildActorPrereqContext(actor) {
             if (typeof friendship === 'number') pokemonFriendships.push(friendship);
         }
     }
+    const advancement = game.settings.get("ptu", "variant.trainerAdvancement");
+    const progression = CONFIG.PTU.data.trainerProgressions[advancement]
+        ?? CONFIG.PTU.data.trainerProgressions["ptr-update"];
     return {
         level: actor.system.level.current ?? 1,
+        skillUnlocks: progression.skillUnlocks ?? {},
         itemNames,
         itemBaseNames,
         itemNameSlugs,
@@ -240,6 +246,15 @@ export function checkSinglePrereq(text, ctx, testDict={}) {
     // Level X
     const levelMatch = mainText.match(LEVEL_RE);
     if (levelMatch) return ctx.level >= parseInt(levelMatch.groups.lv);
+
+    // "Adept Skills Unlocked" / "Expert Skills Unlocked" / "Master Skills Unlocked" / "Virtuoso Unlocked"
+    const skillUnlockMatch = text.match(SKILL_UNLOCK_RE);
+    if (skillUnlockMatch) {
+        const rankName = skillUnlockMatch.groups?.rank;
+        const key = rankName ? rankName.toLowerCase() + "Skills" : "virtuoso";
+        const requiredLevel = ctx.skillUnlocks?.[key];
+        return requiredLevel !== undefined ? ctx.level >= requiredLevel : true;
+    }
 
     // Single minimum skill rank: "Expert Combat" or "Novice Survival or Stealth"
     const skillMatch = mainText.match(SINGLE_MIN_SKILL_RANK_RE);

@@ -6,19 +6,21 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon with at least 2 Tutor Points\n\nEffect: The target loses 2 Tutor Points and learns Shadow Call or Type Strategist for the Shadow Type. You may target a Pokémon only once with Shadowblooded.",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.PwzyF5HoXMN6BTJD]{Shadow Call} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist} for the Shadow Type. You may target a Pokémon only once with Shadowblooded.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "shadowblooded",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:28.628Z",
+        "datetime": "2026-12-14T01:13:28.520Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -40,7 +42,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,16 +54,17 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Tyrant"
     ],
     "notes": "",
     "free": false,
-    "class": "Tyrant",
-    "contentSet": "",
-    "replacesSlug": ""
+    "repeatable": false,
+    "class": "Tyrant"
   },
   "effects": [],
   "sort": 0,
@@ -69,15 +73,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1697680571175,
-    "modifiedTime": 1778200828680,
+    "modifiedTime": 1797210808842,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

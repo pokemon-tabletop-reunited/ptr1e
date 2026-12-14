@@ -5,19 +5,21 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Your Pokémon’s damaging Ice-Type Moves Freeze their target on a roll of 19+. If a Move already has a chance to Freeze a target, this Effect Range is instead increased by +2. Additionally, your Pokémon’s damaging Physical Moves deal additional damage equal to twice your Type-Linked Skill Rank against Frozen targets.",
+    "effect": "Effect: Your Pokémon’s damaging Ice-Type Moves @UUID[Compendium.ptu.effects.Item.7F4dkJoDuD7wNcEK]{Freeze} their target on a roll of 19+. If a Move already has a chance to Freeze a target, this Effect Range is instead increased by +2. Additionally, your Pokémon’s damaging Physical Moves deal additional damage equal to twice your Athletics or Survival Rank against Frozen targets.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "glacial-floe-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "glacial-floe",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:31.300Z",
+        "datetime": "2026-12-14T01:13:35.987Z",
         "version": {
-          "schema": null,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -41,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -52,16 +55,17 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Type Ace (Ice)"
     ],
     "notes": "",
     "free": false,
-    "class": "Type Ace (Ice)",
-    "contentSet": "class-rework",
-    "replacesSlug": "glacial-floe"
+    "repeatable": false,
+    "class": "Type Ace (Ice)"
   },
   "effects": [],
   "flags": {
@@ -72,11 +76,11 @@
     }
   },
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
+    "systemVersion": "4.4.3.61",
     "createdTime": 1751140224503,
-    "modifiedTime": 1778200831368,
+    "modifiedTime": 1797210816095,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

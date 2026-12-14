@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Prerequisites: @UUID[Compendium.ptu.capabilities.Item.uIz7kJ3tVQvXnghu]\nMessiah: Static\nSigner: Rapid Action\nMessiah Effect: Choose a Damaging Move on your Patron’s Level Up List that has a Damage Base of 8 or lower and matches one of their Types. You learn this Move.\nSigner Effect: You instead gain this chosen Move until end of combat. You may choose a different Move each time you activate this Sign.",
+    "effect": "Prerequisites: @UUID[Compendium.ptu.capabilities.Item.uIz7kJ3tVQvXnghu]\n@UUID[Compendium.ptu.feats.Item.kNFe3VaimLkzLQtj]{Messiah}: Static\n@UUID[Compendium.ptu.feats.Item.5B2wuKKqsSaVOPG2]{Signer}: Rapid Action\nMessiah Effect: Choose a Damaging Move on your Patron’s Level Up List that has a Damage Base of 8 or lower and matches one of their Types. You learn this Move.\nSigner Effect: You instead gain this chosen Move until end of combat. You may choose a different Move each time you activate this Sign.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -13,15 +13,24 @@
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.531Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Legendary Blessing"
+    ],
     "frequency": {
       "type": "custom",
       "max": null,
@@ -44,12 +53,12 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "automationStatus": "needs-automation",
@@ -57,5 +66,20 @@
       "showInTokenPanel": false,
       "used": null
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210779537,
+    "modifiedTime": 1797210805338,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

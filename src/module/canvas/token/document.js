@@ -282,6 +282,14 @@ class PTUTokenDocument extends TokenDocument {
         }, "overland")];
         return action;
     }
+
+    distanceTo(targetToken, options) {
+        const gridSize = game.canvas.grid.size;
+        // let's just use x, y, and elevation directly
+        const dist = Math.sqrt(Math.pow(this.x - targetToken.x, 2) + Math.pow(this.y - targetToken.y, 2) + Math.pow(((this.elevation ?? 0) - (targetToken.elevation ?? 0)) * gridSize, 2));
+        const radii = (Math.max(this.width / 2, this.height / 2) + Math.max(targetToken.width / 2, targetToken.height / 2)) * gridSize;
+        return Math.max(( dist - radii ) / gridSize, 0);
+    }
 }
 
 export { PTUTokenDocument }

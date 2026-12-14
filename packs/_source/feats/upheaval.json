@@ -2,19 +2,21 @@
   "name": "Upheaval",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon uses the Groundshaper Capability, or a Move with the Groundsource keyword\nEffect: Your Pokémon may make a Trip Attempt as a Free Action against any Pokémon targeted by the Move, or standing on a square changed by the Groundshaper capability. Your Pokémon gains a bonus to their Combat Roll equal to half of your Type-Linked Skill Rank.",
+    "effect": "Trigger: Your Pokémon uses the @UUID[Compendium.ptu.capabilities.Item.gneJRPErFFv5Kz3g]{Groundshaper} Capability, or a Move with the Groundsource keyword\nEffect: Your Pokémon may make a @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip} Attempt as a Free Action against any Pokémon targeted by the Move, or standing on a square changed by the Groundshaper capability. Your Pokémon gains a bonus to their Combat Roll equal to half of your Perception or Intuition Rank.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "upheaval",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:30.599Z",
+        "datetime": "2026-12-14T01:13:34.510Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,20 +50,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Mold the Earth",
       "Master Perception or Intuition"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Ground)",
     "name": "Upheaval",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -71,20 +75,23 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Mold the Earth, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079169,
-    "modifiedTime": 1778200830629,
+    "modifiedTime": 1797210814655,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 41300000,
-  "_id": "bTCZAlwBV6Bpenw2"
+  "_id": "bTCZAlwBV6Bpenw2",
+  "folder": null
 }

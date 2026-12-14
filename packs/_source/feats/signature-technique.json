@@ -2,19 +2,21 @@
   "name": "Signature Technique",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon with at least 2 Tutor Points remaining\nEffect: The target loses 2 Tutor Points. Choose one Move on the Target’s Move List. That Move becomes the target’s Signature Technique, and you may apply one of the modifications listed below to the Move. The Move being modified must fit the category of the modification, and you must have the associated Training Feature to apply a modification. A Pokémon may only have one Signature Technique at a time. If you choose to teach a Pokémon a different Signature Technique, the old one is lost, and 1 Tutor Point is refunded. 1 Tutor Point is also refunded if the Pokémon ever forgets a Signature Technique Move.  See Extras - Techniques / Talents / Lessons / Achievements / Manipulations for details.\nSignature Technique Modifications:\n»» Cone, Line, Burst, and Blast Moves: Scattershot, Shock and Awe, Vicious Storm\n»» Single Target Moves: Guarding Strike, Unbalancing Blow, Reliable Attack\n»» Damaging Moves: Alternative Energy, Bloodied Speed, Double Down\n»» Status Moves: Burst of Motivation, Surpreme Concentration, Double Curse",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot. Choose one Move on the Target’s Move List. That Move becomes the target’s Signature Technique, and you may apply one of the modifications listed below to the Move. The Move being modified must fit the category of the modification, and you must have the associated Training Feature to apply a modification. A Pokémon may only have one Signature Technique at a time. If you choose to teach a Pokémon a different Signature Technique, the old one is lost, and 1 Tutor Point is refunded. 1 Tutor Point is also refunded if the Pokémon ever forgets a Signature Technique Move.  See Extras - Techniques / Talents / Lessons / Achievements / Manipulations for details.\nSignature Technique Modifications:\n»» Cone, Line, Burst, and Blast Moves: Scattershot, Shock and Awe, Vicious Storm\n»» Single Target Moves: Guarding Strike, Unbalancing Blow, Reliable Attack\n»» Damaging Moves: Alternative Energy, Bloodied Speed, Double Down\n»» Status Moves: Burst of Motivation, Surpreme Concentration, Double Curse",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "signature-technique",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:29.585Z",
+        "datetime": "2026-12-14T01:13:31.492Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -36,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -47,20 +50,21 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Elite Trainer",
       "Expert Command"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Ace Trainer",
     "name": "Signature Technique",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": ""
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -75,10 +79,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
     "createdTime": 1683368079077,
-    "modifiedTime": 1778200829656,
+    "modifiedTime": 1797210811775,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

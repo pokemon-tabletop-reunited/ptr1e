@@ -381,6 +381,19 @@ class MigrationRunner extends MigrationRunnerBase {
         }
     }
 
+    async runSystemMigrations(migrations) {
+        if (migrations.length === 0) return;
+
+        const promises = [];
+        // migrate system compendiums
+        for (const compendium of game.packs) {
+            if (compendium.metadata.packageType !== "system") continue;
+            // get all the documents so they're loaded
+            promises.push(compendium.getDocuments().then(() => this.#migrateDocuments(compendium, migrations)));
+        }
+        return Promise.allSettled(promises);
+    }
+
     async runMigration(force = false) {
         const schemaVersion = {
             latest: MigrationRunner.LATEST_SCHEMA_VERSION,

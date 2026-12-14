@@ -6,21 +6,21 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Psychic-Type Pokémon.\nEffect: The target loses 2 Tutor Points, and gains the Cluster Mind Ability.",
+    "effect": "Target: Your Psychic-Type Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot, and gains the @UUID[Compendium.ptu.abilities.Item.f8tIfjUCzGkIOah4]{Cluster Mind} Ability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "psionic-wellspring-cr",
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
-      "version": 0.119,
+      "version": 0.122,
       "lastMigration": {
-        "datetime": "2026-06-28T12:56:35.393Z",
+        "datetime": "2026-12-14T01:13:29.667Z",
         "version": {
-          "schema": null,
-          "foundry": "14.364",
-          "system": "4.4.3.34"
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
         }
       }
     },
@@ -32,7 +32,7 @@
     "keywords": [
       "Branch",
       "Playtest",
-      "CR"
+      "Class Rework"
     ],
     "frequency": {
       "type": "at-will",
@@ -44,7 +44,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -55,14 +56,16 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
     "prerequisites": [
-      "Type Ace (Psychic) [CR]"
+      "Type Ace (Psychic)"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "Type Ace (Psychic)"
   },
   "effects": [],
@@ -81,5 +84,19 @@
       "LBFormulaOverrideFlag": false,
       "ReplacementItemFlag": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210783127,
+    "modifiedTime": 1797210809805,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

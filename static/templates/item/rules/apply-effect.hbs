@@ -1,6 +1,6 @@
 <div class="form-group">
     <label class="short">{{localize "PTU.RuleEditor.General.Affects"}}</label>
-    <div class="d-flex flex-row justify-content-evenly">
+    <div class="d-flex flex-row justify-content-evenly" style="flex-wrap: wrap; gap: 0.25rem;">
         <label class="">
             {{localize "PTU.RuleEditor.General.Target"}}
             <input type="radio" name="system.rules.{{index}}.affects" value="target" {{#if (is rule.affects "target")}}checked{{/if}}>
@@ -8,6 +8,18 @@
         <label class="">
             {{localize "PTU.RuleEditor.General.Origin"}}
             <input type="radio" name="system.rules.{{index}}.affects" value="origin" {{#if (is rule.affects "origin")}}checked{{/if}}>
+        </label>
+        <label class="" title="{{localize "PTU.RuleEditor.ApplyEffect.AffectsWeatherHint"}}">
+            {{localize "PTU.Weather.ApplyEffect.Allies"}}
+            <input type="radio" name="system.rules.{{index}}.affects" value="allies" {{#if (is rule.affects "allies")}}checked{{/if}}>
+        </label>
+        <label class="" title="{{localize "PTU.RuleEditor.ApplyEffect.AffectsWeatherHint"}}">
+            {{localize "PTU.Weather.ApplyEffect.Enemies"}}
+            <input type="radio" name="system.rules.{{index}}.affects" value="enemies" {{#if (is rule.affects "enemies")}}checked{{/if}}>
+        </label>
+        <label class="" title="{{localize "PTU.RuleEditor.ApplyEffect.AffectsWeatherHint"}}">
+            {{localize "PTU.Weather.ApplyEffect.All"}}
+            <input type="radio" name="system.rules.{{index}}.affects" value="all" {{#if (is rule.affects "all")}}checked{{/if}}>
         </label>
     </div>
 </div>

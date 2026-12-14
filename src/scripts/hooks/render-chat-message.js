@@ -1,4 +1,5 @@
 import { applyEffectsFromUsage } from "../../module/message/usage.js";
+import { applyPendingWeatherEffects } from "../../module/message/weather-apply.js";
 
 export const RenderChatMessage = {
     listen() {
@@ -45,11 +46,27 @@ export const RenderChatMessage = {
 
                     const hasEffects = domains.some(domain => {
                         const entry = originActor.synthetics.applyEffects[domain];
-                        return (entry?.target?.length > 0) || (entry?.origin?.length > 0);
+                        return (entry?.target?.length > 0) || (entry?.origin?.length > 0) || (entry?.allies?.length > 0) || (entry?.enemies?.length > 0) || (entry?.all?.length > 0);
                     });
 
                     if (hasEffects) $applyButton.show();
                 })();
+            }
+
+            // Wire up the "Apply to Weather" button on weather-apply messages.
+            if (message.flags?.ptu?.context?.type === "weather-apply") {
+                const $weatherButton = $html.find(".button.apply-to-weather[data-action='apply-to-weather']");
+                if (!game.user.isGM) {
+                    $weatherButton.prop("disabled", true);
+                } else if (message.flags?.ptu?.weatherApply?.applied) {
+                    $weatherButton.prop("disabled", true);
+                } else {
+                    $weatherButton.on("click", async event => {
+                        event.preventDefault();
+                        await applyPendingWeatherEffects(message);
+                        $weatherButton.prop("disabled", true);
+                    });
+                }
             }
 
             // Append reminder UI for reminder messages
