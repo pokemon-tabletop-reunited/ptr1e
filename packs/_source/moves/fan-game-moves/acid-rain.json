@@ -15,7 +15,18 @@
     "origin": "",
     "effect": "The weather becomes Acid Rain for 3 rounds. While in Acid Rain, all non-Poison or Steel Type Pokmon lose a Tick of Hit Points at the beginning of their turn. In addition, Venoshock counts targets in Acid Rain as being Poisoned.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.tsaBhP8Xb68OQFki",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "acid-rain",
     "contentSet": "",
@@ -98,7 +109,7 @@
     "systemVersion": "4.4.3.61",
     "coreVersion": "14.371",
     "createdTime": 1689606523899,
-    "modifiedTime": 1797210809297,
+    "modifiedTime": 1797215510735,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

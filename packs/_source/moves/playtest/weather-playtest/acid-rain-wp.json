@@ -7,7 +7,18 @@
     "origin": "",
     "effect": "The weather becomes @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.IAEQNRN3dhavHlYn] for 5 rounds.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.WGGiQ8Oay55WeEjz",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "acid-rain-wp",
     "contentSet": "weather-playtest",
@@ -97,7 +108,7 @@
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
     "createdTime": 1707854135403,
-    "modifiedTime": 1797210811961,
+    "modifiedTime": 1797215694181,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

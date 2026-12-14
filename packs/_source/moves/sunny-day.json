@@ -6,7 +6,18 @@
     "origin": "",
     "effect": "The weather becomes Sunny for 5 rounds. While Sunny, Fire-Type Attacks gain a +5 bonus to Damage Rolls, and Water-Type Attacks suffer a -5 Damage penalty.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.HQ6XonUyVaSsFqKZ",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "sunny-day",
     "contentSet": "",
@@ -95,7 +106,7 @@
     "systemVersion": "4.4.3.61",
     "coreVersion": "14.371",
     "createdTime": 1692963260348,
-    "modifiedTime": 1797210813920,
+    "modifiedTime": 1797215863681,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

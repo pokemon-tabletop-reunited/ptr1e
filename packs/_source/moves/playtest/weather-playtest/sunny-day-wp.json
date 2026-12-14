@@ -7,7 +7,18 @@
     "origin": "",
     "effect": "The weather becomes @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.ETqz0t2fRNU5t0Ty] for 5 rounds.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.8WiOH4IOYo2geGWJ",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "all"
+      }
+    ],
     "enabled": true,
     "slug": "sunny-day-wp",
     "contentSet": "weather-playtest",
@@ -97,7 +108,7 @@
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
     "createdTime": 1707854135403,
-    "modifiedTime": 1797210814461,
+    "modifiedTime": 1797214167497,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

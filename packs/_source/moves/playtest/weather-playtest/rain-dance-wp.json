@@ -7,7 +7,18 @@
     "origin": "",
     "effect": "The weather becomes @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.1BAkTJOr6EgKdt6j] for 5 rounds.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.ivcFORwpOWT0PAwd",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "rain-dance-wp",
     "contentSet": "weather-playtest",
@@ -97,7 +108,7 @@
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
     "createdTime": 1707854135403,
-    "modifiedTime": 1797210813921,
+    "modifiedTime": 1797216536017,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
