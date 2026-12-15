@@ -6,12 +6,13 @@ on:
     types:
         - completed
     branches:
-        - release
+        - master
   push:
-    branches: [release]
+    branches: [master]
 
 jobs:
     release:
+        if: github.event.repository.fork == false
         runs-on: ubuntu-latest
 
         steps:
