@@ -33,6 +33,17 @@
                     <div class="move-info-row">
                         <div class="move-info-col">
                             <div class="move-other-info mt-2">
+                                <span style="flex: 0 0 100%;">
+                                    PREREQ 
+                                    <input 
+                                        type="text" 
+                                        class="ptu-tagify system-prerequisites" 
+                                        name="" 
+                                        value="{{json item.system.prerequisites}}" 
+                                        data-dtype="JSON"
+                                        disabled
+                                    />
+                                </span>
                                 <span class="d-flex justify-content-between" style="flex: 0 0 100%;">
                                     <span>Category</span>
                                     <input class="fb-80" type="text" value="{{item.system.category}}" placeholder="" disabled/>
@@ -82,6 +93,10 @@
 
         {{!-- Details Tab --}}
         <div class="tab details h-100" data-group="primary" data-tab="details">
+            <div class="item-row">
+                <label for="system.prerequisites">{{localize "ITEM.Prerequisites"}}</label>
+                <input type="text" class="ptu-tagify system-prerequisites" name="system.prerequisites" value="{{json item.system.prerequisites}}" data-dtype="JSON"/>
+            </div>
             <div class="item-row">
                 <label for="system.category">{{localize "ITEM.Category"}}</label>
                 <input class="ml-1 mr-1" name="system.category" type="text" value="{{item.system.category}}" placeholder="{{localize "ITEM.Category"}}"/>
