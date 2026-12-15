@@ -103,6 +103,7 @@ export const Init = {
                     condition:    "ptu.effects",
                     species:      "ptu.species",
                     item:         "ptu.items",
+                    recipe:       "ptu.items",
                     capability:   "ptu.capabilities",
                     pokeedge:     "ptu.poke-edges",
                     reference:    "ptu.references",
