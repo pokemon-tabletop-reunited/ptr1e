@@ -1,0 +1,93 @@
+{
+  "name": "Chemist",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may craft any Chemistry Recipe for which you qualify using your Chemistry Set.\n\n@UUID[Compendium.ptu.references.Item.wHQXfH4e6Wkef3Xi]{Enhancers}\n@UUID[Compendium.ptu.references.Item.puhMrcKwed0nEl9Q]{Pester Balls: Disorient}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "chemist-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "chemist",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.067Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Repel Crafter"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Chemistry)",
+    "name": "Chemist [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "D2gdYC215goQ9kt2",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210810344,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

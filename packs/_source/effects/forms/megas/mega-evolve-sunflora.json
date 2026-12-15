@@ -1,0 +1,108 @@
+{
+  "folder": "TuFJ2nmx9i2k6KYk",
+  "name": "Mega Evolve: Sunflora",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "This effect will mega-evolve your Sunflora.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "TokenImage",
+        "predicate": [
+          "species:sunflora",
+          "self:pokemon:shiny"
+        ],
+        "value": "/systems/ptu/static/images/sprites/192s_MEGA.webp"
+      },
+      {
+        "key": "TokenImage",
+        "predicate": {
+          "and": [
+            "species:sunflora",
+            {
+              "not": "self:pokemon:shiny"
+            }
+          ]
+        },
+        "value": "/systems/ptu/static/images/sprites/192_MEGA.webp"
+      },
+      {
+        "key": "TemporarySpecies",
+        "predicate": [
+          "species:sunflora"
+        ],
+        "uuid": "Compendium.ptu.species.Item.K0btgG1N0VpUjeNt"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [
+          "species:sunflora"
+        ],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.CeUqr8ahRKATBmTe"
+      }
+    ],
+    "enabled": true,
+    "slug": "mega-evolve-sunflora",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.785Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1696236636263,
+    "modifiedTime": 1797210809906,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "WhQT4RShbjSdTUN3",
+  "sort": 0
+}

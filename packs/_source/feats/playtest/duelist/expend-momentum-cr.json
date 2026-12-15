@@ -1,0 +1,94 @@
+{
+  "name": "Expend Momentum",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: Your Pokémon under the effects of @UUID[Compendium.ptu.feats.Item.FLSt79Zix8j69T07]{Focused Training}\nEffect: Apply one of the following effects on the target by spending that much Momentum.\n- Spend 1 Momentum: Your Pokémon regains use of a EOT Frequency Move.\n- Spend 3 Momentum: Your Pokémon regains a use of Scene Frequency Move. May be chosen only once per Scene per Pokémon.\n- Spend 5 Momentum: Your Pokémon regains a use of Daily Frequency Move. May be chosen only once per Day per Pokémon.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "expend-momentum-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "expend-momentum",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.503Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Orders",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Duelist"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Duelist",
+    "name": "Expend Momentum [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "6BFkQUukKEiABV4G",
+  "_id": "Py1EOAuNHuL2Fwm8",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210812744,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

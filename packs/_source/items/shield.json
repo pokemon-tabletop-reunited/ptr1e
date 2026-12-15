@@ -1,0 +1,123 @@
+{
+  "name": "Shield",
+  "system": {
+    "origin": "",
+    "effect": "A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Shields grant +1 Evasion. They may be readied as a Standard Action to instead grant +4 Evasion and 10 Damage Reduction until the end of your next turn, but also cause you to become Slowed for that duration. If used Two-Handed, shields can also function as a @UUID[Compendium.ptu.items.Item.JccjfwiMey2O55mx]{Small Melee Weapon}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.evasion.physical.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.evasion.special.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.evasion.speed.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "shield",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.783Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.dBg5buuImguROMaE",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Equipment",
+      "Off-Hand",
+      "Both Hands"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "quantity": "1",
+    "category": "",
+    "cost": "3000",
+    "consumable": "0",
+    "subtype": "",
+    "container": false,
+    "automation": [],
+    "name": "Shield",
+    "useCount": 0
+  },
+  "type": "item",
+  "img": "/systems/ptu/static/css/images/icons/item_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368797926,
+    "modifiedTime": 1797210810921,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 43500000,
+  "_id": "amyGa2iDJk9KgbQM",
+  "folder": null
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Weightless Step",
+  "system": {
+    "origin": "",
+    "effect": "You gain the @UUID[Compendium.ptu.abilities.Item.9nkIfAs2uDYCUGfb]{Infiltrator} Ability.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.9nkIfAs2uDYCUGfb"
+      }
+    ],
+    "enabled": true,
+    "slug": "weightless-step",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.743Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ninja",
+      "Expert Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ninja",
+    "automation": [],
+    "name": "Weightless Step",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Ninja, Expert Stealth",
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079021,
+    "modifiedTime": 1797210815861,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 52400000,
+  "_id": "kB2igptUoeG5vG2v",
+  "folder": null
+}

@@ -1,0 +1,95 @@
+{
+  "name": "Fossil Restoration",
+  "system": {
+    "origin": "",
+    "effect": "Target: A Fossil you are reviving\nEffect: The resulting Pokémon is born with 2 fewer Tutor Points, and gains its second Basic Ability. If it has only has one Basic Ability, it gains one of its Advanced Abilities, chosen by the GM. This Feature does not affect how the Pokémon continues to gain Abilities.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "fossil-restoration",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.829Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Paleontology Research Field",
+      "Branch",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Paleontologist",
+      "Novice Pokemon Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Paleontology)",
+    "name": "Fossil Restoration",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Paleontologist, Novice Pokemon Education"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079055,
+    "modifiedTime": 1797210813992,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 36300000,
+  "_id": "X5ewVtNnCLL8rchW"
+}

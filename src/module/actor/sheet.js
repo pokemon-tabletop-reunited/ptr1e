@@ -29,15 +29,18 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
                     const maxHp = this.actor.system.health.max;
                     const totalHp = this.actor.system.health.total;
                     const injuries = this.actor.system.health.injuries;
-                    if(injuries === 0 && hp === maxHp) return ui.notifications.info(`${this.actor.name} is already at full health!`);
+                    const pp = this.actor.system.pp.value;
+                    const maxPp = this.actor.system.pp.max;
+                    if(injuries === 0 && hp === maxHp && pp === maxPp) return ui.notifications.info(`${this.actor.name} is already at full health!`);
                     if(injuries <= 3) {
                         await this.actor.update({
                             "system.health.value": totalHp,
-                            "system.health.injuries": 0
+                            "system.health.injuries": 0,
+                            "system.pp.value": maxPp
                         });
                         await ChatMessage.create({
                             speaker: {alias: this.actor.name},
-                            content: `${this.actor.name} was healed to full health! (${hp} -> ${totalHp}) and healed ${injuries} injuries! (${injuries} -> 0)`
+                            content: `${this.actor.name} was healed to full health! (${hp} -> ${totalHp}) and healed ${injuries} injuries! (${injuries} -> 0) and restored PP! (${pp} -> ${maxPp})`
                         })
                     } 
                     else {
@@ -47,11 +50,12 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
 
                         const newMax = this.actor.system.health.max;
                         await this.actor.update({
-                            "system.health.value": newMax
+                            "system.health.value": newMax,
+                            "system.pp.value": maxPp
                         });
                         await ChatMessage.create({
                             speaker: {alias: this.actor.name},
-                            content: `${this.actor.name} was healed to full health! (${hp} -> ${newMax}) and healed 3 injuries! (${injuries} -> ${Math.max(0, injuries - 3)})`
+                            content: `${this.actor.name} was healed to full health! (${hp} -> ${newMax}) and healed 3 injuries! (${injuries} -> ${Math.max(0, injuries - 3)}) and restored PP! (${pp} -> ${maxPp})`
                         })
                     }
                 }
@@ -73,17 +77,87 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
         new ActorConfig(this.actor).render(true);
     }
 
+    get isEditable() {
+        return super.isEditable && (game.user.isGM || !this.actor.isUsageProhibited({ notify: false }));
+    }
+
     
 	/** @override */
 	async getData() {
 		const data = await super.getData();
 		data.config = CONFIG.PTU.data;
+		data.ppVariant = game.settings.get("ptu", "variant.usePP");
+        data.isGM = game.user.isGM;
         return data;
     }
 
     /** Emulate a sheet item drop from the canvas */
     async emulateItemDrop(data) {
         return this._onDropItem({ preventDefault: () => { } }, data);
+    }
+
+    /**
+     * Find a real owned item by its _id from the actor's items collection.
+     * With the item template using item.id (not realId) for data-item-id on real items,
+     * a direct lookup is always sufficient.
+     * @param {string} itemId  The data-item-id value (an _id for real items)
+     * @returns {Item|null}
+     */
+    _getOwnedItemByRealId(itemId) {
+        return this.actor.items.get(itemId) ?? null;
+    }
+
+    /**
+     * Materialize a phantom item: create it as a real owned item on the actor and return it.
+     * Phantom items are synthetic items shown on the sheet but not persisted to the database.
+     * @param {string} itemId  The data-item-id of the phantom item (struggle realId or spirit action compendium _id)
+     * @returns {Promise<Item|null>}
+     */
+    async _materializePhantomItem(itemId) {
+        // All phantoms (struggles and spirit actions) are registered in actor.phantomItems
+        const actorPhantom = this.actor.phantomItems?.get(itemId);
+        if (!actorPhantom) return null;
+
+        const ptuFlags = actorPhantom.flags?.ptu ?? {};
+        const sourceUuid = ptuFlags.sourceUuid;
+        const variantData = ptuFlags.phantomData;
+
+        let itemData;
+        if (sourceUuid && variantData) {
+            // Struggle phantom: build a typed copy from the compendium base entry
+            const baseItem = await fromUuid(sourceUuid);
+            if (baseItem) {
+                itemData = baseItem.toObject();
+                // Apply variant-specific overrides
+                itemData.name = variantData.name;
+                itemData.img = variantData.img;
+                itemData.system.type = variantData.type;
+                itemData.system.category = variantData.category;
+                itemData.system.range = variantData.range;
+                itemData.system.ac = variantData.ac;
+                itemData.system.damageBase = variantData.damageBase;
+                itemData.system.isStruggle = true;
+                itemData.system.isRangedStruggle = variantData.isRangedStruggle ?? false;
+            } else {
+                itemData = actorPhantom.toObject();
+            }
+        } else {
+            // Spirit action phantom (or generic): use the item data directly
+            itemData = actorPhantom.toObject();
+        }
+
+        // Strip phantom metadata so the created item is a normal owned item.
+        // Set materializedFrom so prepareMoves can suppress the phantom for this actor.
+        delete itemData._id;
+        if (itemData.flags?.ptu) {
+            delete itemData.flags.ptu.phantom;
+            delete itemData.flags.ptu.sourceUuid;
+            delete itemData.flags.ptu.phantomData;
+        }
+        foundry.utils.setProperty(itemData, 'flags.ptu.materializedFrom', itemId);
+
+        const [created] = await this.actor.createEmbeddedDocuments('Item', [itemData]);
+        return created ?? null;
     }
 
     async openNotes() {
@@ -145,6 +219,7 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
         const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
         const actor = this.actor;
         const allowed = Hooks.call("dropActorSheetData", actor, this, data);
+        const target = event.target;
         if (allowed === false) return;
 
         // Case 1 - Money
@@ -199,9 +274,17 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
                     return false;
                 }
             }
-            
             // For other items, use the standard drop handling
-            return super._onDrop(event);
+            const fakeEvent = new Event("drop"); // For some reason, the event loses its data when passed to the item drop handler, so we have to create a new one and attach the data manually
+            Object.defineProperty(fakeEvent, "target", {
+                get: () => target,
+            })
+            Object.defineProperty(fakeEvent, "dataTransfer", {
+                value: {
+                    getData: () => JSON.stringify({ type: "Item", uuid: data.uuid }),
+                },
+            });
+            return super._onDrop(fakeEvent);
         }
         else {
             return super._onDrop(event);

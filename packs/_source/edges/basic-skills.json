@@ -1,0 +1,310 @@
+{
+  "name": "Basic Skills",
+  "system": {
+    "origin": "",
+    "effect": "You Rank Up a Skill from Pathetic to Untrained, or Untrained to Novice. You may take this Edge multiple times.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "system.skills.acrobatics.value.mod",
+            "label": "acrobatics",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.acrobatics.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.athletics.value.mod",
+            "label": "athletics",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.athletics.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.charm.value.mod",
+            "label": "charm",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.charm.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.combat.value.mod",
+            "label": "combat",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.combat.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.command.value.mod",
+            "label": "command",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.command.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.generalEd.value.mod",
+            "label": "generalEd",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.generalEd.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.medicineEd.value.mod",
+            "label": "medicineEd",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.medicineEd.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.occultEd.value.mod",
+            "label": "occultEd",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.occultEd.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.pokemonEd.value.mod",
+            "label": "pokemonEd",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.pokemonEd.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.techEd.value.mod",
+            "label": "techEd",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.techEd.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.focus.value.mod",
+            "label": "focus",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.focus.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.guile.value.mod",
+            "label": "guile",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.guile.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.intimidate.value.mod",
+            "label": "intimidate",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.intimidate.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.intuition.value.mod",
+            "label": "intuition",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.intuition.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.perception.value.mod",
+            "label": "perception",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.perception.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.stealth.value.mod",
+            "label": "stealth",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.stealth.value.total}",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "value": "system.skills.survival.value.mod",
+            "label": "survival",
+            "predicate": [
+              {
+                "lte": [
+                  "{actor|system.skills.survival.value.total}",
+                  2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "{item|flags.ptu.rulesSelections.basicSkills}",
+        "value": 1,
+        "priority": 10,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "basic-skills",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.307Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Skill"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [],
+    "notes": "",
+    "free": false,
+    "repeatable": true,
+    "name": "Basic Skills",
+    "useCount": 0
+  },
+  "type": "edge",
+  "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "-",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683367953790,
+    "modifiedTime": 1797210805257,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "HSJnMW0wcFNtbhp7",
+  "sort": 0,
+  "folder": null
+}

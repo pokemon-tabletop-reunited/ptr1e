@@ -1,0 +1,112 @@
+{
+  "folder": "MSOd61MfWpXDlAfE",
+  "name": "Frenzy",
+  "type": "feat",
+  "_id": "cJITHOSKRHJJEnhi",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Condition: You must be @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Enraged} to use this Feature\nEffect: You may immediately take your turn with Priority. If you do, you are instantly cured of @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} and @UUID[Compendium.ptu.effects.Item.OzGm9ZwyLd8yEhCK]{Stuck}, and for the rest of this turn gain a +2 Bonus to Critical Hit Range, +2 Bonus to Movement Speed, and +2 Bonus to Acrobatics, Athletics, Combat, and Intimidate Checks.\nBonus: You gain the @UUID[Compendium.ptu.abilities.Item.l0RWurLqH7ER4k13]{Anger Point} Ability.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.l0RWurLqH7ER4k13"
+      }
+    ],
+    "enabled": true,
+    "slug": "frenzy-cr",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.511Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.deaPtzhOnTlPZ4nB",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Berserker",
+      "Adept Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Berserker",
+    "name": "Frenzy [CR]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "used": null,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210786895,
+    "modifiedTime": 1797210814658,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "folder": "F8TUNvOCEnUFlpxZ",
+  "name": "Bedrock Foundation",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Rock-Type Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Point, and gains the @UUID[Compendium.ptu.abilities.Item.af9Spqi2HBsMlq5r]{Heavy Metal} Ability.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "bedrock-foundation-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "bedrock-foundation",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.214Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "At Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Rock)"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Rock)"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_id": "gRZN13ouEf5JC0PY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710767188045,
+    "modifiedTime": 1797210815365,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

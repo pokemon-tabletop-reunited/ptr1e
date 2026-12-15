@@ -1,0 +1,95 @@
+{
+  "name": "Debilitate",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Poison-Type Pokémon\nEffect: While this Feature is Bound, when the target sucessfully hits a Poisoned or Blighted foe with a Poison- Type Move, the foe gains a -2 penalty to Accuracy Rolls and Evasion for one full round.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "debilitate",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.510Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Orders",
+      "Stratagem",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Bind 2 AP - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": true,
+      "type": "bind"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Potent Venom",
+      "Adept Intimidate or Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Poison)",
+    "name": "Debilitate",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Potent Venom, Type-Linked Skill at Adept"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084396,
+    "modifiedTime": 1797210814655,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 41400000,
+  "_id": "bWbqtbndR7zYz1Mw"
+}

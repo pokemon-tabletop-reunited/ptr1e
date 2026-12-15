@@ -1,0 +1,93 @@
+{
+  "name": "Apothecary",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effects: You gain use any Apothecary Recipe for which you qualify.\n@UUID[Compendium.ptu.references.Item.7CaMXneTmpDyK93G]{Restorative Science}\n@UUID[Compendium.ptu.references.Item.qWz1Re2Hy51kPz7H]{Super Cures}\n@UUID[Compendium.ptu.references.Item.Nrj5IX1uTO6ql5VF]{Hyper Cures}\n@UUID[Compendium.ptu.references.Item.MDDtt5kSC9dWVOV7]{Performance Enhancers}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "apothecary-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "apothecary",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.725Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Medicine Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Apothecary)",
+    "name": "Apothecary [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "t61TbzR85SGcuOjn",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816854,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

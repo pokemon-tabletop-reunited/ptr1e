@@ -1,0 +1,170 @@
+{
+  "name": "Basic Ranged Attacks",
+  "system": {
+    "origin": "",
+    "effect": "Choose one of @UUID[Compendium.ptu.capabilities.Item.nAIkONF3gtaYfEyX]{Firestarter}, @UUID[Compendium.ptu.capabilities.Item.ut911FJQTWb21u98]{Fountain}, @UUID[Compendium.ptu.capabilities.Item.O0LMo4PRnTk008ds]{Freezer}, @UUID[Compendium.ptu.capabilities.Item.St6x6ofobU8ztcts]{Guster}, @UUID[Compendium.ptu.capabilities.Item.M4cCdF20AGXHoFm7]{Materializer}, or @UUID[Compendium.ptu.capabilities.Item.v3QyNdZYDVwlG2tY]{Zapper}. Struggle Attacks modified by that Capability may now be made at a range of up to 6 meters. This Poké Edge may be taken multiple times, selecting a different Capability each time.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "bra",
+        "choices": [
+          {
+            "value": "bug",
+            "label": "Bug"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "dragon",
+            "label": "Dragon"
+          },
+          {
+            "value": "electric",
+            "label": "Electric"
+          },
+          {
+            "value": "fairy",
+            "label": "Fairy"
+          },
+          {
+            "value": "fighting",
+            "label": "Fighting"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "flying",
+            "label": "Flying"
+          },
+          {
+            "value": "ghost",
+            "label": "Ghost"
+          },
+          {
+            "value": "grass",
+            "label": "Grass"
+          },
+          {
+            "value": "ground",
+            "label": "Ground"
+          },
+          {
+            "value": "ice",
+            "label": "Ice"
+          },
+          {
+            "value": "poison",
+            "label": "Poison"
+          },
+          {
+            "value": "psychic",
+            "label": "Psychic"
+          },
+          {
+            "value": "rock",
+            "label": "Rock"
+          },
+          {
+            "value": "steel",
+            "label": "Steel"
+          },
+          {
+            "value": "water",
+            "label": "Water"
+          }
+        ]
+      },
+      {
+        "key": "RollOption",
+        "domain": "struggle",
+        "option": "{item|flags.ptu.rulesSelections.bra}:ranged"
+      }
+    ],
+    "enabled": true,
+    "slug": "basic-ranged-attacks",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Firestarter or Fountain or Freezer or Guster or Materializer or Zapper"
+    ],
+    "cost": "1 TP",
+    "tutorSlotCost": 0,
+    "name": "Basic Ranged Attacks",
+    "useCount": 0
+  },
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/poke_edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Firestarter, Fountain, Freezer, Guster, Materializer, or Zapper",
+      "automationStatus": "needs-automation",
+      "devNote": "Has a type selection Choice Set, but currently doesn't do anything to add or alter existing Struggle Moves",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683369202718,
+    "modifiedTime": 1797210805253,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 2100000,
+  "_id": "WkzCUjTOCTI60Uwg",
+  "folder": null
+}

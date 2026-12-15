@@ -1,0 +1,144 @@
+{
+  "name": "Leadership",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose one of @UUID[Compendium.ptu.feats.Item.yTHe2znwPvXoBUJC]{Ravager Orders}, @UUID[Compendium.ptu.feats.Item.m0mQ75HwcMpOL7YS]{Marksman Orders}, @UUID[Compendium.ptu.feats.Item.KyV5hPmKqaJTvMgK]{Trickster Orders}, @UUID[Compendium.ptu.feats.Item.zy3F5IZmiosjU2HJ]{Guardian Orders}, or @UUID[Compendium.ptu.feats.Item.Phenl8QYGXnXaWm5]{Precision Orders}. You gain the chosen Feature and the @UUID[Compendium.ptu.edges.Item.heioWMGV1L57da0d]{Leader} Edge, even if you do not meet their prerequisites.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.edges.Item.heioWMGV1L57da0d"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "leadership",
+        "prompt": "Which Orders do you want?",
+        "choices": [
+          {
+            "value": "Compendium.ptu.feats.Item.yTHe2znwPvXoBUJC",
+            "label": "Ravager Orders"
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.m0mQ75HwcMpOL7YS",
+            "label": "Marksman Orders"
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.KyV5hPmKqaJTvMgK",
+            "label": "Trickster Orders"
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.zy3F5IZmiosjU2HJ",
+            "label": "Guardian Orders"
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.Phenl8QYGXnXaWm5",
+            "label": "Precision Orders"
+          }
+        ],
+        "allowedDrops": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.leadership}"
+      }
+    ],
+    "enabled": true,
+    "slug": "leadership-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "leadership",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.964Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Complex Orders",
+      "Expert Command"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Commander",
+    "name": "Leadership [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "g4rkUfI9kme8LqBH",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    },
+    "LocknKey": {
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210808245,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "4OygxLsFcnjmHG2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "Cheers",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: You use [Orders]\nEffect: The target or targets of the triggering [Orders] are Cheered for 1 full round. While Cheered, the target’s Combat Stages cannot be lowered by foe’s attacks, features, or abilities. This Feature costs 0 AP if the triggering effect affects only one ally, and costs 1 AP if it affects two or more.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "cheers",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "X AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Cheerleader"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Cheerleader",
+    "name": "Cheers",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Cheerleader",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081712,
+    "modifiedTime": 1797210813658,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 35300000,
+  "_id": "WMQUAtDYxYJwCrvt"
+}

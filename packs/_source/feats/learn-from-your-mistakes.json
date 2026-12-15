@@ -1,0 +1,94 @@
+{
+  "name": "Learn From Your Mistakes",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon fails a Skill Check\nEffect: Your Pokémon may re-roll the Skill Check with a Bonus equal to its number of Smart Dice from Poffins.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "learn-from-your-mistakes",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Smart Scheme Rank 1"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Style Expert (Smart)",
+    "name": "Learn From Your Mistakes",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Smart Scheme Rank 1",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079288,
+    "modifiedTime": 1797210813058,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 28600000,
+  "_id": "QX9KvqOcGFSEN3wd",
+  "folder": null
+}

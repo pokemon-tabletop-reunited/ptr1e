@@ -1,0 +1,120 @@
+{
+  "name": "Pheromone Markers",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You hit a foe with a damaging Bug-Type attack\nEffect: The triggering foe gains 1 Pheromone Stack. Your Bug-Type attacks gain a +2 bonus to Accuracy Rolls and +1 Critical Hit range against foes for each Pheromone Stack they have. Once per Scene per foe, when they gain their third or higher Pheromone Stack, you may choose to roll 1d6. On a result of 1 or 2, the foe becomes @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confused}; on a result of 3 or 4 the foe becomes @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}; on a result of 5 or 6 the foe becomes @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Enraged}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "and": [
+            "capability:arachnids-embrace-cr"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "phase": "applyAEs",
+        "value": "",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "and": [
+            "capability:monarchs-embrace-cr"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "phase": "applyAEs",
+        "value": "",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "pheromone-markers-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "pheromone-markers",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.216Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Enhanced Embrace Rank 1"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Swarmlord",
+    "name": "Pheromone Markers [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "2w8uOoFFqeqsSyHE",
+  "_id": "nm3AId1i9zKfHPSw",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816345,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Type Ace (Water)",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b]{Last Chance (Water)} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Water)} Ability. You may target a Pokémon only once with Type Ace.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "type-ace-water-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-ace-water",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.878Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "Branch",
+      "Type Linked (Water)",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "All A or B options",
+      "A: 2 Different Water Type Pokémon",
+      "A: Novice Athletics or Intuition",
+      "B: Elemental Connection (Water)",
+      "B: 1 Water Type Pokémon",
+      "B: Novice Athletics or Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Water)",
+    "name": "Type Ace",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "prereqBackup": "2 Different Pokémon of the chosen Type, Type-Linked Skill* at Novice\nOR\nElemental Connection (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice\n*See Extras - Class Mechanics for details.",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "folder": "XcQUaI99fZwCqY8z",
+  "_id": "eRIZooGQJken2qa9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710767228309,
+    "modifiedTime": 1797210815056,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

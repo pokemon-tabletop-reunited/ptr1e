@@ -1,0 +1,100 @@
+{
+  "name": "Stat Training (Special Defense)",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Point\nEffect: Your Pokémon loses 1 Tutor Point, and learns a Move based on your Chosen Stat, even if your Pokémon cannot normally learn this Move:\n\n»» Special Defense: Amnesia or Light Screen\n",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "stat-training-special-defense",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.068Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Stat Ace"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stat Ace (Special Defense)",
+    "tags": "[Branch]",
+    "name": "Stat Training",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Stat Ace",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1708348212239,
+    "modifiedTime": 1797210810346,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.1.3"
+    }
+  },
+  "folder": "fJnplwLaGjgef87x",
+  "_id": "DWVVsX4Tf1oPu3Nu",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

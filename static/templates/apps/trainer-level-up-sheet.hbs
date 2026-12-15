@@ -1,0 +1,294 @@
+<div class="trainer-level-up-wrapper">
+    <p class="hint disclaimer" style="margin: 1em">This level-up form is not complete. Certain Features and Edges may not appear in the following lists, as their prerequisites can't yet be parsed.</p>
+
+    {{!-- Summary bar --}}
+    <div class="tlu-summary-bar">
+        <span class="tlu-level">Level {{level}}</span>
+        <span class="tlu-tier">{{tier}}</span>
+        <span class="tlu-slots">
+            {{#unless backgroundStatus.isComplete}}<span class="tlu-badge background">background</span>{{/unless}}
+            {{#if (bigger unspentStatPoints 0)}}<span class="tlu-badge stat">{{unspentStatPoints}} stat pts</span>{{/if}}
+            {{#if (bigger unspentFeatureSlots 0)}}<span class="tlu-badge feat">{{unspentFeatureSlots}} feat{{#if (bigger unspentFeatureSlots 1)}}s{{/if}}</span>{{/if}}
+            {{#if (bigger unspentEdgeSlots 0)}}<span class="tlu-badge edge">{{unspentEdgeSlots}} edge{{#if (bigger unspentEdgeSlots 1)}}s{{/if}}</span>{{/if}}
+            {{#if pendingBonusItems.length}}<span class="tlu-badge bonus">{{pendingBonusItems.length}} bonus</span>{{/if}}
+        </span>
+    </div>
+
+    {{#if isLoading}}
+    <div class="tlu-loading">
+        <i class="fas fa-spinner fa-spin"></i>
+        Loading compendium data&hellip;
+    </div>
+    {{else}}
+
+    {{#unless hasAnything}}
+    <div class="tlu-all-done">
+        <i class="fas fa-check-circle"></i>
+        <p>All caught up! Nothing outstanding at level {{level}}.</p>
+    </div>
+    {{/unless}}
+
+    <div class="trainer-level-up-scroll">
+
+        {{!-- SKILL BACKGROUND (shown if not yet configured) --}}
+        {{#unless backgroundStatus.isComplete}}
+        <details class="tlu-section tlu-background" open>
+            <summary class="tlu-section-title">
+                <i class="fas fa-chevron-right tlu-toggle-icon"></i>
+                <i class="fas fa-book"></i>
+                Skill Background
+                <span class="tlu-remaining">not yet configured</span>
+            </summary>
+            <div class="tlu-background-grid">
+                <div class="tlu-background-row">
+                    <label class="tlu-bg-label">Adept <span class="tlu-bg-mod">(+2)</span></label>
+                    <select class="bg-adept-select tlu-bg-select">
+                        <option value="">— choose skill —</option>
+                        {{#each backgroundStatus.skillOptions as |skill|}}
+                        <option value="{{skill.key}}" {{#if (is skill.key ../backgroundStatus.adept)}}selected{{/if}}>{{skill.label}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="tlu-background-row">
+                    <label class="tlu-bg-label">Novice <span class="tlu-bg-mod">(+1)</span></label>
+                    <select class="bg-novice-select tlu-bg-select">
+                        <option value="">— choose skill —</option>
+                        {{#each backgroundStatus.skillOptions as |skill|}}
+                        <option value="{{skill.key}}" {{#if (is skill.key ../backgroundStatus.novice)}}selected{{/if}}>{{skill.label}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="tlu-background-row tlu-pathetic-row">
+                    <label class="tlu-bg-label">Pathetic <span class="tlu-bg-mod">(−1 each, choose 3)</span></label>
+                    <div class="tlu-pathetic-selects">
+                        <select class="bg-pathetic-select tlu-bg-select" data-pathetic-slot="one">
+                            <option value="">— choose —</option>
+                            {{#each backgroundStatus.skillOptions as |skill|}}
+                            <option value="{{skill.key}}" {{#if (is skill.key ../backgroundStatus.pathetic.one)}}selected{{/if}}>{{skill.label}}</option>
+                            {{/each}}
+                        </select>
+                        <select class="bg-pathetic-select tlu-bg-select" data-pathetic-slot="two">
+                            <option value="">— choose —</option>
+                            {{#each backgroundStatus.skillOptions as |skill|}}
+                            <option value="{{skill.key}}" {{#if (is skill.key ../backgroundStatus.pathetic.two)}}selected{{/if}}>{{skill.label}}</option>
+                            {{/each}}
+                        </select>
+                        <select class="bg-pathetic-select tlu-bg-select" data-pathetic-slot="three">
+                            <option value="">— choose —</option>
+                            {{#each backgroundStatus.skillOptions as |skill|}}
+                            <option value="{{skill.key}}" {{#if (is skill.key ../backgroundStatus.pathetic.three)}}selected{{/if}}>{{skill.label}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+                <div class="tlu-background-save-row">
+                    <button class="save-background">Save Background</button>
+                </div>
+            </div>
+        </details>
+        {{/unless}}
+
+        {{!-- STAT POINTS --}}
+        {{#if (bigger unspentStatPoints 0)}}
+        <details class="tlu-section tlu-stats" open>
+            <summary class="tlu-section-title">
+                <i class="fas fa-chevron-right tlu-toggle-icon"></i>
+                <i class="fas fa-chart-line"></i>
+                Stat Points
+                <span class="tlu-remaining">{{unspentStatPoints}} remaining</span>
+            </summary>
+            <div class="tlu-stat-grid">
+                {{#each stats as |stat|}}
+                <div class="tlu-stat-row">
+                    <span class="tlu-stat-label">{{localize stat.labelKey}}</span>
+                    <button class="stat-decrement" data-stat="{{stat.key}}" {{#unless (bigger stat.levelUp 0)}}disabled{{/unless}}>&#x2212;</button>
+                    <span class="tlu-stat-value">{{stat.levelUp}}</span>
+                    <button class="stat-increment" data-stat="{{stat.key}}" {{#unless (bigger ../unspentStatPoints 0)}}disabled{{/unless}}>+</button>
+                    <span class="tlu-stat-total">({{stat.total}})</span>
+                </div>
+                {{/each}}
+            </div>
+        </details>
+        {{/if}}
+
+        {{!-- FEATURES --}}
+        {{#if (bigger unspentFeatureSlots 0)}}
+        <details class="tlu-section tlu-features" open>
+            <summary class="tlu-section-title">
+                <i class="fas fa-chevron-right tlu-toggle-icon"></i>
+                <i class="fas fa-crown"></i>
+                Features
+                <span class="tlu-remaining">{{unspentFeatureSlots}} slot{{#if (bigger unspentFeatureSlots 1)}}s{{/if}} remaining</span>
+            </summary>
+            <input class="tlu-search feature-search" type="text" placeholder="Search features&hellip;" value="{{featureFilter}}">
+            <div class="tlu-item-list">
+                {{#if availableFeatures.length}}
+                {{#each availableFeatures as |feat|}}
+                <div class="tlu-item feature-item" data-name="{{feat.name}}" data-tooltip="<section class='loading' data-uuid='{{feat.uuid}}'><i class='fas fa-spinner fa-spin-pulse'></i></section>" data-uuid="{{feat.uuid}}">
+                    <img class="tlu-item-img" src="{{feat.img}}" alt="{{feat.name}}">
+                    <span class="tlu-item-name">{{feat.name}}</span>
+                    {{#if feat.prerequisites.length}}
+                    <span class="tlu-item-prereqs">{{#each feat.prerequisites as |p|}}{{p.label}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+                    {{/if}}
+                    <button class="add-regular-item" data-uuid="{{feat.uuid}}">Add</button>
+                </div>
+                {{/each}}
+                {{else}}
+                <p class="tlu-empty">No available features meet your prerequisites.</p>
+                {{/if}}
+            </div>
+        </details>
+        {{/if}}
+
+        {{!-- SKILLS --}}
+        {{#if showSkillSection}}
+        <details class="tlu-section tlu-skills" open>
+            <summary class="tlu-section-title">
+                <i class="fas fa-chevron-right tlu-toggle-icon"></i>
+                <i class="fas fa-dumbbell"></i>
+                Skills
+                <span class="tlu-remaining">rank up using edge slots</span>
+            </summary>
+            <div class="tlu-skill-grid">
+                {{#each skills as |skill|}}
+                <div class="tlu-skill-row {{#if skill.maxed}}maxed{{/if}} {{#if skill.unavailable}}unavailable{{/if}}">
+                    <span class="tlu-skill-label">{{localize skill.labelKey}}</span>
+                    <span class="tlu-skill-rank">{{skill.rankLabel}}</span>
+                    {{#if skill.maxed}}
+                    <span class="tlu-skill-maxed"><i class="fas fa-star"></i></span>
+                    {{else if skill.levelLocked}}
+                    <span class="tlu-skill-na" title="Requires Level {{skill.unlockLevel}} ({{skill.edgeName}})"><i class="fas fa-lock"></i> {{skill.unlockLevel}}</span>
+                    {{else if skill.unavailable}}
+                    <span class="tlu-skill-na" title="{{skill.edgeName}} not found in compendium">—</span>
+                    {{else}}
+                    <button class="rank-up-skill"
+                        data-skill="{{skill.key}}"
+                        data-uuid="{{skill.edgeUuid}}"
+                        title="Rank up to {{skill.nextRankLabel}} (costs 1 edge slot)">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </details>
+        {{/if}}
+
+        {{!-- EDGES --}}
+        {{#if (bigger unspentEdgeSlots 0)}}
+        <details class="tlu-section tlu-edges" open>
+            <summary class="tlu-section-title">
+                <i class="fas fa-chevron-right tlu-toggle-icon"></i>
+                <i class="fas fa-bolt"></i>
+                Edges
+                <span class="tlu-remaining">{{unspentEdgeSlots}} slot{{#if (bigger unspentEdgeSlots 1)}}s{{/if}} remaining</span>
+            </summary>
+            <input class="tlu-search edge-search" type="text" placeholder="Search edges&hellip;" value="{{edgeFilter}}">
+            <div class="tlu-item-list">
+                {{#if availableEdges.length}}
+                {{#each availableEdges as |edge|}}
+                <div class="tlu-item edge-item" data-name="{{edge.name}}" data-tooltip="<section class='loading' data-uuid='{{edge.uuid}}'><i class='fas fa-spinner fa-spin-pulse'></i></section>" data-uuid="{{edge.uuid}}">
+                    <img class="tlu-item-img" src="{{edge.img}}" alt="{{edge.name}}">
+                    <span class="tlu-item-name">{{edge.name}}</span>
+                    {{#if edge.prerequisites.length}}
+                    <span class="tlu-item-prereqs">{{#each edge.prerequisites as |p|}}{{p.label}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+                    {{/if}}
+                    <button class="add-regular-item" data-uuid="{{edge.uuid}}">Add</button>
+                </div>
+                {{/each}}
+                {{else}}
+                <p class="tlu-empty">No available edges meet your prerequisites.</p>
+                {{/if}}
+            </div>
+        </details>
+        {{/if}}
+
+        {{!-- BONUS ITEMS --}}
+        {{#if pendingBonusItems.length}}
+        <details class="tlu-section tlu-bonus" open>
+            <summary class="tlu-section-title">
+                <i class="fas fa-chevron-right tlu-toggle-icon"></i>
+                <i class="fas fa-gift"></i>
+                Bonus Items
+                <span class="tlu-remaining">{{pendingBonusItems.length}} unclaimed</span>
+            </summary>
+            {{#each pendingBonusItems as |entry|}}
+            <div class="tlu-bonus-entry">
+
+                <div class="tlu-bonus-header">
+                    <span class="tlu-bonus-level">Lv.{{entry.level}}</span>
+                    {{#if entry.isMultiOption}}
+                    <span class="tlu-bonus-choice-label">{{#if entry.isLocked}}Locked to:{{else}}Choose:{{/if}}</span>
+                    {{#each entry.optionDescriptions as |opt|}}
+                    <label class="tlu-bonus-option-label{{#if opt.isDisabled}} disabled{{/if}}">
+                        <input class="bonus-option-radio" type="radio"
+                            name="bonus-option-{{entry.index}}"
+                            value="{{opt.idx}}"
+                            data-bonus-index="{{entry.index}}"
+                            {{#if opt.isSelected}}checked{{/if}}
+                            {{#if opt.isDisabled}}disabled{{/if}}>
+                        {{opt.label}}{{#if (bigger opt.count 1)}} ({{opt.needed}} left){{/if}}
+                    </label>
+                    {{/each}}
+                    {{#if entry.isLocked}}<span class="tlu-locked-note">Remove claimed items to change selection.</span>{{/if}}
+                    {{else}}
+                    <span class="tlu-bonus-desc">{{entry.selectedOptionData.label}}</span>
+                    {{#if (bigger entry.selectedOptionData.count 1)}}
+                    <span class="tlu-bonus-needed-inline">&nbsp;({{entry.selectedOptionData.needed}} of {{entry.selectedOptionData.count}} remaining)</span>
+                    {{/if}}
+                    {{/if}}
+                </div>
+
+                {{#if entry.selectedOptionData.isUuidOnly}}
+                <div class="tlu-bonus-uuid-list">
+                    {{#each entry.selectedOptionData.uuids as |u|}}
+                    {{#if (bigger entry.selectedOptionData.needed 0)}}
+                    <button class="claim-bonus-uuid"
+                        data-uuid="{{u.uuid}}"
+                        data-bonus-index="{{entry.index}}"
+                        data-option-index="{{entry.selectedOptionData.idx}}">
+                        <i class="fas fa-plus"></i> {{u.name}}
+                    </button>
+                    {{else}}
+                    <span class="tlu-bonus-done"><i class="fas fa-check"></i> {{u.name}}</span>
+                    {{/if}}
+                    {{/each}}
+                </div>
+                {{else}}
+                {{#if (bigger entry.selectedOptionData.count 1)}}
+                <p class="tlu-bonus-needed">{{entry.selectedOptionData.needed}} of {{entry.selectedOptionData.count}} still needed.</p>
+                {{/if}}
+                <input class="tlu-search bonus-item-search" type="text"
+                    placeholder="Search&hellip;" data-bonus-index="{{entry.index}}">
+                <div class="tlu-item-list tlu-bonus-item-list">
+                    {{#if entry.items.length}}
+                    {{#each entry.items as |item|}}
+                    <div class="tlu-item bonus-item-list-item"
+                        data-name="{{item.name}}"
+                        data-bonus-index="{{entry.index}}" data-tooltip="<section class='loading' data-uuid='{{item.uuid}}'><i class='fas fa-spinner fa-spin-pulse'></i></section>" data-uuid="{{item.uuid}}">
+                        <img class="tlu-item-img" src="{{item.img}}" alt="{{item.name}}">
+                        <span class="tlu-item-name">{{item.name}}</span>
+                        {{#if item.prerequisites.length}}
+                        <span class="tlu-item-prereqs">{{#each item.prerequisites as |p|}}{{p.label}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+                        {{/if}}
+                        <button class="claim-bonus-item"
+                            data-uuid="{{item.uuid}}"
+                            data-bonus-index="{{entry.index}}"
+                            data-option-index="{{entry.selectedOptionIdx}}">Claim</button>
+                    </div>
+                    {{/each}}
+                    {{else}}
+                    <p class="tlu-empty">No matching items found.</p>
+                    {{/if}}
+                </div>
+                {{/if}}
+
+            </div>
+            {{/each}}
+        </details>
+        {{/if}}
+
+    </div>{{!-- .trainer-level-up-scroll --}}
+    {{/if}}{{!-- isLoading --}}
+
+</div>

@@ -1,0 +1,105 @@
+{
+  "name": "Miasma",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon misses with a Poison-Type Move\nEffect: Your Pokémon may use either @UUID[Compendium.ptu.moves.Item.kvvdzOdMFvhMbQga]{Smokescreen} or @UUID[Compendium.ptu.moves.Item.2YHDxImu2aLCkeYO]{Poison Gas} as if they were on their Move List. When used this way, these Moves ignore Frequency Limitations, and are used as a Ranged Blast 3, with the blast centered on the square targeted by the triggering attack. Poison-Type Pokémon are not negatively affected by Smokescreens created this way. Your Pokémon may also trigger Miasma deliberately as a Standard Action. In Acid Rain Weather Conditions, Miasma may be used ignoring Frequency, and your Pokémon may trigger Miasma deliberately as a Rapid Action.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "miasma-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "miasma",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.510Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Potent Venom",
+      "Expert Intimidate or Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Poison)",
+    "name": "Miasma",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Potent Venom, Type-Linked Skill at Expert",
+      "showInTokenPanel": true,
+      "automationStatus": "requires-system-changes",
+      "devNote": "dylan - add a reminder element to this guy when I add those",
+      "used": null
+    }
+  },
+  "folder": "E8wJQDEhEHa6JamL",
+  "_id": "bx5kA6NXMFMapxZL",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710767150956,
+    "modifiedTime": 1797210814657,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

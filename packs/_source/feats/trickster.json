@@ -1,0 +1,95 @@
+{
+  "name": "Trickster",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon hits a foe with a Status-Class Move or a foe triggers your Pokémon’s @CompSearch[Moves keywords=Hazard]{Hazard}\nEffect: After the Move is resolved, your Pokémon may perform a @UUID[Compendium.ptu.moves.Item.vINbKBHt2nQ7N37v]{Dirty Trick} or @UUID[Compendium.ptu.moves.Item.EHk6fkrj1wuCHnCX]{Manipulate} Maneuver on that foe as a Free Action. The Maneuver automatically hits, but the target must be in range for the chosen Maneuver. Use your own Guile to resolve Manipulate Rolls.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "trickster",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.876Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Guile"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Trickster",
+    "name": "Trickster",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Novice Guile",
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079070,
+    "modifiedTime": 1797210815054,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 43900000,
+  "_id": "dQ9lpxox0j5W1y9J",
+  "folder": null
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Drag Under",
+  "type": "move",
+  "img": "/systems/ptu/static/css/images/types2/WaterIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Set-Up Effect: Make Drag Under's Accuracy Check. If the user hits, the user and target are moved 25 meters into the water. The target forfeits their next turn and cannot Shift or take actions until Drag Under is resolved.\n\nResolution Effect: Shift while in the water with both the user and the target heights back to what they were. Then apply Drag Under's Damage. If the target has the Inflatable or Phasing capabilities, Drag Under fails to deal damage. If the user cannot breathe underwater, the target takes damage as if Drag Under had a Damage Base of 12.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "drag-under",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.347Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Target 1",
+      "Set-Up"
+    ],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "eot",
+      "max": null,
+      "custom": "EOT",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Water",
+    "category": "Physical",
+    "damageBase": "6",
+    "ac": "2",
+    "range": "Melee",
+    "contestType": "Tough - Special Attention",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "_id": "Reejmjxb6kzYeqB9",
+  "effects": [],
+  "folder": null,
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1693119119587,
+    "modifiedTime": 1797210811535,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

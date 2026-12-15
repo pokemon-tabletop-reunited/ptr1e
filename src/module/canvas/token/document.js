@@ -264,6 +264,32 @@ class PTUTokenDocument extends TokenDocument {
             this.flags.ptu.manuallyResized = true;
         }
     }
+
+    /** @override */
+    _inferMovementAction() {
+        const movement = this.actor?.system?.capabilities;
+        if (!movement) return super._inferMovementAction();
+
+        const allOptions = [
+            "overland",
+            "sky",
+            "levitate",
+        ]
+        // find the fastest movement type that can perform the current action
+        const action = CONFIG.PTU.tokenMovementCapabilityMap[allOptions.reduce((fastest, key) => {
+          if ((movement[key] ?? 0) > (movement[fastest] ?? 0)) return key;
+          return fastest;
+        }, "overland")];
+        return action;
+    }
+
+    distanceTo(targetToken, options) {
+        const gridSize = game.canvas.grid.size;
+        // let's just use x, y, and elevation directly
+        const dist = Math.sqrt(Math.pow(this._source.x - targetToken._source.x, 2) + Math.pow(this._source.y - targetToken._source.y, 2) + Math.pow(((this._source.elevation ?? 0) - (targetToken._source.elevation ?? 0)) * gridSize, 2));
+        const radii = (Math.max(this.width / 2, this.height / 2) + Math.max(targetToken.width / 2, targetToken.height / 2)) * gridSize;
+        return Math.max(( dist - radii ) / gridSize, 0);
+    }
 }
 
 export { PTUTokenDocument }

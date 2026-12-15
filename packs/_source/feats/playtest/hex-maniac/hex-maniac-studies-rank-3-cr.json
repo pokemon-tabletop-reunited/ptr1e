@@ -1,0 +1,230 @@
+{
+  "name": "Hex Maniac Studies Rank 3",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Learn two Hex Maniac Moves. You may choose any Move marked with the Hex Maniac Studies Rank you are taking or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.WUgXHLrvnUAn2vky]{Confuse Ray}, @UUID[Compendium.ptu.moves.Item.5A0ZjnRjOwj1i7n8]{Curse}, @UUID[Compendium.ptu.moves.Item.3abHb5scrH2j6qMF]{Hypnosis}, @UUID[Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM]{Spite}, @UUID[Compendium.ptu.moves.Item.qltGKDIhEJpOqswU]{Will-O-Wisp}\nRank 3: @UUID[Compendium.ptu.moves.Item.XbAfCHhH425Ldmj4]{Hex}, @UUID[Compendium.ptu.moves.Item.hGvLkFzRbc1D0FX0]{Dream Eater}\nNote: When using Curse, you must use Curse as if you were a Ghost-Type Pokémon.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move3-1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.WUgXHLrvnUAn2vky",
+            "label": "Confuse Ray",
+            "predicate": {
+              "not": "move:confuse-ray"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.5A0ZjnRjOwj1i7n8",
+            "label": "Curse",
+            "predicate": {
+              "not": "move:curse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.3abHb5scrH2j6qMF",
+            "label": "Hypnosis",
+            "predicate": {
+              "not": "move:hypnosis"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM",
+            "label": "Spite",
+            "predicate": {
+              "not": "move:spite"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qltGKDIhEJpOqswU",
+            "label": "Will-O-Wisp",
+            "predicate": {
+              "not": "move:will-o-wisp"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XbAfCHhH425Ldmj4",
+            "label": "Hex",
+            "predicate": {
+              "not": "move:hex"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.hGvLkFzRbc1D0FX0",
+            "label": "Dream Eater",
+            "predicate": {
+              "not": "move:dream-eater"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move3-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move3-2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.WUgXHLrvnUAn2vky",
+            "label": "Confuse Ray",
+            "predicate": {
+              "not": "move:confuse-ray"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.5A0ZjnRjOwj1i7n8",
+            "label": "Curse",
+            "predicate": {
+              "not": "move:curse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.3abHb5scrH2j6qMF",
+            "label": "Hypnosis",
+            "predicate": {
+              "not": "move:hypnosis"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM",
+            "label": "Spite",
+            "predicate": {
+              "not": "move:spite"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qltGKDIhEJpOqswU",
+            "label": "Will-O-Wisp",
+            "predicate": {
+              "not": "move:will-o-wisp"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XbAfCHhH425Ldmj4",
+            "label": "Hex",
+            "predicate": {
+              "not": "move:hex"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.hGvLkFzRbc1D0FX0",
+            "label": "Dream Eater",
+            "predicate": {
+              "not": "move:dream-eater"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move3-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "hex-maniac-studies-rank-3-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "hex-maniac-studies-rank-3",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.831Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Ranked 3",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Hex Maniac",
+      "Expert Occult Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hex Maniac",
+    "name": "Hex Maniac Studies [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "ulRWJYcSU9YnBGQX",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813994,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "YAnUndjrDHAq6ASK"
+}

@@ -1,0 +1,97 @@
+{
+  "name": "Upheaval",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon uses the @UUID[Compendium.ptu.capabilities.Item.gneJRPErFFv5Kz3g]{Groundshaper} Capability, or a Move with the Groundsource keyword\nEffect: Your Pokémon may make a @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip} Attempt as a Free Action against any Pokémon targeted by the Move, or standing on a square changed by the Groundshaper capability. Your Pokémon gains a bonus to their Combat Roll equal to half of your Perception or Intuition Rank.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "upheaval",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.510Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Mold the Earth",
+      "Master Perception or Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Ground)",
+    "name": "Upheaval",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Mold the Earth, Type-Linked Skill at Master",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079169,
+    "modifiedTime": 1797210814655,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 41300000,
+  "_id": "bTCZAlwBV6Bpenw2",
+  "folder": null
+}

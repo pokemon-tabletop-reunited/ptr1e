@@ -1,0 +1,193 @@
+{
+  "name": "Tectonic Shift",
+  "system": {
+    "origin": "",
+    "effect": "Pick two of Earthquake, Earth Power, or Sand Tomb. You learn the chosen Moves",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO",
+            "predicate": {
+              "not": "move:sand-tomb"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw",
+            "predicate": {
+              "not": "move:earth-power"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.CyMarrube3yoGcuy",
+            "predicate": {
+              "not": "move:earthquake"
+            }
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.move1}",
+                    "Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO"
+                  ]
+                }
+              },
+              {
+                "not": "move:sand-tomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.move1}",
+                    "Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw"
+                  ]
+                }
+              },
+              {
+                "not": "move:earth-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qQGrbuuO6EcG6b7c",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.move1}",
+                    "Compendium.ptu.moves.Item.qQGrbuuO6EcG6b7c"
+                  ]
+                }
+              },
+              {
+                "not": "move:earthquake"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move2}"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1
+      }
+    ],
+    "enabled": true,
+    "slug": "tectonic-shift",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.511Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ground Out",
+      "Master Focus or Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Earth Shaker",
+    "automation": [],
+    "name": "Tectonic Shift",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Ground Out, Master Focus or Intuition"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078879,
+    "modifiedTime": 1797210814658,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 42600000,
+  "_id": "cLPqJelPHovJAofJ"
+}

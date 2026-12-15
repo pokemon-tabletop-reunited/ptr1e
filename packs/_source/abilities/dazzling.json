@@ -1,0 +1,86 @@
+{
+  "name": "Dazzling",
+  "type": "ability",
+  "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Target - An Adjacent Foe\n\nFor the rest of the Scene, the target's Initiative is lowered by 10 and it cannot use Priority Moves. Interrupt Moves may not be declared in response to the user's actions. Defensive.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "dazzling",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.092Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.MiP8jkGw4m4XTFHr",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "tier": "",
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1692968394056,
+    "modifiedTime": 1797210808300,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "Fde8lr6rqzojSY7D",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

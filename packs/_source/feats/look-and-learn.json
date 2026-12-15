@@ -1,0 +1,94 @@
+{
+  "name": "Look and Learn",
+  "system": {
+    "origin": "",
+    "effect": "When you activate Look and Learn, you may gain any of the Features from the @UUID[Compendium.ptu.references.Item.OjFwyh29VOqXIJAM]{Look and Learn List} even though they are Features from other Classes. You do not need to meet their normal prerequisites, but you must meet the Prerequisites listed. Look and Learn can be used two times; once to learn a Feature from the Scene Features List, and once to learn a Feature from the Action Point Features List.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "look-and-learn",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.725Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "x2 Uses - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Hobbyist",
+      "Expert General Education or Perception"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hobbyist",
+    "name": "Look and Learn",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Hobbyist, Expert General Education or Perception",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078815,
+    "modifiedTime": 1797210816855,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 61800000,
+  "_id": "tWtFX7OLTiTAcYwj",
+  "folder": null
+}

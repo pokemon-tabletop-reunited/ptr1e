@@ -1,0 +1,99 @@
+{
+  "name": "Magnetic Flux",
+  "type": "move",
+  "img": "/systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
+  "folder": null,
+  "system": {
+    "origin": "",
+    "effect": "Choose +1 or -1. All targets that are Electric-Type or have the Magnetic Capability receive that many Defense and Special Defense Combat Stages.\n\n@UUID[Compendium.ptu.effects.Item.nlFYpVcKOUob2cBS]\n@UUID[Compendium.ptu.effects.Item.Vc8riaddym8tBktm]",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "magnetic-flux",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.713Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Electric",
+    "category": "Status",
+    "damageBase": "--",
+    "ac": "--",
+    "range": "Burst 4",
+    "contestType": "Smart - Incentives",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "_id": "TvQ1jJr71rELMuTc",
+  "effects": [],
+  "sort": 42400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1692963260348,
+    "modifiedTime": 1797210811961,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

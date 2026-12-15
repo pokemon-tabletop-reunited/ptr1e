@@ -1,0 +1,82 @@
+{
+  "name": "As One",
+  "type": "capability",
+  "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "This Pokémon is an adept rider, and is capable of transferring some of the power of its mount to itself while also protecting those it rides.\nThis Pokémon may Mount any willing, @UUID[Compendium.ptu.capabilities.Item.XkFHXfisqlsZxNvQ]{Mountable} Pokémon (or other Pokémon that the GM deems suitable) as an Extended Action. While Mounted, the other Pokémon is unable to be commanded, targeted separately, or use any Moves or Abilities. It is treated as part of this Pokémon in all respects, including able to fit inside the same Pokéball and Fainting at the same time, and the rider may not be knocked off. While Mounting, this Pokemon may not Mount any further Pokemon until it dismounts.\nWhile Mounting a Pokémon, the user’s Movement Capabilities and @UUID[Compendium.ptu.capabilities.Item.ddJDiI6dBWUc3WlA]{Naturewalk} are replaced with the Mount’s, the user’s Secondary Type (second listed) is replaced by the Mount’s Primary Type (first listed). The user also gains the Size of the Mount, and counts as the Mount’s Weight Class if the mount’s is higher. In addition, the user gains one Basic Ability of the Mount. @UUID[Compendium.ptu.abilities.Item.6RuqcD5wtQ6qZTB1]{Wonder Guard} may not be gained in this way. If Mounting Spectrier, this Pokémon may use @UUID[Compendium.ptu.moves.Item.afht6yqPDHp1VwS7]{Astral Barrage}. If Mounting Glastrier, this Pokémon may use @UUID[Compendium.ptu.moves.Item.h8rKTdyX40ohQV6O]{Glacial Lance}.\nThis Pokémon may stop Mounting as an Extended Action.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "as-one",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.185Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false
+  },
+  "_id": "TTkxpovrOmNcCQu1",
+  "effects": [],
+  "sort": 5300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1693042188180,
+    "modifiedTime": 1797210807538,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Champ in the Making",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You use Ace Trainer to give Pokémon Trained Stats\nEffect: The default State of Trained Stats is +2 Combat Stages instead of +1.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "champ-in-the-making-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "champ-in-the-making",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.012Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Drain 1 AP – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "4 Ace Trainer Features",
+      "Master Command"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ace Trainer",
+    "name": "Champ in the Making [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "18LvSoVBoPmxJnOL",
+  "_id": "wje39OMCwSxxbhTh",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": "Can simply add another stack of the Ace Trainer > Default Combat Stage effect, unless we want to add a separate effect for this Feature"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210817127,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

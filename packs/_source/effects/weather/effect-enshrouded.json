@@ -1,0 +1,93 @@
+{
+  "folder": "qTpnO40ECElzVbUP",
+  "name": "Effect: Enshrouded",
+  "type": "effect",
+  "img": "systems/ptu/static/css/images/icons/effect_weather_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "While the field is Enshrouded, Shadow Moves deal an additional 5 damage. At the end of each turn, non Shadow-type Pokemon take a Tick of HP damage.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "predicate": {
+          "and": [
+            {
+              "not": "self:type:shadow"
+            }
+          ]
+        },
+        "trigger": "onTurnStart",
+        "mode": "subtract",
+        "path": "system.health.value",
+        "value": "{actor|system.health.tick}",
+        "priority": null
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "label": "Enshrouded",
+        "hideIfDisabled": false,
+        "selectors": "shadow-damage",
+        "value": 5
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-enshrouded",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797219524418,
+    "modifiedTime": 1797219524508,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "T6uGmyA4vVAvU3If",
+  "sort": 200000
+}

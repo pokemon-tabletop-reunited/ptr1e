@@ -1,0 +1,93 @@
+{
+  "name": "Ninja's Arsenal",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may craft an @UUID[Compendium.ptu.items.Item.HzoRdjFC7xbRj460]{Antidote}, @UUID[Compendium.ptu.items.Item.eLpDB3IBw8rB0IFM]{Smoke Ball}, @UUID[Compendium.ptu.items.Item.cCWwpE0CXZnur5qT]{Caltrops}, @UUID[Compendium.ptu.items.Item.PEYD11jzGQbpclRO]{Toxic Caltrops}, @UUID[Compendium.ptu.items.Item.Lg2H85KsccKeve6F]{Oil Slick}, and @UUID[Compendium.ptu.items.Item.GiLK83qzT6nbJk63]{Shuriken} for @Poke[100]. \nStarting at Expert Stealth, you may also craft @UUID[Compendium.ptu.items.Item.ymNzCkifoMHwSveU]{Poison Gas Bombs}, Net Bombs, @UUID[Compendium.ptu.items.Item.A5CGOHLscoHIwRUs]{Exploding Knife}, or a batch of @UUID[Compendium.ptu.items.Item.FYdXqw4fI8g7x06Y]{Blinding Ink} for @Poke[250].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "ninjas-arsenal-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "ninjas-arsenal",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.013Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ninja"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ninja",
+    "name": "Ninja’s Arsenal [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "Oh9iNhjBAL6rHEpw",
+  "_id": "xG7KkRhQedcyrSmB",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "Net Bomb not defined",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210817128,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

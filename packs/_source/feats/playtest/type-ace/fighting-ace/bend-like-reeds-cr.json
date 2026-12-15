@@ -1,0 +1,101 @@
+{
+  "folder": "2JCGsdCpOqDxjk8e",
+  "name": "Bend Like Reeds",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Fighting-Type Pokémon\nEffect: While this Feature is Bound, the target may @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} as a Free Action Interrupt after:\n\n- The target hits at least one foe with a damaging Move on its turn\n- The target uses an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity}.\n- A Ranged Attack or Status Move fails to hit the target.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "bend-like-reeds-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "bend-like-reeds",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.067Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework",
+      "Orders",
+      "Stratagem"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "At Will - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Fighting)"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Fighting)"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "No automation needed to execute effect, but Reminder text could be helpful"
+    }
+  },
+  "_id": "DEi26yt4fC6pm8is",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710767018129,
+    "modifiedTime": 1797210810345,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

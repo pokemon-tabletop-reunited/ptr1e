@@ -1,0 +1,249 @@
+{
+  "name": "Raging Winds Rank 1",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may learn three Moves from the list below, marked with the Raging Winds Rank you are gaining or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.avOW8t5qubeyPB2p]{Air Cutter}, @UUID[Compendium.ptu.moves.Item.x6Pk6ClFw3trGL9a]{Dual Wingbeat}, @UUID[Compendium.ptu.moves.Item.XFAP16yE2fKZRExS]{Gust}, @UUID[Compendium.ptu.moves.Item.1WQ6vh8cbOaUzhaf]{Tailwind}, @UUID[Compendium.ptu.moves.Item.wgBDKe1PWLYIoe9W]{Wind Dance}\nRank 2: @UUID[Compendium.ptu.moves.Item.Zl9s4r9bKURTf07l]{Air Slash}, @UUID[Compendium.ptu.moves.Item.qmduvRZ9fs3R2Mrt]{Defog}, @UUID[Compendium.ptu.moves.Item.etQ46pkobBuyW3Xx]{Feather Dance}, @UUID[Compendium.ptu.moves.Item.gLD8GNJRmi3Jl2Hb]{Tempest}, @UUID[Compendium.ptu.moves.Item.K0FacvVgLhcFubUs]{Wind Shear}\nRank 3: @UUID[Compendium.ptu.moves.Item.SahvKAgxHSXkU2rv]{Brave Bird}, @UUID[Compendium.ptu.moves.Item.CQtEgSitXIFDpydm]{Flying Press}, @UUID[Compendium.ptu.moves.Item.2GaNyPhBHOu1K85n]{Mirror Move}, @UUID[Compendium.ptu.moves.Item.Vtvj9SpaCa6X7NYK]{Sky Attack}, @UUID[Compendium.ptu.moves.Item.UuIiRIuykuszwDPE]{Hurricane}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ragingwinds1-1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.avOW8t5qubeyPB2p",
+            "label": "Air Cutter",
+            "predicate": {
+              "not": "move:air-cutter"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.x6Pk6ClFw3trGL9a",
+            "label": "Dual Wingbeat",
+            "predicate": {
+              "not": "move:dual-wingbeat"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XFAP16yE2fKZRExS",
+            "label": "Gust",
+            "predicate": {
+              "not": "move:gust"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.1WQ6vh8cbOaUzhaf",
+            "label": "Tailwind",
+            "predicate": {
+              "not": "move:tailwind"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wgBDKe1PWLYIoe9W",
+            "label": "Wind Dance",
+            "predicate": {
+              "not": "move:wind-dance-wp"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ragingwinds1-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ragingwinds1-2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.avOW8t5qubeyPB2p",
+            "label": "Air Cutter",
+            "predicate": {
+              "not": "move:air-cutter"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.x6Pk6ClFw3trGL9a",
+            "label": "Dual Wingbeat",
+            "predicate": {
+              "not": "move:dual-wingbeat"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XFAP16yE2fKZRExS",
+            "label": "Gust",
+            "predicate": {
+              "not": "move:gust"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.1WQ6vh8cbOaUzhaf",
+            "label": "Tailwind",
+            "predicate": {
+              "not": "move:tailwind"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wgBDKe1PWLYIoe9W",
+            "label": "Wind Dance",
+            "predicate": {
+              "not": "move:wind-dance-wp"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ragingwinds1-2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ragingwinds1-3",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.avOW8t5qubeyPB2p",
+            "label": "Air Cutter",
+            "predicate": {
+              "not": "move:air-cutter"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.x6Pk6ClFw3trGL9a",
+            "label": "Dual Wingbeat",
+            "predicate": {
+              "not": "move:dual-wingbeat"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XFAP16yE2fKZRExS",
+            "label": "Gust",
+            "predicate": {
+              "not": "move:gust"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.1WQ6vh8cbOaUzhaf",
+            "label": "Tailwind",
+            "predicate": {
+              "not": "move:tailwind"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wgBDKe1PWLYIoe9W",
+            "label": "Wind Dance",
+            "predicate": {
+              "not": "move:wind-dance-wp"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ragingwinds1-3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "raging-winds-rank-1-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "raging-winds-rank-1",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.995Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 3",
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Wind Runner"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Wind Runner",
+    "name": "Raging Winds [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "m4L8vSCzreUH7otz",
+  "_id": "M4Dq7F5HYH5Vx1kf",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210812236,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

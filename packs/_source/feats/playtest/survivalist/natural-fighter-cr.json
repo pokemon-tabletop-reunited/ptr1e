@@ -1,0 +1,104 @@
+{
+  "name": "Natural Fighter",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You and your Pokémon become adept at using the environment to your advantage in battle. You or your Pokémon may activate Natural Fighter as a Standard Action to use a Move below corresponding to the current terrain. You and your Pokémon must still follow all Frequency limitations for the Move.\n- Grassland: @UUID[Compendium.ptu.moves.Item.UsV1dE6qhSVDd2oN]{Grass Whistle} or @UUID[Compendium.ptu.moves.Item.08DZcCU0jqyEQ3jv]{Cotton Spore}\n- Forest: @UUID[Compendium.ptu.moves.Item.QzP3iamQFsN5S4FS]{Aromatherapy} or @UUID[Compendium.ptu.moves.Item.jh2qDsk9mirEzqvu]{Grass Knot}\n- Wetlands: @UUID[Compendium.ptu.moves.Item.rDlHKWGG9k3AxIlP]{Mud Slap} or @UUID[Compendium.ptu.moves.Item.GorxsfqD0s09olBW]{Mud Sport}\n- Ocean: @UUID[Compendium.ptu.moves.Item.ywYeIhxlrHb9gOP1]{Aqua Ring} or @UUID[Compendium.ptu.moves.Item.aQC3OZK3LUV4UHj2]{Water Sport}\n- Tundra: @UUID[Compendium.ptu.moves.Item.xOwF6QzLLB5POWAK]{Haze} or @UUID[Compendium.ptu.moves.Item.OI05tbugvNMMOqmc]{Icy Wind}\n- Mountain: @UUID[Compendium.ptu.moves.Item.YG7EABDKQsFjDi8E]{Smack Down} or @UUID[Compendium.ptu.moves.Item.XklsarNBfkknbU8O]{Stealth Rock}\n- Cave: @UUID[Compendium.ptu.moves.Item.VtkRa05N67wR9RcG]{Astonish} or @UUID[Compendium.ptu.moves.Item.Ys1GdaKIZDiaptNB]{Covet}\n- Urban: @UUID[Compendium.ptu.moves.Item.nJnfeqvu1znRWtOl]{Spikes} or @UUID[Compendium.ptu.moves.Item.tDMkTUqGOU9Lxcw7]{Pay Day}\n- Desert: @UUID[Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx]{Sand Attack} or @UUID[Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO]{Sand Tomb}\n<blockquote>Note: GMs! Don’t be super duper strict about the terrains here. Obviously a beach is analogous enough to a desert to use Sand Attack, and a lake can count as ocean terrain. In urban terrain, there’ll probably at least be trash around to Fling with the standard 6 DB option. On the other hand, most standard arenas for League matches won’t qualify for any of the terrains. However, some arenas may be specifically designed to emulate a terrain type, such as a rocky stadium or a set of floating platforms in a pool.</blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "natural-fighter-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Special",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Survivalist"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Survivalist",
+    "name": "Natural Fighter [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "jwSUGJETAKuub2Ws",
+  "_id": "WXQpWat0hwWeuc9T",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210786233,
+    "modifiedTime": 1797210813659,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

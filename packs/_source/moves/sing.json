@@ -1,0 +1,129 @@
+{
+  "name": "Sing",
+  "type": "move",
+  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "All legal Targets fall Asleep. On a miss, Sing instead causes targets to become Slowed and suffer a -2 penalty to their Evasion until the end of the user's next turn.\n\n@UUID[Compendium.ptu.effects.Item.MlJSSeAT9abuLZ3G]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [
+          "attack:outcome:hit"
+        ],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.RekZDOcIsADhrfH3",
+        "range": "",
+        "value": "",
+        "affects": "target",
+        "linked": false
+      },
+      {
+        "key": "ApplyEffect",
+        "predicate": [
+          "attack:outcome:miss"
+        ],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.MlJSSeAT9abuLZ3G",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
+    "enabled": true,
+    "slug": "sing",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.533Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.RekZDOcIsADhrfH3",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Friendly",
+      "Sonic"
+    ],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "Scene",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "ac": "10",
+    "range": "Burst 2",
+    "contestType": "Cute - Excitement",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "used": null,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_id": "YD9PPN6tPaLMrvvm",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210785557,
+    "modifiedTime": 1797210812723,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "folder": null
+}

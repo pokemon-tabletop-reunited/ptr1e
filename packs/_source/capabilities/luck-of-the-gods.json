@@ -1,0 +1,83 @@
+{
+  "name": "Luck of the Gods",
+  "type": "capability",
+  "_id": "IR0yjstn0ABv1ggy",
+  "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Prerequisites: @UUID[Compendium.ptu.capabilities.Item.i3Cesfp4PaQ7qVL1]\nMessiah: Daily – Free Action\nSigner: Free Action\nMessiah Trigger: You fail a Skill Check or Accuracy Roll.\nMessiah Effect: You may reroll this Skill Check or Accuracy Roll.\nSigner Trigger: You roll a Skill Check or Accuracy Roll.\nSigner Effect: You may add +4 to this Skill Check or +2 to this Accuracy Roll.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "luck-of-the-gods",
+    "contentSet": "blessed-and-damned",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.185Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "custom",
+      "max": null,
+      "custom": "Messiah: Daily x3 - Free / Signer: Free",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781392,
+    "modifiedTime": 1797210807535,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

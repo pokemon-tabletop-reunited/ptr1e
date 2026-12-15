@@ -1,0 +1,470 @@
+{
+  "folder": "TajSsOGM13zplgIH",
+  "name": "Unrivaled Battle Power Rank 3",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You learn 3 Moves chosen from the list below, marked with the Rank of this Feature you are gaining or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.g19b3alAuzMQr7Qs]{Shadow Rush}, @UUID[Compendium.ptu.moves.Item.8MUEKNGgj0oc7P2f]{Shadow Down}, @UUID[Compendium.ptu.moves.Item.dwcRQgIBszpHjNpE]{Shadow Shave}, @UUID[Compendium.ptu.moves.Item.LUIEdoSRzg2bt0Xp]{Shadow Corruption}, @UUID[Compendium.ptu.moves.Item.Zh2B4hg2TvpbliA8]{Shadow Panic}\nRank 2: @UUID[Compendium.ptu.moves.Item.CcEasi84O10SiFBr]{Shadow Hold}, @UUID[Compendium.ptu.moves.Item.0YcLWdTRlotpUzIL]{Shadow Rave}, @UUID[Compendium.ptu.moves.Item.teuroDno8HeBaqGD]{Shadow Shed}, @UUID[Compendium.ptu.moves.Item.lVkbWxSKwAlWmxld]{Shadow Boost}, @UUID[Compendium.ptu.moves.Item.EklvvYXb00hwyeBg]{Shadow Pummel}\nRank 3: @UUID[Compendium.ptu.moves.Item.XPsTpx9TE3B3cyBh]{Shadow Half}, @UUID[Compendium.ptu.moves.Item.ROAjPgAwsH73sI9C]{Shadow Sky}, @UUID[Compendium.ptu.moves.Item.cQjFQ21hgYxXU7Zy]{Shadow Storm}, @UUID[Compendium.ptu.moves.Item.Ct5RNVHWvEpGXEWw]{Shadow Crush}, @UUID[Compendium.ptu.moves.Item.jNuZznhN6F3R36Me]{Shadow End}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "unrivaledBattlePower3",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.unrivaledBattlePower3}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.g19b3alAuzMQr7Qs",
+            "label": "Shadow Rush",
+            "predicate": {
+              "not": "move:shadow-rush"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8MUEKNGgj0oc7P2f",
+            "label": "Shadow Down",
+            "predicate": {
+              "not": "move:shadow-down"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.dwcRQgIBszpHjNpE",
+            "label": "Shadow Shave",
+            "predicate": {
+              "not": "move:shadow-shave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.LUIEdoSRzg2bt0Xp",
+            "label": "Shadow Corruption",
+            "predicate": {
+              "not": "move:shadow-corruption"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Zh2B4hg2TvpbliA8",
+            "label": "Shadow Panic",
+            "predicate": {
+              "not": "move:shadow-panic"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.CcEasi84O10SiFBr",
+            "label": "Shadow Hold",
+            "predicate": {
+              "not": "move:shadow-hold"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0YcLWdTRlotpUzIL",
+            "label": "Shadow Rave",
+            "predicate": {
+              "not": "move:shadow-rave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.teuroDno8HeBaqGD",
+            "label": "Shadow Shed",
+            "predicate": {
+              "not": "move:shadow-shed"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lVkbWxSKwAlWmxld",
+            "label": "Shadow Boost",
+            "predicate": {
+              "not": "move:shadow-boost"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.EklvvYXb00hwyeBg",
+            "label": "Shadow Pummel",
+            "predicate": {
+              "not": "move:shadow-pummel"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XPsTpx9TE3B3cyBh",
+            "label": "Shadow Half",
+            "predicate": {
+              "not": "move:shadow-half"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ROAjPgAwsH73sI9C",
+            "label": "Shadow Sky",
+            "predicate": {
+              "not": "move:shadow-sky"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cQjFQ21hgYxXU7Zy",
+            "label": "Shadow Storm",
+            "predicate": {
+              "not": "move:shadow-storm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Ct5RNVHWvEpGXEWw",
+            "label": "Shadow Crush",
+            "predicate": {
+              "not": "move:shadow-crush"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.jNuZznhN6F3R36Me",
+            "label": "Shadow End",
+            "predicate": {
+              "not": "move:shadow-end"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.g19b3alAuzMQr7Qs",
+            "label": "Shadow Rush",
+            "predicate": {
+              "not": "move:shadow-rush"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8MUEKNGgj0oc7P2f",
+            "label": "Shadow Down",
+            "predicate": {
+              "not": "move:shadow-down"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.dwcRQgIBszpHjNpE",
+            "label": "Shadow Shave",
+            "predicate": {
+              "not": "move:shadow-shave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.LUIEdoSRzg2bt0Xp",
+            "label": "Shadow Corruption",
+            "predicate": {
+              "not": "move:shadow-corruption"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Zh2B4hg2TvpbliA8",
+            "label": "Shadow Panic",
+            "predicate": {
+              "not": "move:shadow-panic"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.CcEasi84O10SiFBr",
+            "label": "Shadow Hold",
+            "predicate": {
+              "not": "move:shadow-hold"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0YcLWdTRlotpUzIL",
+            "label": "Shadow Rave",
+            "predicate": {
+              "not": "move:shadow-rave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.teuroDno8HeBaqGD",
+            "label": "Shadow Shed",
+            "predicate": {
+              "not": "move:shadow-shed"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lVkbWxSKwAlWmxld",
+            "label": "Shadow Boost",
+            "predicate": {
+              "not": "move:shadow-boost"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.EklvvYXb00hwyeBg",
+            "label": "Shadow Pummel",
+            "predicate": {
+              "not": "move:shadow-pummel"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XPsTpx9TE3B3cyBh",
+            "label": "Shadow Half",
+            "predicate": {
+              "not": "move:shadow-half"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ROAjPgAwsH73sI9C",
+            "label": "Shadow Sky",
+            "predicate": {
+              "not": "move:shadow-sky"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cQjFQ21hgYxXU7Zy",
+            "label": "Shadow Storm",
+            "predicate": {
+              "not": "move:shadow-storm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Ct5RNVHWvEpGXEWw",
+            "label": "Shadow Crush",
+            "predicate": {
+              "not": "move:shadow-crush"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.jNuZznhN6F3R36Me",
+            "label": "Shadow End",
+            "predicate": {
+              "not": "move:shadow-end"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move3",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.g19b3alAuzMQr7Qs",
+            "label": "Shadow Rush",
+            "predicate": {
+              "not": "move:shadow-rush"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8MUEKNGgj0oc7P2f",
+            "label": "Shadow Down",
+            "predicate": {
+              "not": "move:shadow-down"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.dwcRQgIBszpHjNpE",
+            "label": "Shadow Shave",
+            "predicate": {
+              "not": "move:shadow-shave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.LUIEdoSRzg2bt0Xp",
+            "label": "Shadow Corruption",
+            "predicate": {
+              "not": "move:shadow-corruption"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Zh2B4hg2TvpbliA8",
+            "label": "Shadow Panic",
+            "predicate": {
+              "not": "move:shadow-panic"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.CcEasi84O10SiFBr",
+            "label": "Shadow Hold",
+            "predicate": {
+              "not": "move:shadow-hold"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0YcLWdTRlotpUzIL",
+            "label": "Shadow Rave",
+            "predicate": {
+              "not": "move:shadow-rave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.teuroDno8HeBaqGD",
+            "label": "Shadow Shed",
+            "predicate": {
+              "not": "move:shadow-shed"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lVkbWxSKwAlWmxld",
+            "label": "Shadow Boost",
+            "predicate": {
+              "not": "move:shadow-boost"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.EklvvYXb00hwyeBg",
+            "label": "Shadow Pummel",
+            "predicate": {
+              "not": "move:shadow-pummel"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XPsTpx9TE3B3cyBh",
+            "label": "Shadow Half",
+            "predicate": {
+              "not": "move:shadow-half"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ROAjPgAwsH73sI9C",
+            "label": "Shadow Sky",
+            "predicate": {
+              "not": "move:shadow-sky"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cQjFQ21hgYxXU7Zy",
+            "label": "Shadow Storm",
+            "predicate": {
+              "not": "move:shadow-storm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Ct5RNVHWvEpGXEWw",
+            "label": "Shadow Crush",
+            "predicate": {
+              "not": "move:shadow-crush"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.jNuZznhN6F3R36Me",
+            "label": "Shadow End",
+            "predicate": {
+              "not": "move:shadow-end"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "unrivaled-battle-power-rank-3",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.510Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 3",
+      "+Attack or Special Attack"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expert Intimidation or Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Heartless"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1697669940555,
+    "modifiedTime": 1797210814656,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "bpS6M9S47y1SbNg4"
+}

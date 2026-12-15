@@ -1,0 +1,95 @@
+{
+  "name": "Encore Performance",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon uses a Status-Class move that does not target foes\nEffect: Choose one of the following.\n»» Your Pokémon gains +1 Combat Stage in any Stat in which they haven’t gained a Combat Stage this turn.\n»» Your Pokémon gains a second Standard Action this round that must be used to make an At-Will action that does not trigger Encore Performance.\n»» If your Pokémon is placing @CompSearch[Moves keywords=Hazard]{Hazards}, they may place an additional two units.\n»» If your Pokémon is activating a @CompSearch[Moves keywords=Weather]{Weather} Effect, it lasts an additional two turns.\n»» If your Pokémon is activating a @CompSearch[Moves keywords=Blessing]{Blessing}, it gains one additional use.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "encore-performance",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.510Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "3 Trickster Features",
+      "Expert Guile"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Trickster",
+    "name": "Encore Performance",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "3 Trickster Features, Expert Guile",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084416,
+    "modifiedTime": 1797210814657,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 42000000,
+  "_id": "brtLzTT7CiyD5vCt",
+  "folder": null
+}

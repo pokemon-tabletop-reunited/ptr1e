@@ -1,0 +1,279 @@
+{
+  "name": "Tectonic Shift",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Pick three of @UUID[Compendium.ptu.moves.Item.AVg7omn9VOzv0724]{Dig}, @UUID[Compendium.ptu.moves.Item.qQGrbuuO6EcG6b7c]{Earthquake}, @UUID[Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw]{Earth Power}, @UUID[Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO]{Sand Tomb}, or @UUID[Compendium.ptu.moves.Item.GREJ4tNJ9P0BMBOx]{Scorching Sands}. You learn the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AVg7omn9VOzv0724",
+            "label": "Dig",
+            "predicate": [
+              {
+                "not": "move:dig"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qQGrbuuO6EcG6b7c",
+            "label": "Earthquake",
+            "predicate": [
+              {
+                "not": "move:earthquake"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw",
+            "label": "Earth Power",
+            "predicate": [
+              {
+                "not": "move:earth-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO",
+            "label": "Sand Tomb",
+            "predicate": [
+              {
+                "not": "move:sand-tomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GREJ4tNJ9P0BMBOx",
+            "label": "Scorching Sands",
+            "predicate": [
+              {
+                "not": "move:scorching-sands"
+              }
+            ]
+          }
+        ],
+        "flag": "tectonic1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.tectonic1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AVg7omn9VOzv0724",
+            "label": "Dig",
+            "predicate": [
+              {
+                "not": "move:dig"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qQGrbuuO6EcG6b7c",
+            "label": "Earthquake",
+            "predicate": [
+              {
+                "not": "move:earthquake"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw",
+            "label": "Earth Power",
+            "predicate": [
+              {
+                "not": "move:earth-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO",
+            "label": "Sand Tomb",
+            "predicate": [
+              {
+                "not": "move:sand-tomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GREJ4tNJ9P0BMBOx",
+            "label": "Scorching Sands",
+            "predicate": [
+              {
+                "not": "move:scorching-sands"
+              }
+            ]
+          }
+        ],
+        "flag": "tectonic2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.tectonic2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AVg7omn9VOzv0724",
+            "label": "Dig",
+            "predicate": [
+              {
+                "not": "move:dig"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qQGrbuuO6EcG6b7c",
+            "label": "Earthquake",
+            "predicate": [
+              {
+                "not": "move:earthquake"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.VZYf1f6nsz9bp7vw",
+            "label": "Earth Power",
+            "predicate": [
+              {
+                "not": "move:earth-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.gL2f9k8qYJ1OwiZO",
+            "label": "Sand Tomb",
+            "predicate": [
+              {
+                "not": "move:sand-tomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GREJ4tNJ9P0BMBOx",
+            "label": "Scorching Sands",
+            "predicate": [
+              {
+                "not": "move:scorching-sands"
+              }
+            ]
+          }
+        ],
+        "flag": "tectonic3",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.tectonic3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "tectonic-shift-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "tectonic-shift",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.492Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ground Out",
+      "Master Focus or Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Earth Shaker",
+    "name": "Tectonic Shift [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "d3NxFgIfiV3ERXZj",
+  "_id": "KtODxibKaH7HTAyf",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210811773,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

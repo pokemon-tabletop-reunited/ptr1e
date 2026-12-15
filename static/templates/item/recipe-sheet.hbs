@@ -1,0 +1,169 @@
+{{!-- Form Element --}}
+<form class="item-sheet {{cssClass}}" autocomplete="off">
+    <header class="sheet-header sheet-tabs" data-group="primary" style="background: #A2C8D3;">
+        <nav class="tabs" data-group="primary">
+            <a class="item tooltip ball-themes ball-theme-nest" title="Overview" data-tab="overview"><i class="fas fa-house"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Details" data-tab="details"><i class="fas fa-gear"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Rules" data-tab="rules"><i class="fas fa-toolbox"></i></a>
+        </nav>
+    </header>
+
+    <div class="sheet-body h-100 w-100">
+        {{!-- Sheet Header --}}
+        <header class="header w-100 p-2">
+            <input
+                name="name"
+                type="text"
+                value="{{item.name}}"
+                placeholder="Name"
+                {{#if editLocked}}disabled{{/if}}
+            />
+        </header>
+
+        {{!-- Overview Tab --}}
+        <div class="tab overview h-100" data-group="primary" data-tab="overview">
+            {{> systems/ptu/static/templates/partials/dev-automation.hbs}}
+            <div class="move-row p-2">
+                <div class="move-column">
+                    <div class="avatar ml-3 mr-4 mt-2 mb-2">
+                        <img class="p-2 content {{#unless editLocked}}profile-img{{/unless}}" src="{{data.img}}" {{#unless editLocked}}data-edit="img"{{/unless}} title="{{name}}"/>
+                    </div>
+                </div>
+                <div class="move-info ml-3">
+                    <div class="move-info-row">
+                        <div class="move-info-col">
+                            <div class="move-other-info mt-2">
+                                <span style="flex: 0 0 100%;">
+                                    PREREQ 
+                                    <input 
+                                        type="text" 
+                                        class="ptu-tagify system-prerequisites" 
+                                        name="" 
+                                        value="{{json item.system.prerequisites}}" 
+                                        data-dtype="JSON"
+                                        disabled
+                                    />
+                                </span>
+                                <span class="d-flex justify-content-between" style="flex: 0 0 100%;">
+                                    <span>Category</span>
+                                    <input class="fb-80" type="text" value="{{item.system.category}}" placeholder="" disabled/>
+                                </span>
+                                <span class="d-flex justify-content-between" style="flex: 0 0 100%;">
+                                    <span>Crafting Check</span>
+                                    <input class="fb-80" type="text" value="{{item.system.craftingCheck}}" placeholder="" disabled/>
+                                </span>
+                                <span class="d-flex justify-content-between" style="flex: 0 0 100%;">
+                                    <span>Result</span>
+                                    <input class="fb-80" type="text" value="{{item.system.result}}" placeholder="" disabled/>
+                                </span>
+                                <span class="d-flex justify-content-between" style="flex: 0 0 100%;">
+                                    <span>Cost</span>
+                                    <span class="fb-80" style="font-weight: normal;">{{{itemCost}}}</span>
+                                </span>
+                                <span class="d-flex justify-content-between" style="flex: 0 0 100%">
+                                    KEYWORDS
+                                    <input
+                                        type="text"
+                                        class="ptu-tagify system-keywords"
+                                        name=""
+                                        value="{{json item.system.keywords}}"
+                                        data-dtype="JSON"
+                                        disabled
+                                    />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{#if item.system.ingredients.length}}
+            <div class="move-row p-2" style="flex-direction: column;">
+                <h4 style="margin: 0 0 4px 0;">Ingredients</h4>
+                <ul style="margin: 0; padding: 0 0 0 1em;">
+                    {{#each item.system.ingredients as |ingredient|}}
+                    <li>{{ingredient.quantity}}× {{ingredient.name}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+            <div class="move-row" style="flex-grow: 1">
+                <div class="move-effect">{{{itemEffect}}}{{#if referenceEffect}}<br><br>{{{referenceEffect}}}{{/if}}</div>
+            </div>
+        </div>
+
+        {{!-- Details Tab --}}
+        <div class="tab details h-100" data-group="primary" data-tab="details">
+            <div class="item-row">
+                <label for="system.prerequisites">{{localize "ITEM.Prerequisites"}}</label>
+                <input type="text" class="ptu-tagify system-prerequisites" name="system.prerequisites" value="{{json item.system.prerequisites}}" data-dtype="JSON"/>
+            </div>
+            <div class="item-row">
+                <label for="system.category">{{localize "ITEM.Category"}}</label>
+                <input class="ml-1 mr-1" name="system.category" type="text" value="{{item.system.category}}" placeholder="{{localize "ITEM.Category"}}"/>
+            </div>
+            <div class="item-row">
+                <label for="system.craftingCheck">Crafting Check</label>
+                <input class="ml-1 mr-1" name="system.craftingCheck" type="text" value="{{item.system.craftingCheck}}" placeholder="e.g. Technology DC 15"/>
+            </div>
+            <div class="item-row">
+                <label for="system.result">Result Item</label>
+                <input class="ml-1 mr-1" name="system.result" type="text" value="{{item.system.result}}" placeholder="Result item name"/>
+            </div>
+            <div class="item-row">
+                <label for="system.cost">{{localize "ITEM.Cost"}}</label>
+                <input class="ml-1 mr-1" name="system.cost" type="text" value="{{item.system.cost}}" placeholder="{{localize "ITEM.Cost"}}"/>
+            </div>
+            <div class="item-row" style="align-items: flex-start; flex-direction: column;">
+                <label>Ingredients</label>
+                <div class="ingredients-list ml-1 mr-1 w-100">
+                    {{#each item.system.ingredients as |ingredient|}}
+                    <div class="ingredient-row d-flex" data-index="{{@index}}" style="gap: 4px; margin-bottom: 4px;">
+                        <input
+                            class="ingredient-name"
+                            data-index="{{@index}}"
+                            data-field="name"
+                            type="text"
+                            value="{{ingredient.name}}"
+                            placeholder="Ingredient name"
+                            {{#unless ../editable}}disabled{{/unless}}
+                        />
+                        <input
+                            class="ingredient-qty"
+                            data-index="{{@index}}"
+                            data-field="quantity"
+                            type="number"
+                            value="{{ingredient.quantity}}"
+                            placeholder="1"
+                            style="width: 60px; flex-shrink: 0;"
+                            {{#unless ../editable}}disabled{{/unless}}
+                        />
+                        {{#if ../editable}}
+                        <a class="remove-ingredient" data-index="{{@index}}" title="Remove ingredient" style="align-self: center; flex-shrink: 0;"><i class="fas fa-trash"></i></a>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+                    {{#if editable}}
+                    <a class="add-ingredient" title="Add ingredient"><i class="fas fa-plus-circle" style="margin-right: 3px;"></i>Add Ingredient</a>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="item-row">
+                <label for="system.keywords">{{localize "ITEM.Keywords"}}</label>
+                <input type="text" class="ptu-tagify system-keywords" name="system.keywords" value="{{json item.system.keywords}}" data-dtype="JSON"/>
+            </div>
+            <div class="item-row">
+                <label for="system.effect">{{localize "ITEM.Effect"}}</label>
+                <textarea class="ml-1 mr-1" name="system.effect">{{item.system.effect}}</textarea>
+            </div>
+            <div class="item-row">
+                <label for="system.snippet">{{localize "ITEM.Snippet"}}</label>
+                <textarea class="ml-1 mr-1" name="system.snippet">{{item.system.snippet}}</textarea>
+            </div>
+        </div>
+
+        {{!-- Rules Tab --}}
+        <div class="tab rules h-100" data-group="primary" data-tab="rules">
+            {{~> systems/ptu/static/templates/partials/rules/rule-partial.hbs item=item}}
+        </div>
+    </div>
+</form>

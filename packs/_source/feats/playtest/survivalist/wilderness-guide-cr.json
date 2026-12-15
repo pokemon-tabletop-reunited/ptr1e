@@ -1,0 +1,107 @@
+{
+  "name": "Wilderness Guide",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Wilderness Guide’s effect depends on your current terrain.\n» Grassland or Forest: All allies gain the @UUID[Compendium.ptu.capabilities.Item.a1N1M1GMjMClaOdj]{Stealth} Capability and a +2 bonus to their Overland Speed for one full round.\n» Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.\n» Desert or Tundra: All allies do not lose Hit Points from Weather and ignore any Evasion increases from foes' Abilities for one full round.\n» Mountain or Cave: All allies do not trigger Hazards and cannot be @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} for one full round.\n» Urban: All allies gain +1 Evasion and a +2 bonus on Accuracy Rolls and Skill Checks to perform the @UUID[Compendium.ptu.moves.Item.vINbKBHt2nQ7N37v]{Dirty Trick} and @UUID[Compendium.ptu.moves.Item.EHk6fkrj1wuCHnCX]{Manipulate} Combat Maneuvers for one full round.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "wilderness-guide-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "wilderness-guide",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Orders",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 3,
+      "custom": "Scene x3 – Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Survivalist",
+      "Expert Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Survivalist",
+    "name": "Wilderness Guide [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "jwSUGJETAKuub2Ws",
+  "_id": "WEbhhRhbo3UAQPar",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813658,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

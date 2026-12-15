@@ -1,0 +1,96 @@
+{
+  "name": "Stat Mastery",
+  "system": {
+    "origin": "",
+    "effect": "Stat Mastery’s Effect depends on your Chosen Stat:\n<b>Attack Effect:</b> When your Pokémon successfully uses a @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push}, @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarm}, or @UUID[Compendium.ptu.moves.Item.vINbKBHt2nQ7N37v]{Dirty Trick} Combat Maneuver, the target of the Maneuver loses a Tick of Hit Points.\n<b>Defense Effect:</b> Whenever your Pokémon do not spend their Shift Action to Shift during a turn, they gain +5 Damage Reduction for one full round.\n<b>Special Attack Effect:</b> The Range of your Pokémon’s Special Non-Melee Moves is increased by +2. This does not affect the size of Area-Of-Effect moves (But does affect the range at which you can place Ranged Blasts).\n<b>Special Defense Effect:</b> Whenever your Pokémon would lose a Tick of Hit Points from Status Afflictions, Weather, or other effects, they lose 5 fewer Hit Points, to a minimum of 1.\n<b>Speed Effect:</b> Your Pokémon may take @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} Maneuvers as Rapid Actions.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "stat-mastery",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.130Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Stat Maneuver"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stat Ace",
+    "name": "Stat Mastery",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Stat Maneuver",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081735,
+    "modifiedTime": 1797210809417,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 10200000,
+  "_id": "9MGkTQUPBmBFC96C",
+  "folder": null
+}

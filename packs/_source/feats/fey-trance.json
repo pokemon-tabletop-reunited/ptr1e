@@ -1,0 +1,98 @@
+{
+  "name": "Fey Trance",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Pokemon\nEffect: While this Feature is bound, whenever the target uses a 1-Target Move with the @CompSearch[Moves keywords=Social]{Social} Keyword or a Fairy-Type Status Move, the foe hit by the triggering Move becomes @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuated} with your Pokemon, and immediately Shifts towards your Pokemon, forfeiting their next Shift Action. This may affect a specific foe only once per Scene.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "fey-trance",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.519Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Orders",
+      "Stratagem",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Bind 2 AP - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": true,
+      "type": "bind"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Fairy Lights",
+      "Expert Charm or Guile"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Fairy)",
+    "name": "Fey Trance",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Fairy Lights, Type-Linked Skill at Expert",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078981,
+    "modifiedTime": 1797210808842,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 7400000,
+  "_id": "6d5ZWtAAEOMso885",
+  "folder": null
+}

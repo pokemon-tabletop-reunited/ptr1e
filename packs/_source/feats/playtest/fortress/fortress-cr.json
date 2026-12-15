@@ -1,0 +1,120 @@
+{
+  "name": "Fortress",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: X creatures within 6m\nEffect: Until the end of your next turn, X targets within 6 meters are Challenged, where X is the higher of your Combat and Focus Skill Ranks. Challenged creatures may only make attacks that can target you, and must include you as a target when doing so. Challenged creatures may still make @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attacks of Opportunity}, but must target you with the attack instead of the triggering target when possible.\nThis Feature's frequency is equal to Scene xY, where Y equals the higher of your Combat and Focus Ranks minus 2.\nBonus: You gain Damage Resistance against Physical Attacks from Challenged creatures equal to your Combat Rank. Conversely, you gain Damage Resistance against Special Attacks from these creatures equal to your Focus Rank.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "fortress",
+        "choices": [
+          {
+            "value": "def",
+            "label": "Defense"
+          },
+          {
+            "value": "spdef",
+            "label": "Special Defense"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.fortress}.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "fortress-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "fortress",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.492Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Defense or Special Defense",
+      "Weapon",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Special - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Combat or Novice Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Fortress",
+    "name": "Fortress [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "ZBJ3dlw6Ug7RBgxO",
+  "_id": "KpLNFPm4asFl2GVK",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210811773,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

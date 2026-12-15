@@ -1,0 +1,529 @@
+{
+  "name": "Effect: Defensive Charm",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Raise Defense or Special Defense by 1 stage, whichever has lower CS. If it's tied, raise both.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "or": [
+            {
+              "and": [
+                "self:def:stage:-6",
+                {
+                  "or": [
+                    "self:spdef:stage:-6",
+                    "self:spdef:stage:-5",
+                    "self:spdef:stage:-4",
+                    "self:spdef:stage:-3",
+                    "self:spdef:stage:-2",
+                    "self:spdef:stage:-1",
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:-5",
+                {
+                  "or": [
+                    "self:spdef:stage:-5",
+                    "self:spdef:stage:-4",
+                    "self:spdef:stage:-3",
+                    "self:spdef:stage:-2",
+                    "self:spdef:stage:-1",
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:-4",
+                {
+                  "or": [
+                    "self:spdef:stage:-4",
+                    "self:spdef:stage:-3",
+                    "self:spdef:stage:-2",
+                    "self:spdef:stage:-1",
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:-3",
+                {
+                  "or": [
+                    "self:spdef:stage:-3",
+                    "self:spdef:stage:-2",
+                    "self:spdef:stage:-1",
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:-2",
+                {
+                  "or": [
+                    "self:spdef:stage:-2",
+                    "self:spdef:stage:-1",
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:-1",
+                {
+                  "or": [
+                    "self:spdef:stage:-1",
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:0",
+                {
+                  "or": [
+                    "self:spdef:stage:0",
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:1",
+                {
+                  "or": [
+                    "self:spdef:stage:1",
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:2",
+                {
+                  "or": [
+                    "self:spdef:stage:2",
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:3",
+                {
+                  "or": [
+                    "self:spdef:stage:3",
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:4",
+                {
+                  "or": [
+                    "self:spdef:stage:4",
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:4",
+                {
+                  "or": [
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:5",
+                {
+                  "or": [
+                    "self:spdef:stage:5",
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:def:stage:6",
+                {
+                  "or": [
+                    "self:spdef:stage:6"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.effects.Item.THYzojEm2j4RHZX1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "or": [
+            {
+              "and": [
+                "self:spdef:stage:-6",
+                {
+                  "or": [
+                    "self:def:stage:-6",
+                    "self:def:stage:-5",
+                    "self:def:stage:-4",
+                    "self:def:stage:-3",
+                    "self:def:stage:-2",
+                    "self:def:stage:-1",
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:-5",
+                {
+                  "or": [
+                    "self:def:stage:-5",
+                    "self:def:stage:-4",
+                    "self:def:stage:-3",
+                    "self:def:stage:-2",
+                    "self:def:stage:-1",
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:-4",
+                {
+                  "or": [
+                    "self:def:stage:-4",
+                    "self:def:stage:-3",
+                    "self:def:stage:-2",
+                    "self:def:stage:-1",
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:-3",
+                {
+                  "or": [
+                    "self:def:stage:-3",
+                    "self:def:stage:-2",
+                    "self:def:stage:-1",
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:-2",
+                {
+                  "or": [
+                    "self:def:stage:-2",
+                    "self:def:stage:-1",
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:-1",
+                {
+                  "or": [
+                    "self:def:stage:-1",
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:0",
+                {
+                  "or": [
+                    "self:def:stage:0",
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:1",
+                {
+                  "or": [
+                    "self:def:stage:1",
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:2",
+                {
+                  "or": [
+                    "self:def:stage:2",
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:3",
+                {
+                  "or": [
+                    "self:def:stage:3",
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:4",
+                {
+                  "or": [
+                    "self:def:stage:4",
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:4",
+                {
+                  "or": [
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:5",
+                {
+                  "or": [
+                    "self:def:stage:5",
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                "self:spdef:stage:6",
+                {
+                  "or": [
+                    "self:def:stage:6"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.effects.Item.aEQYFnfmymVHv4ot"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-defensive-charm",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.985Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "A1BMh0oUl6hmIRqv",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1778389900232,
+    "modifiedTime": 1797210808078,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "_id": "7q5bbZ3iZH3WXYNp",
+  "sort": 200000
+}

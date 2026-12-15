@@ -1,0 +1,110 @@
+{
+  "name": "Type Ace (Electric)",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b]{Last Chance (Electric)} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Electric)} Ability. You may target a Pokémon only once with Type Ace.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "type-ace-electric-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-ace-electric",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.743Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "Branch",
+      "Type Linked (Electric)",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "All A or B options",
+      "A: 2 Different Electric Type Pokémon",
+      "A: Novice Focus or Technology Education",
+      "B: Elemental Connection (Electric)",
+      "B: 1 Electric Type Pokémon",
+      "B: Novice Focus or Technology Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Electric)",
+    "name": "Type Ace",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "prereqBackup": "2 Different Pokémon of the chosen Type, Type-Linked Skill* at Novice\nOR\nElemental Connection (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice\n*See Extras - Class Mechanics for details.",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "folder": "94Agr4BeMJNpw2nF",
+  "_id": "kBWyZRNvkupbjEH6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710766980587,
+    "modifiedTime": 1797210815861,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Go, Fight, Win!",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose and perform one of the cheers below. You may perform each Cheer only once per Scene.\n\n» Don’t Stop Now!: All allies on the Field gain Temporary Hit Points equal to your Charm Rank and become Motivated. @UUID[Compendium.ptu.effects.Item.gLauExV34WJ0NvRX]\n\n» I Believe In You!: All allies on the Field gain a +2 Bonus to evasion for 1 full round and become Cheered. @UUID[Compendium.ptu.effects.Item.cNMIhl2yvy7hWc6d]\n@UUID[Compendium.ptu.effects.Item.pZO043r8mNBFfbCD] \n\n» Show Your Best!: Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited. @UUID[Compendium.ptu.effects.Item.gRcD70tgms6rGKOm] @UUID[Compendium.ptu.effects.Item.R4VCsfCLQffgSWFO]\n\n» You Can Do It!: Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged. @UUID[Compendium.ptu.effects.Item.d3TZl3w59v3WY9Ce] @UUID[Compendium.ptu.effects.Item.qRDaSypajeZhawMD]",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "go-fight-win-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "go-fight-win",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.502Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Orders",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 4,
+      "custom": "Scene x4 – Standard Action + Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Moment of Action",
+      "Expert Charm"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Cheerleader",
+    "name": "Go, Fight, Win! [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "gFSt4QEIkRBOMEOK",
+  "_id": "OxHDPDfTdTsKHtJa",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "used": null,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210812742,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

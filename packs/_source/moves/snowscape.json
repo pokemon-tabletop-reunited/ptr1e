@@ -1,0 +1,123 @@
+{
+  "name": "Snowscape",
+  "type": "move",
+  "img": "systems/ptu/static/css/images/types2/IceIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Snowscape turns the field into a Flurry of snow. This counts as Hail for all Hail abilities while not dealing damage every turn.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.clFcU0qVXCd21VP8",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
+    "enabled": true,
+    "slug": "snowscape",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.432Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather",
+      "Signature",
+      "Weather Creation"
+    ],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "daily",
+      "max": 2,
+      "custom": "Daily x2",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Ice",
+    "category": "Status",
+    "damageBase": "--",
+    "ac": "--",
+    "range": "Field",
+    "contestType": "Beauty - Sabotage",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1692967122705,
+    "modifiedTime": 1797219867151,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.307",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.10"
+    }
+  },
+  "_id": "gmXMpunWFGvX3IQa",
+  "sort": 1600000,
+  "folder": null
+}

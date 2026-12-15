@@ -1,0 +1,99 @@
+{
+  "folder": "KlbLuc2juXKYPRSb",
+  "name": "Stat Link (Special Defense)",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: At the end of your Pokémon’s turn, their Chosen Stat is below its default number of Combat Stages.\n\nEffect: The triggering Pokémon has its Combat Stages in the Chosen Stat return to its default.\n\nBonus: Your Pokémon's default Combat Stage for the Chosen Stat is increased by +1.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "stat-link-special-defense-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "stat-link-special-defense",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.987Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.pUEDRJXTXsSuL799",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Stat Ace"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stat Ace (Special Defense)"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_id": "mg0h4tpkwuUVnXyh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710766876180,
+    "modifiedTime": 1797210816096,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

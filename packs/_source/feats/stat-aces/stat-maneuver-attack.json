@@ -1,0 +1,101 @@
+{
+  "name": "Stat Maneuver (Attack)",
+  "system": {
+    "origin": "",
+    "effect": "Stat Maneuver’s Effect depends on your Chosen Stat:\n\nAttack Effect: You may activate this Feature to cause one of your Pokémon to use a Physical “Melee, 1-Target” Move as if its range was “Melee, Pass” or “Melee, 3-Targets” instead.\n",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "stat-maneuver-attack",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.620Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "Scene - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Stat Ace",
+      "Adept Command or Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stat Ace (Attack)",
+    "tags": "[Branch]",
+    "name": "Stat Maneuver",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Stat Ace, Adept Command or Focus",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1708348212239,
+    "modifiedTime": 1797210810775,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.1.3"
+    }
+  },
+  "folder": "fJnplwLaGjgef87x",
+  "_id": "ETT6wgOe6EjFyEpo",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

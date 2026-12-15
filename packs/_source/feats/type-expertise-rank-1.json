@@ -1,0 +1,314 @@
+{
+  "name": "Type Expertise Rank 1",
+  "system": {
+    "origin": "",
+    "effect": "Each Rank, choose a Type of which you know at least 3 Moves. You gain STAB for the chosen Type. STAB is never applied to Struggle Attacks.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "typeExpertiseRank1Feat",
+        "adjustName": false,
+        "prompt": "Choose which stat to increase.",
+        "choices": [
+          {
+            "value": "system.modifiers.baseStats.hp.mod",
+            "label": "HP"
+          },
+          {
+            "value": "system.modifiers.baseStats.atk.mod",
+            "label": "ATK"
+          },
+          {
+            "value": "system.modifiers.baseStats.def.mod",
+            "label": "DEF"
+          },
+          {
+            "value": "system.modifiers.baseStats.spatk.mod",
+            "label": "SPATK"
+          },
+          {
+            "value": "system.modifiers.baseStats.spdef.mod",
+            "label": "SPDEF"
+          },
+          {
+            "value": "system.modifiers.baseStats.spd.mod",
+            "label": "SPD"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "{item|flags.ptu.rulesSelections.typeExpertiseRank1Feat}",
+        "mode": "add",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.effects.Item.nSld8Amc3m0UwKXM",
+            "label": "Bug",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-bug"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.3Hg70m1G33Pv1zlB",
+            "label": "Dark",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-dark"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.BVGccdFOCzOkNk2l",
+            "label": "Dragon",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-dragon"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.7rkmSjUg2ACHgntK",
+            "label": "Electric",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-electric"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.qNtDGSY4rgfTRJ55",
+            "label": "Fairy",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-fairy"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.2zYeDpq6JRFiHIfe",
+            "label": "Fighting",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-fighting"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.QSyN1IhbBRMcrhAF",
+            "label": "Fire",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-fire"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.4u81RNnwSVH6dARz",
+            "label": "Flying",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-flying"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.xr0kyVEV7GYdc0Qr",
+            "label": "Ghost",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-ghost"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.gzlbSQBRtmCeso3c",
+            "label": "Grass",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-grass"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.9nOyjG5nQbDx6Kl2",
+            "label": "Ground",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-ground"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.iHia9ZGQYY02FmCk",
+            "label": "Ice",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-ice"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.CNa2FFFkRdzPsk8i",
+            "label": "Normal",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-normal"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.wkgYm7xvGnyjZccK",
+            "label": "Poison",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-poison"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.LJaaKxVRXKCLVwZW",
+            "label": "Psychic",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-psychic"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.KftD2nYyYLAvihJy",
+            "label": "Rock",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-rock"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.VvCEzUbF86Et0J2h",
+            "label": "Steel",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-steel"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.8JbGdYCba2hJslcN",
+            "label": "Water",
+            "predicate": [
+              {
+                "not": "effect:effect-type-stab-boost-water"
+              }
+            ]
+          }
+        ],
+        "flag": "typeExpertiseRank1Stab"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.typeExpertiseRank1Stab}"
+      }
+    ],
+    "enabled": true,
+    "slug": "type-expertise-rank-1",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.492Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "+Any",
+      "General"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Level 9",
+      "3 Moves of the Chosen Type in your Move List"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "name": "Type Expertise Rank 1",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Level 9, 3 Moves of the Chosen Type in your Move List",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079050,
+    "modifiedTime": 1797210811773,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 21200000,
+  "_id": "KbAakb1FLf1YGB5F",
+  "folder": null
+}

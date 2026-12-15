@@ -1,0 +1,94 @@
+{
+  "name": "Seed Bag Rank 2",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: A Willing Pokémon\nRank 1 Effect: You become adept at harvesting Seeds and Spores from Pokémon. You may target a willing Pokémon that knows @UUID[Compendium.ptu.moves.Item.QhX27aIM6MPFqya8]{Sleep Powder}, @UUID[Compendium.ptu.moves.Item.XssTGMznjX8N33L7]{Stun Spore}, @UUID[Compendium.ptu.moves.Item.NisjPhyvzfHCfgSx]{Poison Powder}, or @UUID[Compendium.ptu.moves.Item.oY92cZyfclUEtNVa]{Powder}. Add this move to your Move list for the remainder of the day. You may not use Seed Bag to have multiple instances of the same move in your Move list. Seed Bag may be used twice per day per Rank.\nRank 2 Effect: You may also harvest @UUID[Compendium.ptu.moves.Item.08DZcCU0jqyEQ3jv]{Cotton Spore}, @UUID[Compendium.ptu.moves.Item.Jx4TeOVUk1DX8R45]{Leech Seed}, @UUID[Compendium.ptu.moves.Item.soZ40VFFxCDiniJu]{Spore}, @UUID[Compendium.ptu.moves.Item.s41RoaO2fbzPVqR6]{Worry Seed}, or @UUID[Compendium.ptu.moves.Item.fM5WQyilyABYub1f]{Rage Powder}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "seed-bag-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "seed-bag-rank-2",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "X Daily – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Master General Education or Master Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Botany)",
+    "name": "Seed Bag [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813659,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "Wb7Q6AL0YL4YOlAu"
+}

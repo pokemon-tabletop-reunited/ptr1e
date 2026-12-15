@@ -1,0 +1,121 @@
+{
+  "name": "Enduring Soul",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Your Pokémon gain 1 Tick of Temporary Hit Points at the beginning of each Scene that they have 1 Spirit or more. The first time your Pokémon receive an injury each scene (or drop below 50% HP) they gain 1 Spirit.\n<blockquote>Spirit gain is not automated.</blockquote>\nBonus: Your Pokémon gain +1 HP stat and an additional +1 per 10 levels.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "MassApplyEffect",
+        "predicate": [],
+        "targetPredicate": [],
+        "uuid": "Compendium.ptu.effects.Item.Ry3jyqJGmQiY5U5Q",
+        "mode": "party"
+      }
+    ],
+    "enabled": true,
+    "slug": "enduring-soul-fs",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "enduring-soul",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.621Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": null,
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+HP",
+      "Playtest",
+      "F&S"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "name": "Enduring Soul",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Novice Focus",
+      "automationStatus": "needs-automation",
+      "devNote": "I'm going to be honest, I think this one sucks, and that the CR version is just better. -Dylan"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079037,
+    "modifiedTime": 1797210810776,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "folder": "UVQvHiZHa8JnNuHJ",
+  "_id": "F0VXmUQk5pvoKJB2",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  }
+}

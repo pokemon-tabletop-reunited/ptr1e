@@ -1,0 +1,107 @@
+{
+  "name": "Utility Drop",
+  "system": {
+    "origin": "",
+    "effect": "Trigger - You Shift\nEffect: You may use a @UUID[Compendium.ptu.items.Item.eLpDB3IBw8rB0IFM]{Smoke Ball}, @UUID[Compendium.ptu.items.Item.cCWwpE0CXZnur5qT]{Caltrops}, or @UUID[Compendium.ptu.items.Item.PEYD11jzGQbpclRO]{Toxic Caltrops} as a Free action during your Shift. Instead of the Move’s usual area of effect, you leave one square of @UUID[Compendium.ptu.moves.Item.kvvdzOdMFvhMbQga]{Smokescreen}, @UUID[Compendium.ptu.moves.Item.nJnfeqvu1znRWtOl]{Spikes}, or @UUID[Compendium.ptu.moves.Item.LyEh7DPaMxvOwU3G]{Toxic Spikes} on each square you leave as you Shift. Once you place 8 meters of Smoke, Spikes, or Toxic Spikes you may not place any more.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "utility-drop",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.987Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ninja's Arsenal",
+      "Expert Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ninja",
+    "automation": [],
+    "name": "Utility Drop",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Ninja's Arsenal, Expert Stealth",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081664,
+    "modifiedTime": 1797210816096,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 55600000,
+  "_id": "mevDgc0eNh0UicOK",
+  "folder": null
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Power Conduit",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: A Channeled target\nChoose one Effect:\n»» Trade all Combat Stages for a single Stat between two creatures you are Channeling.\n»» Transfer a Coat from one Channeled creature to another.\n»» Give up a use of Scene or Daily Move from one willing Channeled creature to regain use of a Scene Move which another Channeled creature has used. This effect may only refresh a Move for each creature once per Scene.\n»» Trade Spirit between two Channeled creatures.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "power-conduit-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "power-conduit",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.213Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "2 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Channeler",
+      "Adept Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Channeler",
+    "name": "Power Conduit [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "9yZXbENPUjPRBtk6",
+  "_id": "fxaZqCyViLLN89ek",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210815364,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

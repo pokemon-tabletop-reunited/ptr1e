@@ -1,0 +1,97 @@
+{
+  "name": "Smashing Punishment",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: A @UUID[Compendium.ptu.feats.Item.qNFV96WfXdPZDHMq]{Marked} Foe provokes an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity} from your Fighting-Type Pokémon\nEffect: The Attack of Opportunity automatically hits, deals Fighting-Type Damage, and is a Critical Hit.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "smashing-punishment",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.830Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Close Quarters Mastery",
+      "Master Combat or Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Fighting)",
+    "name": "Smashing Punishment",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Close Quarters Mastery, Type-Linked Skill at Master",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079176,
+    "modifiedTime": 1797210813993,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 36800000,
+  "_id": "XKuehSAo4bRyqFTJ",
+  "folder": null
+}

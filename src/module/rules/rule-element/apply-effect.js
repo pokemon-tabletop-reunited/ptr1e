@@ -9,18 +9,25 @@ class ApplyEffectRuleElement extends RuleElementPTU {
     }
 
     /** @override */
+    static async description(source) {
+        const obj = await fromUuid(source.uuid);
+        return (obj?.name ?? "").replace("Effect: ", "");
+    }
+
+    /** @override */
     static defineSchema() {
         const { fields } = foundry.data;
 
         return {
             ...super.defineSchema(),
             uuid: new foundry.data.fields.StringField({ required: true, nullable: false, blank: false, initial: undefined }),
-            affects: new fields.StringField({ required: true, choices: ["target", "origin"], initial: "target" }),
+            affects: new fields.StringField({ required: true, choices: ["target", "origin", "allies", "enemies", "all"], initial: "target" }),
             selectors: new fields.ArrayField(
                 new fields.StringField({ required: true, blank: false, initial: undefined }),
             ),
             range: new ResolvableValueField({ required: false, nullable: false, initial: undefined }),
             even: new fields.BooleanField({ required: false, nullable: false, initial: false }),
+            linked: new fields.BooleanField({ required: false, nullable: false, initial: false }),
         };
     }
 
@@ -72,7 +79,7 @@ class ApplyEffectRuleElement extends RuleElementPTU {
                                 this.item?.slug ? `${this.item.slug}-effect-range` : [],
                                 this.item?.system?.category ? `${sluggify(this.item.system.category)}-effect-range` : [],
                                 this.item?.system?.type ? `${sluggify(this.item.system.type)}-effect-range` : [],
-                                this.item?.system?.frequency ? `${sluggify(this.item.system.frequency)}-effect-range` : [],
+                                this.item?.system?.frequency?.type ? `${this.item.system.frequency.type}-effect-range` : [],
                             ].flat(), { test: options.test ?? this.actor.getRollOptions() })
                         )
                     }
@@ -93,11 +100,15 @@ class ApplyEffectRuleElement extends RuleElementPTU {
                 itemObject.system.effect ??= "";
                 itemObject.system.effect += `<blockquote>Applied by ${this.label ?? this.item.name} from ${this.actor.name}</blockquote>`;
 
+                if (this.linked) {
+                    foundry.utils.setProperty(itemObject, "flags.ptu.linked", true);
+                }
+
                 return itemObject;
             }
 
-            const synthetics = ((this.actor.synthetics.applyEffects[selector] ??= { target: [], origin: [] }));
-            synthetics[this.affects].push(construct);
+            (this.actor.synthetics.applyEffects[selector] ??= {});
+            (this.actor.synthetics.applyEffects[selector][this.affects] ??= []).push(construct);
         }
     }
 }

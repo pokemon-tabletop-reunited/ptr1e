@@ -1,0 +1,93 @@
+{
+  "name": "Spirit Boost",
+  "system": {
+    "origin": "",
+    "effect": "Target: A Channeled Pokémon\nEffect: When you use Spirit Boost, choose a Channeled Pokémon. You may choose the target of Spirit Boost if you wish. While Spirit Boost is Bound, the target has one of the following effects, depending on the highest Combat Stat of the chosen Pokémon. (In the event of a tie, you choose which Stat to use)\n»» Attack: The target gains Bonus Damage when using Physical attacks equal to your Intuition Rank.\n»» Defense: The target gains Damage Reduction against Physical attacks equal to your Intuition Rank.\n»» Special Attack: The target gains gain Bonus Damage when using Special attacks equal to your Intuition Rank.\n»» Special Defense: The target gains Damage Reduction against Special attacks equal to your Intuition Rank.\n»» Speed: The target gains a bonus to their Initiative equal to your Intuition Rank.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "spirit-boost",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.067Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Bind 2 AP - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": true,
+      "type": "bind"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Channeler"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Channeler",
+    "name": "Spirit Boost",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Channeler",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079072,
+    "modifiedTime": 1797210810346,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 14200000,
+  "_id": "DQAWofOQNi0Ej4E8"
+}

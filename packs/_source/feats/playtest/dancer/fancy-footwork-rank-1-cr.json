@@ -1,0 +1,203 @@
+{
+  "name": "Fancy Footwork Rank 1",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You learn two Dance Moves marked with the Rank of this Feature you are taking or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.etQ46pkobBuyW3Xx]{Feather Dance}, @UUID[Compendium.ptu.moves.Item.TjyskB7OEbBoJ819]{Fiery Dance}, @UUID[Compendium.ptu.moves.Item.z5hgetbLhLvsd800]{Swords Dance}, @UUID[Compendium.ptu.moves.Item.bcsQuXZz2B9Jnpmt]{Teeter Dance}\nRank 2: @UUID[Compendium.ptu.moves.Item.dJm387VzcoJlHf8I]{Dragon Dance}, @UUID[Compendium.ptu.moves.Item.JEquTUzbVYPNvhNp]{Petal Dance}, @UUID[Compendium.ptu.moves.Item.8zsezmtkgLoLe6XJ]{Aqua Step}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.etQ46pkobBuyW3Xx",
+            "label": "Feather Dance",
+            "predicate": [
+              {
+                "not": "move:feather-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.TjyskB7OEbBoJ819",
+            "label": "Fiery Dance",
+            "predicate": [
+              {
+                "not": "move:fiery-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.z5hgetbLhLvsd800",
+            "label": "Swords Dance",
+            "predicate": [
+              {
+                "not": "move:swords-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.bcsQuXZz2B9Jnpmt",
+            "label": "Teeter Dance",
+            "predicate": [
+              {
+                "not": "move:teeter-dance"
+              }
+            ]
+          }
+        ],
+        "flag": "fancy1-1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.fancy1-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.etQ46pkobBuyW3Xx",
+            "label": "Feather Dance",
+            "predicate": [
+              {
+                "not": "move:feather-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.TjyskB7OEbBoJ819",
+            "label": "Fiery Dance",
+            "predicate": [
+              {
+                "not": "move:fiery-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.z5hgetbLhLvsd800",
+            "label": "Swords Dance",
+            "predicate": [
+              {
+                "not": "move:swords-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.bcsQuXZz2B9Jnpmt",
+            "label": "Teeter Dance",
+            "predicate": [
+              {
+                "not": "move:teeter-dance"
+              }
+            ]
+          }
+        ],
+        "flag": "fancy1-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.fancy1-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "fancy-footwork-rank-1-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "fancy-footwork-rank-1",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.163Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Dancer"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Dancer",
+    "name": "Fancy Footwork [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "5JFKPKlyJEga6GKY",
+  "_id": "azDly08HvefwuLBm",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210814338,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

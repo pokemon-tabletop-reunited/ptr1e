@@ -1,0 +1,267 @@
+{
+  "name": "Shade Caller",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose three of the following Moves, and learn them:\n@UUID[Compendium.ptu.moves.Item.16Ij0HJODJxOy5j9]{Feint Attack}, @UUID[Compendium.ptu.moves.Item.wXMLKSFvWlsa0ee6]{Knock Off}, @UUID[Compendium.ptu.moves.Item.rWwBnjs1LCKcQPeC]{New Moon}, @UUID[Compendium.ptu.moves.Item.jVruXIDWy3HEHAeA]{Snarl}, and @UUID[Compendium.ptu.moves.Item.tdurlCSyOvjVvTa1]{Sudden Strike}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "shadecaller",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ],
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.shadecaller}.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.16Ij0HJODJxOy5j9",
+            "label": "Feint Attack",
+            "predicate": {
+              "not": "move:feint-attack"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wXMLKSFvWlsa0ee6",
+            "label": "Knock Off",
+            "predicate": {
+              "not": "move:knock-off"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rWwBnjs1LCKcQPeC",
+            "label": "New Moon",
+            "predicate": {
+              "not": "move:new-moon-wp"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.jVruXIDWy3HEHAeA",
+            "label": "Snarl",
+            "predicate": {
+              "not": "move:snarl"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tdurlCSyOvjVvTa1",
+            "label": "Sudden Strike",
+            "predicate": {
+              "not": "move:sudden-strike"
+            }
+          }
+        ],
+        "allowedDrops": null,
+        "adjustName": false,
+        "flag": "shadecaller1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shadecaller1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.16Ij0HJODJxOy5j9",
+            "label": "Feint Attack",
+            "predicate": {
+              "not": "move:feint-attack"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wXMLKSFvWlsa0ee6",
+            "label": "Knock Off",
+            "predicate": {
+              "not": "move:knock-off"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rWwBnjs1LCKcQPeC",
+            "label": "New Moon",
+            "predicate": {
+              "not": "move:new-moon-wp"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.jVruXIDWy3HEHAeA",
+            "label": "Snarl",
+            "predicate": {
+              "not": "move:snarl"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tdurlCSyOvjVvTa1",
+            "label": "Sudden Strike",
+            "predicate": {
+              "not": "move:sudden-strike"
+            }
+          }
+        ],
+        "flag": "shadecaller2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shadecaller2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.16Ij0HJODJxOy5j9",
+            "label": "Feint Attack",
+            "predicate": {
+              "not": "move:feint-attack"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wXMLKSFvWlsa0ee6",
+            "label": "Knock Off",
+            "predicate": {
+              "not": "move:knock-off"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rWwBnjs1LCKcQPeC",
+            "label": "New Moon",
+            "predicate": {
+              "not": "move:new-moon-wp"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.jVruXIDWy3HEHAeA",
+            "label": "Snarl",
+            "predicate": {
+              "not": "move:snarl"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tdurlCSyOvjVvTa1",
+            "label": "Sudden Strike",
+            "predicate": {
+              "not": "move:sudden-strike"
+            }
+          }
+        ],
+        "adjustName": false,
+        "flag": "shadecaller3"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shadecaller3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "shade-caller-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "shade-caller",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.013Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Attack or Special Attack",
+      "Type Linked (Dark)",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Dark)",
+      "Novice Guile or Novice Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Shade Caller",
+    "name": "Shade Caller [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "QemdecWjlqq4mCe7",
+  "_id": "xDBijcVjN8I4T9lA",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210817128,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "folder": "SMepfD0qveoA3YvU",
+  "name": "Nomad",
+  "type": "feat",
+  "img": "systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You gain the Moves @UUID[Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7]{Ally Switch} and @UUID[Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ]{Teleport}.\nBonus: For every 2 Nomad class features you possess (beyond Nomad), you gain +1 to to your Teleporter Speed.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.BFyiKFMmD0rwvIl7"
+      }
+    ],
+    "enabled": true,
+    "slug": "nomad",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.987Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Speed",
+      "Type Linked (Psychic)"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "At Will - Standard Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Psychic)",
+      "Novice Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Elemental Connection (Psychic), Novice Focus",
+      "automationStatus": "needs-automation",
+      "devNote": "Improvement to Teleporter speed not automated"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1695152947504,
+    "modifiedTime": 1797210816096,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "mHufrikSlUHSjjt7",
+  "sort": 600000
+}

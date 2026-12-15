@@ -1,0 +1,97 @@
+{
+  "folder": "rRcrjK45CJ1Kgli3",
+  "name": "Effect: Brightest Flame",
+  "type": "effect",
+  "_id": "OfTEYe9myW3JWve8",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<blockquote>You should make a local copy and the Flat Modifier value for \"Burned Target\" should be edited to match your appropriate rank.</blockquote>\n@Embed[Compendium.ptu.feats.Item.WfPvXTjwpEnlZnDy]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "fire-damage-received",
+        "uuid": "Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj",
+        "range": "18",
+        "value": "",
+        "affects": "target",
+        "linked": false
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": {
+          "and": [
+            "target:condition:burned"
+          ]
+        },
+        "hideIfDisabled": false,
+        "selectors": "fire-damage",
+        "value": 8,
+        "label": "Burned Target?"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-brightest-flame",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.246Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710771835192,
+    "modifiedTime": 1797210809383,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

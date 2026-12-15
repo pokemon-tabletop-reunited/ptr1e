@@ -1,0 +1,92 @@
+{
+  "folder": "TajSsOGM13zplgIH",
+  "name": "The Devil's Playthings",
+  "type": "feat",
+  "_id": "7x7XAab8fqPGumwJ",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Shadow Subsytem",
+    "effect": "Cost: @Poke[3000], 1 empty @UUID[Compendium.ptu.items.Item.1zhkPWy0nvVsZDWp]{Syringe}.\nEffect: Utilizing a @UUID[Compendium.ptu.items.Item.Nd5G332a3aJ8my4K]{Gene Extraction Kit}, you can extract a @UUID[Compendium.ptu.items.Item.SpLyU6bQjotLNGbv]{Berserk Gene} from a Pokémon. Using it on a Friendship 0 Pokémon produces one Berserk Gene after a successful Technology Education check of DC 18. If using a Gene Extraction Kit to do this with a Shadow Pokémon, this is reduced to DC 10.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "the-devils-playthings",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.129Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Malfeasance Research Field",
+      "Branch"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "At Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Adept Technology Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Malfeasance)"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1697668337194,
+    "modifiedTime": 1797210809415,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

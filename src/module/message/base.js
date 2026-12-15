@@ -10,10 +10,7 @@ class ChatMessagePTU extends ChatMessage {
         const actorUUID = "actor" in attack ? attack.actor : null;
         if (!actorUUID) return null;
 
-        const match = /^Actor\.(\w+)$/.exec(actorUUID ?? "") ?? [];
-        const actor = game.actors.get(match[1] ?? "");
-
-        return actor ?? null;
+        return fromUuidSync(actorUUID) ?? null;
     }
 
     get target() {
@@ -42,7 +39,7 @@ class ChatMessagePTU extends ChatMessage {
             const token = scene?.tokens.get(match[2] ?? "");
             const actor = token?.actor;
 
-            const outcome = target.outcome ? target.outcome : this.outcomes?.[actor?.id ?? ""] ?? null;
+            const outcome = this.outcomes?.[token?.id ?? ""] ?? target.outcome ?? null;
 
             return actor && token ? { actor, token, dc: target.dc, outcome } : null;
         }).filter(t => t);
@@ -53,20 +50,28 @@ class ChatMessagePTU extends ChatMessage {
         return context ?? null;
     }
 
+    get isRoll() {
+        const type = this.flags.ptu?.context?.type;
+        if (type) return true;
+        return this.rolls?.length > 0;
+    }
+
+    get isDamageRoll() {
+        const type = this.flags.ptu?.context?.type;
+        return type === "damage-roll";
+    }
+
     get isCheckRoll() {
         return this.rolls[0] instanceof CONFIG.PTU.Dice.rollDocuments.check;
     }
 
     get item() {
         const attack = this.attack;
-        if (attack?.item) return attack.item;
+        if (attack) return attack;
 
         const context = this.context;
         if (context?.item) {
-            const match = /^Actor\.(\w+)\.Item\.(\w+)$/.exec(context.item) ?? [];
-            const actor = game.actors.get(match[1] ?? "");
-            const item = actor?.items.get(match[2] ?? "");
-            return item ?? null;
+            return fromUuidSync(context.item) ?? null;
         }
 
         return null;
@@ -85,6 +90,11 @@ class ChatMessagePTU extends ChatMessage {
         const sceneId = this.speaker.scene ?? "";
         const tokenId = this.speaker.token ?? "";
         return game.scenes.get(sceneId)?.tokens.get(tokenId) ?? null;
+    }
+
+    /** @returns {User | undefined} */
+    get user() {
+        return this.author;
     }
 
     get outcome() {
@@ -139,6 +149,36 @@ class ChatMessagePTU extends ChatMessage {
 
             await item?.applyCapture(this.flags.ptu.context);
         });
+        $html.find(".button[data-action='mute-reminder']").on("click", async event => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const $btn = $(event.currentTarget);
+            const remFlag = this.flags.ptu?.reminder ?? null;
+            if (!remFlag) return;
+
+            try {
+                const actorDoc = remFlag.actor ? await fromUuid(remFlag.actor) : (this.actor ?? null);
+                if (!actorDoc) return ui.notifications.error("PTU | Could not find actor for reminder");
+                if (!(game.user.isGM || actorDoc.testUserPermission(game.user, "OWNER"))) return ui.notifications.warn("PTU.Notifications.NotAuthorized");
+
+                const remId = remFlag.id ?? `${remFlag.actor ?? ""}:${remFlag.item ?? ""}:${remFlag.ruleKey ?? ""}:${remFlag.sourceIndex ?? ""}`;
+                const currentCombat = game.combat?.id ?? null;
+                const muteMap = (actorDoc.getFlag?.("ptu", "mutedReminders") ?? {});
+                muteMap[remId] = { combatId: currentCombat };
+
+                try {
+                    await actorDoc.setFlag("ptu", "mutedReminders", muteMap);
+                }
+                catch (err) {
+                    console.error("PTU | Failed to set muted reminder flag", err);
+                }
+
+                $btn.prop("disabled", true).addClass("muted").text(game.i18n.localize ? game.i18n.localize("PTU.UI.Muted") : "Muted");
+            }
+            catch (err) {
+                console.error("PTU | Error muting reminder", err);
+            }
+        });
         $html.find("button.contested-check").on("click", async event => {
             event.preventDefault();
             event.stopImmediatePropagation();
@@ -190,7 +230,7 @@ class ChatMessagePTU extends ChatMessage {
                                     const outcome = total > contestedTotal ? "hit" : "miss";
 
                                     this.rolls[0].options.outcomes = {
-                                        [target.actor.uuid]: outcome
+                                        [target.token.uuid]: outcome
                                     };
                                     this.rolls[0].options.targets = [
                                         {
@@ -206,7 +246,7 @@ class ChatMessagePTU extends ChatMessage {
 
                                     await this.update({
                                         "flags.ptu.context.outcomes": {
-                                            [target.actor.uuid]: outcome
+                                            [target.token.uuid]: outcome
                                         },
                                         "rolls": [JSON.stringify(this.rolls[0])]
                                     })

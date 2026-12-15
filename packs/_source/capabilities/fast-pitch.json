@@ -1,0 +1,85 @@
+{
+  "name": "Fast Pitch",
+  "type": "capability",
+  "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "1 AP – Standard Action, Priority (Advanced)\nEffect: You immediately throw a Poké Ball.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "fast-pitch",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.822Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Capture Technique"
+    ],
+    "frequency": {
+      "type": "custom",
+      "max": 0,
+      "custom": "1 AP",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": true,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false
+  },
+  "effects": [],
+  "_id": "pJLz9aGZzPMhMMZd",
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
+  "folder": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781674,
+    "modifiedTime": 1797210807924,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

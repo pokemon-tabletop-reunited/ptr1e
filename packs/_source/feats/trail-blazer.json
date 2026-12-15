@@ -1,0 +1,97 @@
+{
+  "name": "Trail Blazer",
+  "system": {
+    "origin": "",
+    "effect": "TriggerÑ Your Fire-Type Pokémon Shifts\nEffect: Your Pokémon sets the ground aflame and leaves a Fire Hazard in each square it shifts through this round, up to a maximum of 8 squares. Anyone who begins or ends their turn on a Fire Hazard is @UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burned}. Anyone that passes through a Fire Hazard loses a Tick of Hit Points. If a Ground, Rock, or Water-Type Move targets a square (or a target in a square) with Fire Hazard in them, the Fire Hazards are destroyed. All effects that destroy Hazards extinguish Fire Hazards. Trail Blazer may only be used once per Scene.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "trail-blazer",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.130Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Brightest Flame",
+      "Adept Focus or Intimidate"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Fire)",
+    "name": "Trail Blazer",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Brightest Flame, Type-Linked Skill at Adept",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079162,
+    "modifiedTime": 1797210809416,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 9900000,
+  "_id": "8R2KRsZ8LApomQ9o",
+  "folder": null
+}

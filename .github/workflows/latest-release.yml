@@ -18,6 +18,29 @@ jobs:
         steps:
             - uses: actions/checkout@v4
 
+            - name: Use Node.js 24.x
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24.x
+
+            - name: Install 7-Zip
+              run: sudo apt-get install -y p7zip-full
+
+            - name: Build
+              run: |
+                  npm ci
+                  npm run build:packs
+
+            - name: Compile LESS to CSS
+              run: |
+                  npm install -g less
+                  lessc less/main.less static/css/main.css
+
+            - name: Copy CSS and Images to root
+              run: |
+                  cp -r static/css css
+                  cp -r static/images images
+  
             - name: Update Manifest
               run: |
                   SYSTEM_VERSION=$(grep -oP '(?<="version": ")[^"]+' system.json | tr -d '\n')
@@ -27,7 +50,7 @@ jobs:
             - name: Zip Files
               working-directory: .
               run: |
-                  7z a -tzip system.zip ./*
+                  7z a -tzip system.zip ./* -x!packs/_source -x!.github -x!.vscode -x!node_modules -x!package.json -x!less -x!package-lock.json -x!scripts -x!utils
 
             - name: Create Version Release
               id: create_version_release
@@ -40,3 +63,13 @@ jobs:
                   token: ${{ secrets.GITHUB_TOKEN }}
                   artifacts: "./system.json,./system.zip"
                   tag: ${{ env.systemVersion }}
+
+            - name: Sync content-sync branch from release
+              run: |
+                  gh api repos/${{ github.repository }}/git/refs/heads/content-sync -X DELETE || true
+                  gh api repos/${{ github.repository }}/git/refs \
+                    --method POST \
+                    -f ref=refs/heads/content-sync \
+                    -f sha=${{ github.sha }}
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,105 @@
+{
+  "name": "Finisher",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You and your Pokémon gain a +5 bonus to Damage Rolls against @UUID[Compendium.ptu.effects.Item.SdnNC6eLuDDf9zSa]{Fainted}, @UUID[Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA]{Flinched}, @UUID[Compendium.ptu.effects.Item.RekZDOcIsADhrfH3]{Sleeping}, @UUID[Compendium.ptu.effects.Item.OzGm9ZwyLd8yEhCK]{Stuck}, @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}, @UUID[Compendium.ptu.effects.Item.uqo5H1DwUuAiaYRA]{Trapped}, or @UUID[Compendium.ptu.effects.Item.4lqKV4CxikZxxNWJ]{Tripped} targets.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "finisher-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "finisher",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.726Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Hunter",
+      "Adept Stealth or Adept Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hunter",
+    "name": "Finisher [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "P0AeQaWQCaUDnVuY",
+  "_id": "uPzrwjHkSZnLsWyk",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816857,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

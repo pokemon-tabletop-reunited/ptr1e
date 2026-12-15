@@ -469,7 +469,8 @@
 
       "level": {
         "milestones": 0,
-        "miscexp": 0
+        "miscexp": 0,
+        "xpPool": 0
       },
       "health": {
         "value": 0,
@@ -479,6 +480,10 @@
 
       "ap": {
         "value": 5
+      },
+
+      "pp": {
+        "value": null
       },
 
       "item_categories": {},
@@ -522,10 +527,16 @@
         "pep": {}
       },
 
+      "pp": {
+        "value": null
+      },
+
       "heldItem": "None",
 
       "level": {
-        "exp": 40
+        "exp": 40,
+        "pendingExp": 0,
+        "milestones": 0
       },
       "health": {
         "value": null,
@@ -584,6 +595,7 @@
       "move",
       "contestmove",
       "item",
+      "pokeball",
       "capability",
       "pokeedge",
       "dexentry",
@@ -591,7 +603,8 @@
       "species",
       "condition",
       "reference",
-      "spiritaction"
+      "spiritaction",
+      "recipe"
     ],
     "templates": {
       "base": {
@@ -601,6 +614,8 @@
         "rules": [],
         "enabled": true,
         "slug": null,
+        "contentSet": "homebrew",
+        "replacesSlug": "",
         "schema": {
           "version": null,
           "lastMigration": null
@@ -621,6 +636,33 @@
         "megaLauncher": false,
         "punkRock": false,
         "strongJaw": false
+      },
+      "frequencyTracked": {
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false
+        },
+        "ap": {
+          "cost": 0,
+          "bind": false
+        },
+        "leagueLegal": false
       }
     },
     "dexentry": {
@@ -629,18 +671,19 @@
       "owned": false
     },
     "feat": {
-      "templates": ["base"],
+      "templates": ["base", "frequencyTracked"],
       "prerequisites": [],
-      "frequency": "At Will - Standard Action",
       "notes": "",
       "free": false,
+      "repeatable": false,
       "class": ""
     },
     "edge": {
-      "templates": ["base"],
+      "templates": ["base", "frequencyTracked"],
       "prerequisites": [],
       "notes": "",
-      "free": false
+      "free": false,
+      "repeatable": false
     },
     "effect": {
       "templates": ["base"],
@@ -681,42 +724,420 @@
         "overriddenBy": []
       },
       "overrides": [],
-      "persistent": null
+      "persistent": {
+        "formula": "",
+        "type": "",
+        "dc": 10,
+        "decrease": false,
+        "saveEnds": false
+      }
     },
     "ability": {
-      "templates": ["base"],
-      "frequency": "",
-      "tier": ""
+      "templates": ["base", "frequencyTracked"],
+      "tier": "",
+      "tutorSlotCost": 0
     },
     "move": {
-      "templates": ["base", "interactions"],
+      "templates": ["base", "interactions", "frequencyTracked"],
       "type": "Untyped",
       "category": "",
       "damageBase": "",
-      "frequency": "",
       "ac": "",
       "range": "",
       "contestType": "",
       "stab": false,
       "damageBonus": 0,
-      "isStruggle": false
+      "isStruggle": false,
+      "tutorSlotCost": 0
     },
     "contestmove": {
-      "templates": ["base"],
+      "templates": ["base", "frequencyTracked"],
       "type": "Cool",
-      "frequency": "",
       "dice": 0
     },
     "capability": {
-      "templates": ["base"]
+      "templates": ["base", "frequencyTracked"]
     },
     "pokeedge": {
-      "templates": ["base"],
+      "templates": ["base", "frequencyTracked"],
       "prerequisites": [],
-      "cost": 0
+      "cost": 0,
+      "tutorSlotCost": 0
     },
     "item": {
+      "templates": ["base", "frequencyTracked"],
+      "quantity": 1,
+      "category": "",
+      "cost": 0,
+      "consumable": 0,
+      "subtype": "",
+      "container": false
+    },
+    "recipe": {
       "templates": ["base"],
+      "category": "",
+      "cost": 0,
+      "craftingCheck": "",
+      "result": "",
+      "ingredients": []
+    },
+    "pokeball": {
+      "templates": ["base", "frequencyTracked"],
+      "quantity": 1,
+      "category": "",
+      "cost": 0,
+      "consumable": 0,
+      "modifier": 0,
+      "subtype": "",
+      "container": false
+    },
+    "species": {
+      "schema": {
+        "version": null,
+        "lastMigration": null
+      },
+      "dexentry": "",
+      "number": -1,
+      "form": "",
+      "stats": {
+        "hp": 0,
+        "atk": 0,
+        "def": 0,
+        "spatk": 0,
+        "spdef": 0,
+        "spd": 0
+      },
+      "types": ["Untyped"],
+      "abilities": {
+        "basic": [],
+        "advanced": [],
+        "high": []
+      },
+      "evolutions": [],
+      "size": {
+        "height": 0,
+        "weight": 0,
+        "sizeClass": "",
+        "weightClass": 0
+      },
+      "breeding": {
+        "genderRatio": 0.0,
+        "eggGroups": [],
+        "hatchRate": 0
+      },
+      "diet": [],
+      "habitats": [],
+      "capabilities": {
+        "overland": 0,
+        "sky": 0,
+        "swim": 0,
+        "levitate": 0,
+        "burrow": 0,
+        "highJump": 0,
+        "longJump": 0,
+        "power": 0,
+        "naturewalk": [],
+        "other": []
+      },
+      "moves": {
+        "level": [],
+        "machine": [],
+        "egg": [],
+        "tutor": []
+      },
+      "skills": {
+        "acrobatics": {
+          "value": 2,
+          "modifier": 0,
+          "type": "body"
+        },
+        "athletics": {
+          "value": 2,
+          "modifier": 0,
+          "type": "body"
+        },
+        "charm": {
+          "value": 2,
+          "modifier": 0,
+          "type": "spirit"
+        },
+        "combat": {
+          "value": 2,
+          "modifier": 0,
+          "type": "body"
+        },
+        "command": {
+          "value": 2,
+          "modifier": 0,
+          "type": "spirit"
+        },
+        "generalEd": {
+          "value": 1,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "medicineEd": {
+          "value": 1,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "occultEd": {
+          "value": 1,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "pokemonEd": {
+          "value": 1,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "techEd": {
+          "value": 1,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "focus": {
+          "value": 2,
+          "modifier": 0,
+          "type": "spirit"
+        },
+        "guile": {
+          "value": 2,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "intimidate": {
+          "value": 2,
+          "modifier": 0,
+          "type": "body"
+        },
+        "intuition": {
+          "value": 2,
+          "modifier": 0,
+          "type": "spirit"
+        },
+        "perception": {
+          "value": 2,
+          "modifier": 0,
+          "type": "mind"
+        },
+        "stealth": {
+          "value": 2,
+          "modifier": 0,
+          "type": "body"
+        },
+        "survival": {
+          "value": 2,
+          "modifier": 0,
+          "type": "body"
+        }
+      },
+      "slug": "",
+      "rules": []
+    },
+    "reference": {
+      "templates": ["base"]
+    },
+    "spiritaction": {
+      "templates": ["base", "frequencyTracked"],
+      "cost": 0,
+      "trigger": "",
+      "active": false
+    }
+  },
+  "JournalEntryPage": {
+    "types": ["text", "image", "pdf", "video", "keyword"],
+    "templates": {
+      "rules": {
+        "rules": []
+      }
+    },
+    "text": {
+      "templates": [],
+      "format": 1,
+      "content": ""
+    },
+    "image": {
+      "templates": [],
+      "caption": ""
+    },
+    "pdf": {
+      "templates": []
+    },
+    "video": {
+      "templates": [],
+      "width": null,
+      "height": null,
+      "volume": 0,
+      "timestamp": 0,
+      "loop": false,
+      "autoplay": false
+    },
+    "keyword": {
+      "templates": ["rules"]
+    }
+  },
+  "Macro": {
+    "type": "script",
+    "templates": {
+      "base": {
+        "origin": "",
+        "effect": "",
+        "snippet": "",
+        "rules": [],
+        "enabled": true,
+        "slug": null,
+        "contentSet": "homebrew",
+        "replacesSlug": "",
+        "schema": {
+          "version": null,
+          "lastMigration": null
+        },
+        "referenceEffect": "",
+        "source": {
+          "value": "Homebrew"
+        },
+        "stackSlugs": false,
+        "keywords": []
+      },
+      "interactions": {
+        "sheerForce": false,
+        "toughClaws": false,
+        "technician": false,
+        "reckless": false,
+        "ironFist": false,
+        "megaLauncher": false,
+        "punkRock": false,
+        "strongJaw": false
+      },
+      "frequencyTracked": {
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          }
+        },
+        "actionCost": {
+          "standard": false,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false
+        },
+        "ap": {
+          "cost": 0,
+          "bind": false
+        },
+        "leagueLegal": false
+      }
+    },
+    "dexentry": {
+      "id": 0,
+      "entry": "",
+      "owned": false
+    },
+    "feat": {
+      "templates": ["base", "frequencyTracked"],
+      "prerequisites": [],
+      "notes": "",
+      "free": false,
+      "repeatable": false,
+      "class": ""
+    },
+    "edge": {
+      "templates": ["base", "frequencyTracked"],
+      "prerequisites": [],
+      "notes": "",
+      "free": false,
+      "repeatable": false
+    },
+    "effect": {
+      "templates": ["base"],
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": "turn-start"
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "condition": {
+      "templates": ["base"],
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": "turn-start"
+      },
+      "value": {
+        "isValued": false,
+        "value": 0,
+        "autoIncrement": false
+      },
+      "references": {
+        "children": [],
+        "overrides": [],
+        "overriddenBy": []
+      },
+      "overrides": [],
+      "persistent": {
+        "formula": "",
+        "type": "",
+        "dc": 10,
+        "decrease": false,
+        "saveEnds": false
+      }
+    },
+    "ability": {
+      "templates": ["base", "frequencyTracked"],
+      "tier": "",
+      "tutorSlotCost": 0
+    },
+    "move": {
+      "templates": ["base", "interactions", "frequencyTracked"],
+      "type": "Untyped",
+      "category": "",
+      "damageBase": "",
+      "ac": "",
+      "range": "",
+      "contestType": "",
+      "stab": false,
+      "damageBonus": 0,
+      "isStruggle": false,
+      "tutorSlotCost": 0
+    },
+    "contestmove": {
+      "templates": ["base", "frequencyTracked"],
+      "type": "Cool",
+      "dice": 0
+    },
+    "capability": {
+      "templates": ["base", "frequencyTracked"]
+    },
+    "pokeedge": {
+      "templates": ["base", "frequencyTracked"],
+      "prerequisites": [],
+      "cost": 0,
+      "tutorSlotCost": 1
+    },
+    "item": {
+      "templates": ["base", "frequencyTracked"],
       "quantity": 1,
       "category": "",
       "cost": 0,
@@ -872,7 +1293,7 @@
       "templates": ["base"]
     },
     "spiritaction": {
-      "templates": ["base"],
+      "templates": ["base", "frequencyTracked"],
       "cost": 0,
       "trigger": "",
       "active": false

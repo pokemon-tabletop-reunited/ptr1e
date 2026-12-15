@@ -1,0 +1,230 @@
+{
+  "name": "Ninja Arts Rank 2",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You learn two of the following Moves:\n@UUID[Compendium.ptu.moves.Item.BHmRIX70tqHROfdN]{Double Team}, @UUID[Compendium.ptu.moves.Item.IGk8nNBogMKp3seI]{Substitute}, @UUID[Compendium.ptu.moves.Item.eFxRUdqQgdnJybY4]{Toxic}, @UUID[Compendium.ptu.moves.Item.oYlTFgi4c74YPeW6]{Venom Drench}, @UUID[Compendium.ptu.moves.Item.5f5SrSIiFCEOkSWm]{Trick}, @UUID[Compendium.ptu.moves.Item.pg083RFf3Tf7a3pX]{Role Play}, and @UUID[Compendium.ptu.moves.Item.1tKJbsc36axljqEA]{Mat Block}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.BHmRIX70tqHROfdN",
+            "label": "Double Team",
+            "predicate": {
+              "not": "move:double-team"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IGk8nNBogMKp3seI",
+            "label": "Substitute",
+            "predicate": {
+              "not": "move:substitute"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eFxRUdqQgdnJybY4",
+            "label": "Toxic",
+            "predicate": {
+              "not": "move:toxic"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oYlTFgi4c74YPeW6",
+            "label": "Venom Drench",
+            "predicate": {
+              "not": "move:venom-drench"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.5f5SrSIiFCEOkSWm",
+            "label": "Trick",
+            "predicate": {
+              "not": "move:trick"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pg083RFf3Tf7a3pX",
+            "label": "Role Play",
+            "predicate": {
+              "not": "move:role-play"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.1tKJbsc36axljqEA",
+            "label": "Mat Block",
+            "predicate": {
+              "not": "move:mat-block"
+            }
+          }
+        ],
+        "flag": "ninjaarts2-1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ninjaarts2-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.BHmRIX70tqHROfdN",
+            "label": "Double Team",
+            "predicate": {
+              "not": "move:double-team"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IGk8nNBogMKp3seI",
+            "label": "Substitute",
+            "predicate": {
+              "not": "move:substitute"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eFxRUdqQgdnJybY4",
+            "label": "Toxic",
+            "predicate": {
+              "not": "move:toxic"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oYlTFgi4c74YPeW6",
+            "label": "Venom Drench",
+            "predicate": {
+              "not": "move:venom-drench"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.5f5SrSIiFCEOkSWm",
+            "label": "Trick",
+            "predicate": {
+              "not": "move:trick"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pg083RFf3Tf7a3pX",
+            "label": "Role Play",
+            "predicate": {
+              "not": "move:role-play"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.1tKJbsc36axljqEA",
+            "label": "Mat Block",
+            "predicate": {
+              "not": "move:mat-block"
+            }
+          }
+        ],
+        "flag": "ninjaarts2-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ninjaarts2-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "ninja-arts-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "ninja-arts-rank-2",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.726Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Ranked 2",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ninja",
+      "Adept Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ninja",
+    "name": "Ninja Arts [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "Oh9iNhjBAL6rHEpw",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816857,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "uVC41TTZ8KCr0TYP"
+}

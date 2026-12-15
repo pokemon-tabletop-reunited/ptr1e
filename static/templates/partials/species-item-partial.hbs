@@ -4,9 +4,7 @@
         <div class="move-level"><b>Level</b></div>
     {{/if}}
     {{#if (is type "evolution")}}
-        <div class="evolution-level"><b>Level</b></div>
-        <div class="evolution-restriction center-text"><b>Restriction</b></div>
-        <div class="evolution-item center-text"><b>Item</b></div>
+        <div class="evolution-predicate"><b>Predicate</b></div>
     {{/if}}
     <div class="item-controls">
         <!-- possibly replace / add a 'browse' button here -->
@@ -19,7 +17,7 @@
 
 <ol class="item-list pl-1 {{subtype}}">
     {{#each items as | item |}}
-        <li class="item {{../type}}-item draggable" data-item-type="{{../type}}" data-item-subtype="{{../subtype}}" data-item-uuid="{{item.uuid}}" data-item-slug="{{item.slug}}" data-item-index="{{@index}}" {{#if item.level}}data-item-level="{{item.level}}"{{/if}}>
+        <li class="item {{../type}}-item draggable" data-type="{{../type}}" data-uuid="{{item.uuid}}" data-id="{{item.id}}" data-item-subtype="{{../subtype}}" data-item-slug="{{item.slug}}" data-item-index="{{@index}}" {{#if item.level}}data-item-level="{{item.level}}"{{/if}}>
             <div class="item-name">
                 <h4>{{formatSlug item.slug}}</h4>
             </div>
@@ -31,26 +29,36 @@
                 </div>
             {{/if}}
             {{#if (is ../type "evolution")}}
-                <div class="evolution-level">
-                    <input type="text" name="system.evolutions.{{@index}}.level" value="{{item.level}}"/>
-                    <input type="hidden" name="system.evolutions.{{@index}}.uuid" value="{{item.uuid}}"/>
-                    <input type="hidden" name="system.evolutions.{{@index}}.slug" value="{{item.slug}}"/>
-                </div>
-                <div class="evolution-restriction">
-                    <input type="text" name="system.evolutions.{{@index}}.other.restrictions" value="{{item.other.restrictions}}"/>
-                </div>
-                <div class="evolution-item" data-index="{{@index}}">
-                    {{#if item.other.evolutionItem}}
-                        <span class="evolution-item-item linked-item">@UUID[{{item.other.evolutionItem.uuid}}]</span>
-                    {{else}}
-                        <span class="empty"><small><i>Drop item here</i></small></span>
-                    {{/if}}
+                <div class="evolution-predicate-container flex-column">
+                    <div class="evolution-requirements">
+                        <input type="text"
+                            name="system.evolutions.{{@index}}.requirementsDescription"
+                            value="{{item.requirementsDescription}}"
+                            placeholder="e.g. Level 30 with Water Stone"/>
+                    </div>
+                    <div class="evolution-predicate">
+                        <input type="hidden" name="system.evolutions.{{@index}}.uuid" value="{{item.uuid}}"/>
+                        <input type="hidden" name="system.evolutions.{{@index}}.slug" value="{{item.slug}}"/>
+                        <div class="attached-input">
+                            <button type="button" class="attachment ptu-toggle-evo-predicate" data-idx="{{@index}}">
+                                {{#if (lookup ../complexPredicateEvolutions @index)}}Complex{{else}}Multiple{{/if}}
+                            </button>
+                            {{#if (lookup ../complexPredicateEvolutions @index)}}
+                            <input type="text"
+                                name="system.evolutions.{{@index}}.predicate"
+                                value="{{json item.predicate}}"
+                                data-dtype="String"/>
+                            {{else}}
+                            <input type="text" class="ptu-tagify predicate-list"
+                                name="system.evolutions.{{@index}}.predicate"
+                                value="{{json item.predicate}}"
+                                data-dtype="JSON"/>
+                            {{/if}}
+                        </div>
+                    </div>
                 </div>
             {{/if}}
             <div class="item-controls">
-                {{#if (is ../type "evolution")}}
-                    <a class="item-control sub-item-delete" title="Delete Evolution Item"><i class="far fa-trash"></i></a>
-                {{/if}}
                 <a class="item-control item-delete" title="Delete {{../type}}"><i class="fas fa-trash"></i></a>
             </div>
         </li>

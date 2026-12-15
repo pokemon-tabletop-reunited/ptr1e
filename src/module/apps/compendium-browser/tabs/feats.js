@@ -6,9 +6,11 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
         super(browser);
 
         this.searchFields = ["name", "prerequisites.label", "prerequisites.tier", "class"]
-        this.storeFields = ["name", "uuid", "type", "source", "img", "prerequisites", "class", "classPretty", "keywords"];
+        this.storeFields = ["name", "uuid", "type", "source", "img", "prerequisites", "class", "classPretty", "keywords", "automationStatus", "repeatable"];
 
-        this.index = ["img", "system.source.value", "system.prerequisites", "system.class", "system.keywords"];
+        this.index = ["img", "system.source.value", "system.prerequisites", "system.class", "system.keywords", "system.slug", "system.contentSet", "system.replacesSlug", "flags.ptu.automationStatus"];
+        // Optional fields: fetched when present but not required for hasAllIndexFields
+        this.optionalIndex = ["system.repeatable"];
 
         this.filterData = this.prepareFilterData();
     }
@@ -24,6 +26,7 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
     async loadData() {
         const feats = [];
         const indexFields = foundry.utils.duplicate(this.index);
+        const fetchFields = [...indexFields, ...(this.optionalIndex ?? [])];
         const sources = new Set();
 
         const classes = new Set();
@@ -33,7 +36,7 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
         for await (const { pack, index } of this.browser.packLoader.loadPacks(
             "Item",
             this.browser.loadedPacks(this.tabName),
-            indexFields
+            fetchFields
         )) {
             for (const featData of index) {
                 if (featData.type !== "feat") continue;
@@ -52,7 +55,7 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
                 }
 
                 feats.push({
-                    name: featData.name,
+                    name: this.nameTransform(featData),
                     type: featData.type,
                     img: featData.img,
                     uuid: `Compendium.${pack.collection}.${featData._id}`,
@@ -60,7 +63,12 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
                     prerequisites: this.#prerequisitesStringToEntries(prerequisites),
                     class: sluggify(_class),
                     classPretty: _class,
-                    keywords: featData.system.keywords
+                    keywords: featData.system.keywords,
+                    slug: featData.system.slug ?? "",
+                    contentSet: featData.system.contentSet ?? "",
+                    replacesSlug: featData.system.replacesSlug ?? "",
+                    repeatable: featData.system.repeatable ?? false,
+                    automationStatus: featData.flags?.ptu?.automationStatus ?? "needs-automation"
                 })
                 if (_class) classes.add(_class);
 
@@ -96,19 +104,12 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
         const entries = [];
         for (const prereq of prerequisites) {
             if(prereq === 'Rune Master') continue;
-            let tierFound = false;
-            const entry = prereq.split(" ").map(p => p.trim()).reduce((acc, curr) => {
-                if (!tierFound && tiers.has(curr.toLowerCase())) {
-                    acc.tier = curr;
-                    acc.label = acc.label ? `${curr} ${acc.label}` : curr;
-                    tierFound = true;
-                } else {
-                    acc.label = acc.label ? `${acc.label} ${curr}` : curr;
-                }
-                return acc;
-            }, { label: "", tier: "" });
-
-            if (entry.label) entries.push(entry);
+            if (!prereq) continue;
+            // Extract the tier word if present, but preserve the original label text.
+            // The old approach of moving the tier to the front garbled labels like
+            // "An Education Skill at Novice Rank" into "Novice An Education Skill at Rank".
+            const tierWord = prereq.split(" ").find(w => tiers.has(w.toLowerCase())) ?? "";
+            entries.push({ label: prereq, tier: tierWord });
         }
 
         return entries;
@@ -133,10 +134,26 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
 
         // Class
         if (checkboxes.class.selected.length) {
-            if (!checkboxes.class.selected.includes(entry.class.toLowerCase())) return false;
+            const entryClass = entry.class.toLowerCase();
+            const matches = checkboxes.class.selected.some(selectedSlug => {
+                if (entryClass === selectedSlug) return true;
+                // If the selected class is a parenthesized subclass (e.g. "type-ace-fire"),
+                // also show features belonging to the base class (e.g. "type-ace").
+                const option = checkboxes.class.options[selectedSlug];
+                if (option) {
+                    const basePretty = option.label.replace(/\s*\([^)]*\)\s*$/, '').trim();
+                    if (basePretty !== option.label && entryClass === sluggify(basePretty)) return true;
+                }
+                return false;
+            });
+            if (!matches) return false;
         }
 
         if (!this.isEntryHonoringMultiselect(multiselects.keywords, entry.keywords)) return false;
+
+        if (this.filterData.selects?.automationStatus?.selected) {
+            if (entry.automationStatus !== this.filterData.selects.automationStatus.selected) return false;
+        }
 
         return true;
     }
@@ -180,6 +197,20 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
                     selected: []
                 }
             },
+            ...(game.settings.get("ptu", "devMode") ? {
+                selects: {
+                    automationStatus: {
+                        label: "PTU.CompendiumBrowser.FilterOptions.AutomationStatus",
+                        options: {
+                            "needs-automation": "Needs Automation",
+                            "completed": "Completed",
+                            "requires-system-changes": "Requires System Changes",
+                            "no-automation-needed": "No Automation Needed"
+                        },
+                        selected: ""
+                    }
+                }
+            } : {}),
             multiselects: {
                 keywords: {
                     conjunction: "and",

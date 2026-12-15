@@ -1,0 +1,100 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "Undiscourageable",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Target: Your Pokemon with 4 or higher Friendship and Weary. \nEffect: You take your Pokemon aside to encourage them. Roll a Check with any Prerequisite skill, adding the Pokemon's Friendship level to the number. Rolls greater than or equal to the target DC cause the Pokemon to gain 1 Spirit. This cannot give a Pokemon Positive Spirit higher than 1.\n\nTarget DC\nWeary 3 = 22\nWeary 2 = 18\nWeary 1 = 14\nWeary 0 = 10",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "undiscourageable",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.041Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "General"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Three Friendship 4 Pokemon",
+      "Adept Charm or Command or Focus or Intuition or Intimidate"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": ""
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Three Friendship 4 Pokemon, Any Adept Spirit Skill or Intimidate",
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694145967479,
+    "modifiedTime": 1797210811266,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "IEYs9kNvy1ZZvcav",
+  "sort": 1600000,
+  "ownership": {
+    "default": 0
+  }
+}

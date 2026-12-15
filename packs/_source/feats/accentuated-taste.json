@@ -1,0 +1,94 @@
+{
+  "name": "Accentuated Taste",
+  "system": {
+    "origin": "",
+    "effect": "Whenever you create a Snack with a Chef Feature, you may assign it a Taste chosen from Salty, Sour, Spicy, Dry, Bitter, and Sweet. Tasty Snacks must be assigned their corresponding Taste. Whenever a Pokémon trades in a Food Buff from a Snack with an assigned Taste they do not dislike, they gain one of the following bonuses based on the assigned Taste:\n\n»» Salty: The user gains 5 Temporary Hit Points. This stacks with any Temporary Hit Points gained through Chef Features, the @UUID[Compendium.ptu.abilities.Item.cdpI7bIp0mCLhQge]{Lunchbox} Ability, and the Food Buff.\n\n»» Spicy: Increase the user’s Critical Hit Range by 1.\n\n»» Sour: Increase the user’s Evasion against damaging attacks by 1.\n\n»» Dry: Increase the user’s Effect Range of all attacks by 1.\n\n»» Bitter: The user gets a +1 Bonus to all Save Checks.\n\n»» Sweet: Increase the user’s Initiative by 5.\n\nThis bonus can only be gained once per item, even if @UUID[Compendium.ptu.feats.Item.YAVPfEAYqLUdRFns]{Complex Aftertaste} is used to give an additional Food Buff for the item.\n\nRecipe - @UUID[Compendium.ptu.references.Item.fIEefyw8NQS7ysxI]",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "accentuated-taste",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.502Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Chef",
+      "Adept Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Chef",
+    "name": "Accentuated Taste",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Chef, Adept Intuition",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079259,
+    "modifiedTime": 1797210812741,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 26200000,
+  "_id": "OFyB5N31xTNAmCvT",
+  "folder": null
+}

@@ -39,6 +39,9 @@ export class CompendiumBrowserTab {
     async init() {
         await this.loadData();
 
+        // Apply content set filtering after data is loaded
+        this.indexData = this.browser.packLoader.applyContentSetFilter(this.indexData);
+
         this.searchEngine = new MiniSearch({
             fields: this.searchFields,
             idField: "uuid",
@@ -94,6 +97,18 @@ export class CompendiumBrowserTab {
         })();
         this.totalItemCount = currentIndex.length;
         return currentIndex.slice(start, this.scrollLimit);
+    }
+
+    /** Returns all filtered+sorted index data without slicing. Used for bulk exports. */
+    getAllFilteredData() {
+        if (!this.isInitialized) throw new Error("Cannot get index data before initializing");
+
+        const searchText = this.filterData.search.text;
+        if (searchText) {
+            const searchResult = this.searchEngine.search(searchText);
+            return this.sortResult(searchResult.filter(this.filterIndexData.bind(this)));
+        }
+        return this.sortResult(this.indexData.filter(this.filterIndexData.bind(this)));
     }
 
     /** Returns a clean copy of the filterData for this tab. Initializes the tab if necessary. */
@@ -237,8 +252,20 @@ export class CompendiumBrowserTab {
     hasAllIndexFields(data, indexFields) {
         for(const field of indexFields) {
             if(["system.source", "system.source.value"].includes(field)) continue;
+            if(field.startsWith("flags.")) continue;
             if(foundry.utils.getProperty(data, field) === undefined) return false;
         }
         return true;
+    }
+
+    /*
+     * Shared functions
+     */
+
+    nameTransform(data) {
+        if (!game.settings.get("ptu", "contentSetsEnabled") && CONFIG.PTU.contentSets[data.system.contentSet]?.short) {
+            return `${data.name} ${game.i18n.localize(CONFIG.PTU.contentSets[data.system.contentSet].short)}`;
+        }
+        return data.name;
     }
 }

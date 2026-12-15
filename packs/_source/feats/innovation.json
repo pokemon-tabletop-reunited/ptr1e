@@ -1,0 +1,93 @@
+{
+  "name": "Innovation",
+  "system": {
+    "origin": "",
+    "effect": "Target: A Pokémon with at least 1 Tutor Point.\nEffect: The target loses 1 Tutor Point, and then learns a Move created with Innovation. See the next section on page 84 for details on creating Moves for this Feature. A Pokémon may only have one Move created by Innovation at a time.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "innovation",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.041Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 1,
+      "custom": "Daily - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Adaptable Performance"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Coordinator",
+    "name": "Innovation",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Adaptable Performance",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081797,
+    "modifiedTime": 1797210811266,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 18700000,
+  "_id": "HynpVK8BeHRY7tnu"
+}

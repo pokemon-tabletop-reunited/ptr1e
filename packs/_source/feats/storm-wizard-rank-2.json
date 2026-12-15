@@ -1,0 +1,169 @@
+{
+  "name": "Storm Wizard Rank 2",
+  "system": {
+    "origin": "",
+    "effect": "You may learn two Moves from the list below, marked with the Storm Wizard Rank you are gaining or lower.\nRank 2 Moves: Charge, Thunder Punch, Thunderbolt",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0gi5EtY9Gq2yZ4eY"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.y9WyqqBWO4tAaX8G"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2Bldc8dEEOuOSx39"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Z38TtI0Rkj5fIHLD"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.i3pBrEvJz6tycWOT"
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0gi5EtY9Gq2yZ4eY"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.y9WyqqBWO4tAaX8G"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2Bldc8dEEOuOSx39"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Z38TtI0Rkj5fIHLD"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ"
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.i3pBrEvJz6tycWOT"
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move}"
+      }
+    ],
+    "enabled": true,
+    "slug": "storm-wizard-rank-2",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Ranked 3",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expert Acrobatics or Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Spark Master",
+    "automation": [],
+    "name": "Storm Wizard Rank 2",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Expert Acrobatics or Focus"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084380,
+    "modifiedTime": 1797210813058,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 28700000,
+  "_id": "QaaTCY9rqxMvOAcQ"
+}

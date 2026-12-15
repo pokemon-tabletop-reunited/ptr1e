@@ -1,0 +1,94 @@
+{
+  "name": "Case Specialist",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You hit a target with a Poké Ball with a @UUID[Compendium.ptu.items.Item.mHuu0GrMLIKqS1So]{Spray}, @UUID[Compendium.ptu.items.Item.ODreo8uTxSpkZYdb]{Flash}, @UUID[Compendium.ptu.items.Item.6NOzBaMomSiyiYnd]{Bounce}, or @UUID[Compendium.ptu.items.Item.aWifcCgpkbMK3s32]{Zap Case} applied to it.\nEffect: The Case has additional effects according to its type(s).\n- Spray Case: After resolving the effects of the Case, the target loses a Tick of Health Points for each Persistent or Volatile Status Affliction they have. This may only affect a target once per Scene.\n- Flash Case: The Case uses the Move @UUID[Compendium.ptu.moves.Item.joekwsOGEcyJt9BB]{Flash} as a Burst 2 instead of a Cone 2.\n- Bounce Case: The Poké Ball bounces an additional time. This may not cause it to hit a target more than once.\n- Zap Case: The target can only use At-Will actions until the end of their next turn. This may only affect a target once per Scene.\n\n@UUID[Compendium.ptu.references.Item.Waxwh0s7pPCy1jOT]{Trick Cases}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "case-specialist-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "case-specialist",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.491Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Jailbreaker",
+      "Adept Technology Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Jailbreaker)",
+    "name": "Case Specialist [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "JTxMdgEaqEOvVAEN",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210811769,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

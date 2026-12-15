@@ -1,3 +1,4 @@
+import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
 import { ChatMessagePTU } from "./base.js";
 
 class AttackMessagePTU extends ChatMessagePTU {
@@ -9,8 +10,8 @@ class AttackMessagePTU extends ChatMessagePTU {
     }
 
     async _renderButton($html) {
-        if(!this.attack?.item) return $html;
-        return this.attack.item.isDamaging ? await this._renderDamageButton($html) : await this._renderUseButton($html);
+        if(!this.attack) return $html;
+        return this.attack.isDamaging ? await this._renderDamageButton($html) : await this._renderUseButton($html);
     }
 
     async _renderDamageButton($html) {
@@ -54,14 +55,13 @@ class AttackMessagePTU extends ChatMessagePTU {
                 .append(
                     $("<button></button>")
                         .addClass("button")
-                        .data("action", "damage")
-                        .attr("title", game.i18n.localize("PTU.Action.Use"))
-                        .text(game.i18n.localize("PTU.Action.Use"))
+                        .attr("title", game.i18n.localize("PTU.Action.ApplyEffects"))
+                        .text(game.i18n.localize("PTU.Action.ApplyEffects"))
                         .prepend(
                             $("<i></i>")
                                 .addClass("fas fa-sparkles")
                         )
-                        .click(() => this.attack.item.use({targets: this.targets}))
+                        .click(() => applyEffectsFromAttack({ message: this, targets: this.targets }))
                 )
             );
 
@@ -94,4 +94,42 @@ class AttackMessagePTU extends ChatMessagePTU {
     }
 }
 
-export { AttackMessagePTU }
+/**
+ * Apply ApplyEffect rule elements after an attack-only (no damage) move is used.
+ * Called from the "Apply Effects" button on attack messages for status moves.
+ *
+ * All targets (including misses) are passed through the pipeline. ApplyEffect
+ * rule elements should use attack:outcome:hit / attack:outcome:miss predicates
+ * to gate on the attack result.
+ *
+ * @param {object} params
+ * @param {AttackMessagePTU} params.message
+ * @param {Array<{actor: Actor, token: TokenDocument, outcome: string}>} params.targets
+ */
+async function applyEffectsFromAttack({ message, targets }) {
+    if (!message.actor) return;
+
+    const messageOptions = message.flags.ptu.context?.options ?? [];
+    const rollResult = message.flags.ptu.context?.rollResult ?? 0;
+
+    const originAttackOptions = message.flags.ptu.attack ?? {};
+    const originItem = (await fromUuid(originAttackOptions.actor))?.items.get(originAttackOptions.id) ?? null;
+
+    const itemDomains = buildItemDomains(originItem, "apply-effects");
+    const domains = ["apply-effects", ...itemDomains];
+
+    await applyPostAttackEffects({
+        origin: message.actor,
+        item: message.item,
+        targets: targets.filter(t => t.actor),
+        targetDomains: domains,
+        originDomains: domains,
+        messageOptions,
+        roll: rollResult,
+    });
+
+    // Do NOT mark the message resolved — keep the Apply Effects button available
+    // for repeated use, consistent with the no-roll usage message behaviour.
+}
+
+export { AttackMessagePTU, applyEffectsFromAttack }

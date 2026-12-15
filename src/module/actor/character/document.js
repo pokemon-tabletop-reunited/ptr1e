@@ -1,5 +1,5 @@
 import { PTUSkills, PTUActor } from "../index.js";
-import { calculateEvasions, calculatePTStatTotal, calculateOldStatTotal, calculateStatTotal } from "../helpers.js";
+import { calculateEvasions, calculatePTStatTotal, calculateOldStatTotal, calculateStatTotal, calcLevelCap } from "../helpers.js";
 import { calculateTrainerCapabilities } from "./capabilities.js";
 import { PTUModifier } from "../modifiers.js";
 import { sluggify } from "../../../util/misc.js";
@@ -7,50 +7,142 @@ import { sluggify } from "../../../util/misc.js";
 class PTUTrainerActor extends PTUActor {
 
     get allowedItemTypes() {
-        return ["feat", "edge", "move", "contestmove", "ability", "item", "capability", "effect", "condition", "dexentry"]
+        return ["feat", "edge", "move", "contestmove", "ability", "item", "pokeball", "capability", "effect", "condition", "dexentry", "recipe"]
+    }
+
+    get apl() {
+        // the average level of the top 3 party members
+        const party = game.actors.filter(a => a.hasPlayerOwner && a.flags?.ptu?.party?.trainer === this.id && !a.flags?.ptu?.party?.boxed);
+        const topParty = party.sort((a, b) => b.system.level.current - a.system.level.current).slice(0, 3);
+        const totalLevel = topParty.reduce((sum, actor) => sum + actor.system.level.current, 0);
+        return topParty.length > 0 ? totalLevel / topParty.length : 0;
+    }
+
+    get trainerTierNum() {
+        return this._calculateTrainerTier();
+    }
+
+    get trainerTier() {
+        // based on the trainer's level and variant.trainerAdvancement
+        const level = this.system.level.current;
+        const advancement = game.settings.get("ptu", "variant.trainerAdvancement");
+        const progression = CONFIG.PTU.data.trainerProgressions[advancement] ?? CONFIG.PTU.data.trainerProgressions["ptr-update"];
+        // count how many tiers are below or at the level
+        let tier = 0;
+        for (const t of Object.keys(progression.tier)) {
+            if (level >= t && t > tier) tier = t;
+        }
+        return progression.tier[tier] ?? "Unknown";
     }
 
     /**
      * Get EXP Training data without side effects and duplicating other data effects
      * Calculates trainer level and milestone data for Pokemon EXP Training Level Cap
+     * 
+     * This method should function even if the actor has not yet been prepared.
+     * 
      * @returns {Object} Object with level, milestones, milestoneMultiplier, and expTrainingLevelCap
      */
     getExpTrainingData() {
-        // Calculate trainer level using the same logic as prepareBaseData
-        const levelUpRequirement = game.settings.get("ptu", "variant.trainerAdvancement") === "short-track" ? 20 : 10;
-        const maxLevel = {
-            "original": 50,
-            "data-revamp": 25,
-            "short-track": 25,
-            "ptr-update": 50,
-            "long-track": 100,
-        };
-        
-        const dexexp = game.settings.get("ptu", "variant.useDexExp") == true
-            ? (this.system.dex?.owned?.length || 0)
-            : 0;
-        
-        const level = Math.clamp(
-            1
-            + Number(this.system.level.milestones)
-            + Math.trunc((Number(this.system.level.miscexp) / levelUpRequirement) + (Number(dexexp) / levelUpRequirement)),
-            1,
-            maxLevel[game.settings.get("ptu", "variant.trainerAdvancement")] ?? 50
-        );
-        
-        // Training milestones are based on trainer level (every 5 levels = 1 milestone)
-        // Training milestones =/= milestones exp
-        const trainingMilestones = Math.floor(level / 5);
-        const milestoneMultiplier = 2 + (2 * trainingMilestones);
-        
+        const level = this._calculateLevel();
+        const trainerTier = this._calculateTrainerTier();
+        const trainerTierMultiplier = 2 * trainerTier;
+
         return {
             level,
-            milestones: trainingMilestones,
-            milestoneMultiplier,
-            expTrainingLevelCap: level * milestoneMultiplier
+            trainerTier,
+            trainerTierMultiplier,
+            expTrainingLevelCap: level * trainerTierMultiplier
         };
     }
 
+    _calculateTrainerTier() {
+        // based on the trainer's level and variant.trainerAdvancement
+        const level = this._calculateLevel();
+        const advancement = game.settings.get("ptu", "variant.trainerAdvancement");
+        const progression = CONFIG.PTU.data.trainerProgressions[advancement] ?? CONFIG.PTU.data.trainerProgressions["ptr-update"];
+        // count how many tiers are below or at the level
+        let tier = 0;
+        for (const t of Object.keys(progression.tier)) {
+            if (level >= t) tier++;
+        }
+        return tier;
+    }
+
+    _calculateDexExp() {
+        return game.settings.get("ptu", "variant.useDexExp") == true
+            ? (this.system.dex?.owned?.length || 0)
+            : 0;
+    }
+
+    _calculateLevel({ exp, milestones, dexExp, trainerAdvancementVariant, pokemonAdvancementVariant }={}) {
+        trainerAdvancementVariant ??= game.settings.get("ptu", "variant.trainerAdvancement");
+        dexExp ??= this._calculateDexExp();
+
+        const levelUpRequirement = trainerAdvancementVariant === "short-track" ? 20 : 10;
+
+        const maxLevel = CONFIG.PTU.data.trainerProgressions[trainerAdvancementVariant]?.cap ?? 50; 
+
+        return Math.clamp(
+            1
+            + Number(this.system.level.milestones)
+            + Math.trunc((Number(this.system.level.miscexp) / levelUpRequirement) + (Number(dexExp) / levelUpRequirement)),
+            1,
+            maxLevel
+        );
+    }
+
+    _calculateStatTotal({levelModifier, ...other}={}) {
+        levelModifier ??= 1;
+        const trainerAdvancement = game.settings.get("ptu", "variant.trainerAdvancement");
+        const tlModifier = CONFIG.PTU.data.trainerProgressions[trainerAdvancement]?.tlModifier ?? 1;
+        return super._calculateStatTotal({levelModifier: levelModifier * tlModifier, ...other});
+    }
+
+    _calculateSkillRanks() {
+        const skills = foundry.utils.deepClone(this.system.skills)
+        for (let [key, skill] of Object.entries(skills)) {
+            skill.slug = key;
+            skill.value.total = skill.value.value + skill.value.mod;
+            skill.rank = PTUSkills.getRankSlug(skill.value.total);
+            skill.modifier.total = skill.modifier.value + skill.modifier.mod + (this.system.modifiers.skillBonus?.total ?? 0);
+        }
+        return skills;
+    }
+
+    _calculateContestStats() {
+        const contests = foundry.utils.deepClone(this.system.contests);
+        // This is to force the order of the stats to be the same as the order in the sheet
+        contests.stats = {
+            cool: contests.stats.cool,
+            tough: contests.stats.tough,
+            beauty: contests.stats.beauty,
+            smart: contests.stats.smart,
+            cute: contests.stats.cute
+        }
+        for (const stat of Object.keys(contests.stats)) {
+            const combatStat = (() => {
+                switch (stat) {
+                    case "cool": return "atk";
+                    case "tough": return "def";
+                    case "beauty": return "spatk";
+                    case "smart": return "spdef";
+                    case "cute": return "spd";
+                }
+            })();
+            contests.stats[stat].stats.value = Math.min(Math.floor(this.system.stats[combatStat].total / 10), 3);
+            contests.stats[stat].stats.mod ??= 0;
+            contests.stats[stat].stats.total = Math.min(contests.stats[stat].stats.value + contests.stats[stat].stats.mod, 3);
+
+            contests.stats[stat].dice = contests.stats[stat].stats.total + contests.voltage.value;
+        }
+
+        contests.appeal.mod ??= 0;
+        contests.appeal.total = contests.appeal.value + contests.appeal.mod;
+
+        return contests;
+    }
+ 
     /** @override */
     prepareBaseData() {
         super.prepareBaseData();
@@ -71,28 +163,8 @@ class PTUTrainerActor extends PTUActor {
             system.skills[novice].value.mod += 1;
         }
 
-        system.level.dexexp = game.settings.get("ptu", "variant.useDexExp") == true
-            ? (this.system.dex?.owned?.length || 0)
-            : 0
-
-        const levelUpRequirement = game.settings.get("ptu", "variant.trainerAdvancement") === "short-track" ? 20 : 10;
-
-        const maxLevel = {
-            "original": 50,
-            "data-revamp": 25,
-            "short-track": 25,
-            "ptr-update": 50,
-            "long-track": 100,
-        }
-
-        system.level.current =
-            Math.clamp(
-                1
-                + Number(system.level.milestones)
-                + Math.trunc((Number(system.level.miscexp) / levelUpRequirement) + (Number(system.level.dexexp) / levelUpRequirement)),
-                1,
-                maxLevel[game.settings.get("ptu", "variant.trainerAdvancement")] ?? 50
-            );
+        system.level.dexexp = this._calculateDexExp();
+        system.level.current = this._calculateLevel();
 
         // Set attributes which are underrived data
         this.attributes = {
@@ -107,11 +179,9 @@ class PTUTrainerActor extends PTUActor {
     }
 
     /** @override */
-    prepareDerivedData() {
-        super.prepareDerivedData()
-
+    onPrepareDerivedData() {
+        super.onPrepareDerivedData?.();
         const system = this.system;
-        // Prepare data with Mods.
 
         // Prepare data with Mods
         for (let [key, mod] of Object.entries(system.modifiers)) {
@@ -130,13 +200,7 @@ class PTUTrainerActor extends PTUActor {
             system.modifiers[key]["total"] = (mod["value"] ?? 0) + (mod["mod"] ?? 0);
         }
 
-        for (let [key, skill] of Object.entries(system.skills)) {
-            skill["slug"] = key;
-            skill["value"]["total"] = skill["value"]["value"] + skill["value"]["mod"];
-            skill["rank"] = PTUSkills.getRankSlug(skill["value"]["total"]);
-            skill["modifier"]["total"] = skill["modifier"]["value"] + skill["modifier"]["mod"] + (system.modifiers.skillBonus?.total ?? 0);
-            this.attributes.skills[key] = this.prepareSkill(key);//PTUSkills.calculate({ actor: this, context: { skill: key, options: [] } });
-        }
+        system.skills = this._calculateSkillRanks();
 
         // Prepare flat modifiers
         {
@@ -183,18 +247,7 @@ class PTUTrainerActor extends PTUActor {
         })() + system.modifiers.statPoints.total + 9;
 
         system.stats = this._calcBaseStats();
-
-        const leftoverLevelUpPoints = system.levelUpPoints - Object.values(system.stats).reduce((a, v) => v.levelUp + a, 0);
-        const actualLevel = Math.max(1, system.level.current - Math.max(0, Math.clamp(0, leftoverLevelUpPoints, leftoverLevelUpPoints - system.modifiers.statPoints.total ?? 0)));
-
-        const result = calculateStatTotal({
-            level: ["data-revamp", "short-track"].includes(game.settings.get("ptu", "variant.trainerAdvancement")) ? actualLevel * 2 : (game.settings.get("ptu", "variant.trainerAdvancement") === "long-track" ? actualLevel * 0.5 : actualLevel),
-            actorStats: system.stats,
-            nature: null,
-            isTrainer: true,
-            twistedPower: this.rollOptions.all["self:ability:twisted-power"],
-            hybridArmor: this.rollOptions.all["self:ability:hybrid-armor"],
-        })
+        const result = this._calculateStatTotal();
 
         system.stats = result.stats;
         system.levelUpPoints = system.levelUpPoints - result.pointsSpend;
@@ -211,8 +264,21 @@ class PTUTrainerActor extends PTUActor {
 
         system.feats = {
             total: this.items.filter(x => x.type == "feat" && !x.system.free).length,
-            max: ((level) => {
-                switch (game.settings.get("ptu", "variant.trainerAdvancement")) {
+            max: (() => {
+                const advancement = game.settings.get("ptu", "variant.trainerAdvancement");
+                const progression = CONFIG.PTU.data.trainerProgressions[advancement]
+                    ?? CONFIG.PTU.data.trainerProgressions["ptr-update"];
+                const level = Number(system.level.current);
+
+                // If the progression has per-level feature data, use it
+                if (progression.features) {
+                    let total = 0;
+                    for (let lv = 1; lv <= level; lv++) total += progression.features[lv] ?? 0;
+                    return total;
+                }
+
+                // Fallback to legacy hardcoded logic for progressions without per-level data
+                switch (advancement) {
                     case "original": return 4 + Math.ceil(level / 2);
                     case "data-revamp": return 4 + level;
                     case "short-track": {
@@ -224,24 +290,29 @@ class PTUTrainerActor extends PTUActor {
                         if (level == 25) feats += 3;
                         return feats;
                     }
-                    case "ptr-update": {
-                        let feats = 4 + Math.ceil(level / 2);
-                        if (level >= 5) feats += 1;
-                        if (level >= 15) feats += 1;
-                        if (level >= 25) feats += 1;
-                        if (level >= 45) feats += 1;
-                        if (level == 50) feats += 2;
-                        return feats;
-                    };
                     case "long-track": return 4 + Math.ceil(level / 2);
+                    default: return 4 + Math.ceil(level / 2);
                 }
-            })(Number(system.level.current)) + (system.modifiers.featPoints?.total ?? 0)
+            })() + (system.modifiers.featPoints?.total ?? 0)
         }
 
         system.edges = {
             total: this.items.filter(x => x.type == "edge" && !x.system.free).length,
-            max: ((level) => {
-                switch (game.settings.get("ptu", "variant.trainerAdvancement")) {
+            max: (() => {
+                const advancement = game.settings.get("ptu", "variant.trainerAdvancement");
+                const progression = CONFIG.PTU.data.trainerProgressions[advancement]
+                    ?? CONFIG.PTU.data.trainerProgressions["ptr-update"];
+                const level = Number(system.level.current);
+
+                // If the progression has per-level edge data, use it
+                if (progression.edges) {
+                    let total = 0;
+                    for (let lv = 1; lv <= level; lv++) total += progression.edges[lv] ?? 0;
+                    return total;
+                }
+
+                // Fallback to legacy hardcoded logic for progressions without per-level data
+                switch (advancement) {
                     case "original": {
                         let edges = 4 + Math.floor(level / 2);
                         if (level >= 2) edges += 1;
@@ -267,25 +338,19 @@ class PTUTrainerActor extends PTUActor {
                         if (level == 25) edges += 3;
                         return edges;
                     }
-                    case "ptr-update": {
-                        let edges = 4 + Math.floor(level / 2);
-                        if (level >= 2) edges += 1;
-                        if (level >= 8) edges += 1;
-                        if (level >= 10) edges += 1;
-                        if (level >= 16) edges += 1;
-                        if (level >= 20) edges += 1;
-                        if (level >= 35) edges += 2;
-                        if (level == 50) edges += 3;
-                        return edges;
-                    };
                     case "long-track": {
                         let edges = 4 + Math.floor(level / 2);
                         if (level >= 10) edges += 1;
                         if (level >= 20) edges += 1;
                         return edges;
                     }
+                    default: {
+                        let edges = 4 + Math.floor(level / 2);
+                        if (level >= 2) edges += 1;
+                        return edges;
+                    }
                 }
-            })(Number(system.level.current)) + (system.modifiers.edgePoints?.total ?? 0)
+            })() + (system.modifiers.edgePoints?.total ?? 0)
         }
 
         system.ap.bound = Number(this.synthetics.apAdjustments.bound.map(b => b.value).reduce((a, b) => a + b, 0)) || 0
@@ -295,39 +360,40 @@ class PTUTrainerActor extends PTUActor {
         system.initiative = { value: system.stats.spd.total + system.modifiers.initiative.total };
 
         // Contests
-        // This is to force the order of the stats to be the same as the order in the sheet
-        system.contests.stats = {
-            cool: system.contests.stats.cool,
-            tough: system.contests.stats.tough,
-            beauty: system.contests.stats.beauty,
-            smart: system.contests.stats.smart,
-            cute: system.contests.stats.cute
-        }
-        for (const stat of Object.keys(system.contests.stats)) {
-            const combatStat = (() => {
-                switch (stat) {
-                    case "cool": return "atk";
-                    case "tough": return "def";
-                    case "beauty": return "spatk";
-                    case "smart": return "spdef";
-                    case "cute": return "spd";
-                }
-            })();
-            system.contests.stats[stat].stats.value = Math.min(Math.floor(system.stats[combatStat].total / 10), 3);
-            system.contests.stats[stat].stats.mod ??= 0;
-            system.contests.stats[stat].stats.total = Math.min(system.contests.stats[stat].stats.value + system.contests.stats[stat].stats.mod, 3);
-
-            system.contests.stats[stat].dice = system.contests.stats[stat].stats.total + system.contests.voltage.value;
-        }
-
-        system.contests.appeal.mod ??= 0;
-        system.contests.appeal.total = system.contests.appeal.value + system.contests.appeal.mod;
+        this.contests = this._calculateContestStats();
 
         this.attributes.health.max = system.health.max;
+
+        // Max level the trainer can control at minimum friendship (friendship = 0)
+        system.level.minControlLevel = calcLevelCap({ trainerLevel: this.system.level.current ?? 0, friendship: 0 });
+        // Max level the trainer can control at maximum friendship (friendship = 5)
+        system.level.maxControlLevel = calcLevelCap({ trainerLevel: this.system.level.current ?? 0, friendship: 5 });
     }
 
     get baseMaxAp() {
         return 5 + Math.floor(this.system.level.current / 5);
+    }
+
+    async onSceneEnd() {
+        await super.onSceneEnd();
+
+        const updates = {};
+        // restore all AP that isn't drained or still bound
+        if (this.system?.ap?.value ?? 0 < this.system?.ap?.max ?? 0) {
+            updates["system.ap.value"] = this.system?.ap?.max ?? 0;
+        }
+        if (Object.keys(updates).length) await this.update(updates);
+    }
+
+    async onDayEnd() {
+        await super.onDayEnd();
+
+        const updates = {};
+        // restore all AP that isn't still bound
+        if ((this.system?.ap?.value ?? 0) < (this.system?.ap?.max ?? 0)) {
+            updates["system.ap.value"] = this.system?.ap?.max ?? 0
+        }
+        if (Object.keys(updates).length) await this.update(updates);
     }
 
     _calcBaseStats() {

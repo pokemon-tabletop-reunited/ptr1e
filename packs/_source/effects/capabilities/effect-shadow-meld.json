@@ -1,0 +1,109 @@
+{
+  "folder": "mPgTCXDywTV4kW8J",
+  "name": "Effect: Shadow Meld",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Gengar receives a +4 Bonus to Stealth rolls and +1 to its Evasion",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.evasion.physical.mod",
+        "predicate": [
+          "species:gengar"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.evasion.special.mod",
+        "predicate": [
+          "species:gengar"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.evasion.speed.mod",
+        "predicate": [
+          "species:gengar"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 4,
+        "path": "system.skills.stealth.modifier.mod",
+        "predicate": [
+          "species:gengar"
+        ]
+      },
+      {
+        "key": "TokenImage",
+        "tint": "#222224"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-shadow-meld",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.785Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694687746582,
+    "modifiedTime": 1797210809906,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "WhF3JNuRUGCCx4Xt",
+  "sort": 0
+}

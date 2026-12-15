@@ -1,0 +1,91 @@
+{
+  "name": "Strike of the Whip",
+  "system": {
+    "origin": "",
+    "effect": "Trigger - You use Press\nEffect: You may apply 1 or more of the following effects to the Pokémon hit by Press:\n»» Give the target 1 Injury and a Tick of Temporary Hit Points.\n»» Spend 1 AP and cure the target of Confusion, Infatuation, Rage, and Suppression.\n»» Use an [Orders] with targets you have on the target as a Free Action.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "strike-of-the-whip",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.014Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Taskmaster",
+      "Press"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Taskmaster",
+    "name": "Strike of the Whip",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Taskmaster, Press"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078946,
+    "modifiedTime": 1797210817129,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 66400000,
+  "_id": "yBW8Jahgq1zjP4gw"
+}

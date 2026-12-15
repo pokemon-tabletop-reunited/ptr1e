@@ -1,0 +1,245 @@
+{
+  "name": "Street Brawler Rank 3",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may learn 2 moves per rank from the following list:\n@UUID[Compendium.ptu.moves.Item.4zyVHZ1t6PJsYzGX]{Pursuit}, @UUID[Compendium.ptu.moves.Item.QGRRWu7evV8MKgs4]{Sucker Punch}, @UUID[Compendium.ptu.moves.Item.eQqKpKRD5wG1Hg7d]{Assurance}, @UUID[Compendium.ptu.moves.Item.8frJ1rnKqBmGvKC0]{Payback}, @UUID[Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM]{Spite}, @UUID[Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx]{Sand Attack}, @UUID[Compendium.ptu.moves.Item.Zvyuo4sSpliuYCjX]{Me First}, @UUID[Compendium.ptu.moves.Item.lh8CZDIXVYVWsbCF]{Throat Chop}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.4zyVHZ1t6PJsYzGX",
+            "label": "Pursuit",
+            "predicate": {
+              "not": "move:pursuit"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.QGRRWu7evV8MKgs4",
+            "label": "Sucker Punch",
+            "predicate": {
+              "not": "move:sucker-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eQqKpKRD5wG1Hg7d",
+            "label": "Assurance",
+            "predicate": {
+              "not": "move:assurance"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8frJ1rnKqBmGvKC0",
+            "label": "Payback",
+            "predicate": {
+              "not": "move:payback"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM",
+            "label": "Spite",
+            "predicate": {
+              "not": "move:spite"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx",
+            "label": "Sand Attack",
+            "predicate": {
+              "not": "move:sand-attack"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Zvyuo4sSpliuYCjX",
+            "label": "Me First",
+            "predicate": {
+              "not": "move:me-first"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lh8CZDIXVYVWsbCF",
+            "label": "Throat Chop",
+            "predicate": {
+              "not": "move:throat-chop"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.4zyVHZ1t6PJsYzGX",
+            "label": "Pursuit",
+            "predicate": {
+              "not": "move:pursuit"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.QGRRWu7evV8MKgs4",
+            "label": "Sucker Punch",
+            "predicate": {
+              "not": "move:sucker-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eQqKpKRD5wG1Hg7d",
+            "label": "Assurance",
+            "predicate": {
+              "not": "move:assurance"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8frJ1rnKqBmGvKC0",
+            "label": "Payback",
+            "predicate": {
+              "not": "move:payback"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM",
+            "label": "Spite",
+            "predicate": {
+              "not": "move:spite"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx",
+            "label": "Sand Attack",
+            "predicate": {
+              "not": "move:sand-attack"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Zvyuo4sSpliuYCjX",
+            "label": "Me First",
+            "predicate": {
+              "not": "move:me-first"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lh8CZDIXVYVWsbCF",
+            "label": "Throat Chop",
+            "predicate": {
+              "not": "move:throat-chop"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "street-brawler-rank-3-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "street-brawler-rank-3",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.668Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack",
+      "Ranked 3",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Master Athletics",
+      "Master Acrobatics",
+      "Master Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Rogue",
+    "name": "Street Brawler [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "O8uiNyzyRLx7VuWt",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210809806,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "BbSBy7fU3NuWEQcP"
+}

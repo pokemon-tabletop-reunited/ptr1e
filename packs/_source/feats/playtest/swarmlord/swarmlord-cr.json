@@ -1,0 +1,118 @@
+{
+  "name": "Swarmlord",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Your powers begin to take after either Arachnid's Embrace or Monarch's Embrace. Depending on your Embrace, you gain an Ability and Stat Tag. Whenever you gain a Swarmlord Feature, you gain the same Stat Tag.\nArachnid's Embrace -> @UUID[Compendium.ptu.abilities.Item.bGuvT8siRHgGCiWg]{Unnerve} -> [+Attack]\nMonarch’s Embrace -> @UUID[Compendium.ptu.abilities.Item.uTrAQLBaP2fRat2S]{Shield Dust} -> [+Special Attack]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.aVimQpTmCKfHR4Vm",
+            "label": "Arachnid's Embrace"
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.W8MokZvIKynfjDxw",
+            "label": "Monarch’s Embrace"
+          }
+        ],
+        "adjustName": false,
+        "flag": "swarmlord"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.swarmlord}"
+      }
+    ],
+    "enabled": true,
+    "slug": "swarmlord-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "swarmlord",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:25.998Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "Playtest",
+      "Type Linked (Bug)",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Bug)",
+      "Novice Survival or Novice Command"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Swarmlord",
+    "name": "Swarmlord"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "2w8uOoFFqeqsSyHE",
+  "_id": "1w99uO0j70Vf6jBz",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210807505,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

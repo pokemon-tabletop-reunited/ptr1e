@@ -1,0 +1,108 @@
+{
+  "name": "Sage's Benediction",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n»» @UUID[Compendium.ptu.moves.Item.eDFWwKCjaJ7vNNbJ]{Reflect}: +1 Defense Combat Stage\n»» @UUID[Compendium.ptu.moves.Item.weEc5wlOZ5H7Tguh]{Light Screen}: +1 Sp. Defense Combat Stage\n»» @UUID[Compendium.ptu.moves.Item.DkpT2ACVxH31hpo0]{Safeguard}: +1 Evasion\n»» @UUID[Compendium.ptu.moves.Item.XKcx5LB3MJwO3rkS]{Lucky Chant}: +1 Accuracy",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "sages-benediction",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.130Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "custom",
+      "max": 0,
+      "custom": "1 AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Sacred Shield or Mystic Defense",
+      "Adept Occult Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Sage",
+    "automation": [],
+    "name": "Sage's Benediction",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Sacred Shield or Mystic Defense, Adept Occult Education",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078867,
+    "modifiedTime": 1797210809416,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 10000000,
+  "_id": "92g4skr8aaxHnWv6",
+  "folder": null
+}

@@ -1,0 +1,95 @@
+{
+  "name": "Synergy",
+  "type": "spiritaction",
+  "img": "/systems/ptu/static/css/images/icons/spiritaction_icon.png",
+  "folder": "GMyI7OixtKHhmZkK",
+  "system": {
+    "origin": "",
+    "effect": "For the remainder of the Scene, you gain an additional Ability from this Pokémons Ability List.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "origin",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.j8SENDmUzH6JMAww",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
+    "enabled": true,
+    "slug": "synergy",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.548Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "cost": "3",
+    "trigger": "At-Will",
+    "active": true
+  },
+  "_id": "AEb1weKDvWn2Ietd",
+  "effects": [],
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "Same automation as Ability Mastery, but with an \"encounter end\" duration -Dylan"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694339291185,
+    "modifiedTime": 1797210805303,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

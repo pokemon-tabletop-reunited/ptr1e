@@ -1,0 +1,95 @@
+{
+  "name": "Maintain the Momentum",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: Your Pokémon under the effects of @UUID[Compendium.ptu.feats.Item.FLSt79Zix8j69T07]{Focused Training}.\nEffect: The target immediately spends 2 Momentum. Then, it automatically rolls an 11 on one d20 Roll of your choice on their next turn.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "maintain-the-momentum-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "maintain-the-momentum",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.216Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 3,
+      "custom": "Scene x3 - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expend Momentum",
+      "Expert Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Duelist",
+    "name": "Maintain the Momentum [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "6BFkQUukKEiABV4G",
+  "_id": "nu5ZKFlAZCUr0OHE",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816346,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

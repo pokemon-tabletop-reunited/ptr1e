@@ -1,0 +1,101 @@
+{
+  "name": "Frozen",
+  "type": "condition",
+  "img": "systems/ptu/static/images/conditions/Frozen.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "The target may not act on their turn and receives no bonuses from Evasion. At the end of each turn, the target may make a DC 16 Save Check to become cured. This DC is lowered to 11 for Fire-Type pokemon and Ice-Type pokemon are immune to becoming Frozen. If a Frozen Target is hit by a Damaging Fire, Fighting, Rock, or Steel Attack, they are cured of the Frozen Condition. Save Checks to cure this condition receive a +4 Bonus in Sunny Weather, and a -2 Penalty in Hail. The target also becomes Vulnerable.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI",
+        "onDeleteActions": {
+          "grantee": "restrict",
+          "granter": "cascade"
+        },
+        "predicate": [],
+        "allowDuplicate": false
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Fire Type",
+        "selectors": [
+          "save-dc"
+        ],
+        "predicate": [
+          "condition:save:frozen",
+          "self:types:fire"
+        ],
+        "value": -5,
+        "hideIfDisabled": false
+      }
+    ],
+    "enabled": true,
+    "slug": "frozen",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.985Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "",
+      "type": "save",
+      "dc": 16,
+      "decrease": false,
+      "saveEnds": true
+    },
+    "name": "",
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "rPNjp26cMp3XQ6aC",
+  "_id": "7F4dkJoDuD7wNcEK",
+  "effects": [],
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797210808077,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "flags": {}
+}

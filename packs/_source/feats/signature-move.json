@@ -1,0 +1,138 @@
+{
+  "name": "Signature Move",
+  "system": {
+    "origin": "",
+    "effect": "Choose a Move you know. Increase the Move’s Frequency one step, as if you had used a PP Up. This choice cannot be changed once made. This Feature may not select Moves known through temporary means, nor can these Moves be used to qualify for this Feature.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "signatureMoveFeat",
+        "adjustName": false,
+        "prompt": "Choose which stat to increase.",
+        "choices": [
+          {
+            "value": "system.modifiers.baseStats.hp.mod",
+            "label": "HP"
+          },
+          {
+            "value": "system.modifiers.baseStats.atk.mod",
+            "label": "ATK"
+          },
+          {
+            "value": "system.modifiers.baseStats.def.mod",
+            "label": "DEF"
+          },
+          {
+            "value": "system.modifiers.baseStats.spatk.mod",
+            "label": "SPATK"
+          },
+          {
+            "value": "system.modifiers.baseStats.spdef.mod",
+            "label": "SPDEF"
+          },
+          {
+            "value": "system.modifiers.baseStats.spd.mod",
+            "label": "SPD"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "{item|flags.ptu.rulesSelections.signatureMoveFeat}",
+        "mode": "add",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "signature-move",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.524Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Any",
+      "General"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Learned four Moves"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "name": "Signature Move",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Learned four Moves",
+      "automationStatus": "needs-automation",
+      "devNote": "Stat Tag choice automated, frequency increase not automated",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078997,
+    "modifiedTime": 1797210815627,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 49000000,
+  "_id": "i3MkAvqpDv33WIkD",
+  "folder": null
+}

@@ -1,0 +1,186 @@
+{
+  "name": "Vile Body",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose two of @UUID[Compendium.ptu.abilities.Item.KjHj0iWe2S1gs9m6]{Absorb Force}, @UUID[Compendium.ptu.abilities.Item.osJgodPktGSkPJf4]{Poison Point}, or @UUID[Compendium.ptu.abilities.Item.tZqCQEp1Y7W3J3TG]{Poison Touch}. You gain the chosen Abilities.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.KjHj0iWe2S1gs9m6",
+            "label": "Absorb Force",
+            "predicate": [
+              {
+                "not": "ability:absorb-force"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.osJgodPktGSkPJf4",
+            "label": "Poison Point",
+            "predicate": [
+              {
+                "not": "ability:poison-point"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.tZqCQEp1Y7W3J3TG",
+            "label": "Poison Touch",
+            "predicate": [
+              {
+                "not": "ability:poison-touch"
+              }
+            ]
+          }
+        ],
+        "flag": "vilebody1",
+        "adjustName": false,
+        "prompt": "Choose two Abilities."
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.vilebody1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.KjHj0iWe2S1gs9m6",
+            "label": "Absorb Force",
+            "predicate": [
+              {
+                "not": "ability:absorb-force"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.osJgodPktGSkPJf4",
+            "label": "Poison Point",
+            "predicate": [
+              {
+                "not": "ability:poison-point"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.tZqCQEp1Y7W3J3TG",
+            "label": "Poison Touch",
+            "predicate": [
+              {
+                "not": "ability:poison-touch"
+              }
+            ]
+          }
+        ],
+        "flag": "vilebody2",
+        "prompt": "Choose two Abilities.",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.vilebody2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "vile-body-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "vile-body",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.743Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Adept Guile or Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Miasmic",
+    "name": "Vile Body [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "PLpbskog4GyNWGdq",
+  "_id": "kJDTNK8Nrp5H5Z7a",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210815861,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

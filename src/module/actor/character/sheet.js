@@ -1,6 +1,7 @@
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
 import { InventoryConfigSheet } from "../sheet/inventory-config.js";
 import { PTUPartySheet } from "../../apps/party/sheet.js";
+import { PTUXpPoolSheet } from "../../apps/xp-pool-sheet/sheet.js";
 import { Statistic } from "../../system/statistic/index.js";
 import { PTUDexSheet } from "../../apps/dex/sheet.js";
 import { PTUActorSheet } from "../sheet.js";
@@ -52,7 +53,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			await this._prepareCharacterItems(data);
 		}
 		// TODO: merge this into _prepareCharacterItems
-		data['totalWealth'] = this.actor.itemTypes.item.reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) ?? 0) : 0), Number(this.actor.system.money));
+		data['totalWealth'] = [...this.actor.itemTypes.item, ...(this.actor.itemTypes.pokeball ?? [])].reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) ?? 0) : 0), Number(this.actor.system.money));
 
 		data["ballStyle"] = this.ballStyle;
 
@@ -147,6 +148,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		const effects = [];
 		const conditions = this.actor.conditions;
 		const contestmoves = [];
+		const recipes = [];
 
 		// Iterate through items, allocating to containers
 		// let totalWeight = 0;
@@ -162,14 +164,26 @@ export class PTUCharacterSheet extends PTUActorSheet {
 				}
 				items_categorized[cat].push(item);
 			}
+			if (item.type == 'pokeball') {
+				let cat = item.system.category;
+				if (cat === undefined || cat == "") {
+					cat = "PokeBalls";
+				}
+				if (!(items_categorized[cat])) {
+					items_categorized[cat] = [];
+				}
+				items_categorized[cat].push(item);
+			}
 			switch (item.type) {
 				case 'feat': feats.push(item); break;
 				case 'edge': edges.push(item); break;
 				case 'item': items.push(item); break;
+				case 'pokeball': items.push(item); break;
 				case 'ability': abilities.push(item); break;
 				case 'capability': capabilities.push(item); break;
 				case 'effect': effects.push(item); break;
 				case 'contestmove': contestmoves.push(item); break;
+				case 'recipe': recipes.push(item); break;
 			}
 		}
 
@@ -187,22 +201,25 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		sheetData.effects = effects;
 		sheetData.conditions = conditions;
 		sheetData.contestmoves = contestmoves;
+		sheetData.recipes = recipes;
 
 		sheetData.actions = await (async () => {
 			const moves = [];
 			const struggles = [];
+			const maneuvers = [];
 			const effects = {}
 
-			for (const statistic of this.actor.attacks) {
-				if (statistic.item.system.isStruggle) struggles.push(statistic.item);
-				else moves.push(statistic.item);
+			for (const move of this.actor.attacks) {
+				if (move.system.isStruggle) struggles.push(move);
+				else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(move);
+				else moves.push(move);
 
-				const effect = statistic.item.system.effect + (statistic.item.effectReference ? "<br/></br>" + statistic.item.effectReference : "");
-				//effects[statistic.item.id] = await TextEditor.enrichHTML(effect, {async: true});
+				const effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
+				//effects[move.id] = await TextEditor.enrichHTML(effect, {async: true});
 			}
 
 			return {
-				moves: moves.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)), struggles, effects
+				moves: moves.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)), struggles, maneuvers, effects
 			}
 		})();
 
@@ -219,12 +236,12 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		this._itemSummaryRenderer.activateListeners(html);
 
 		$(html).find('nav .tooltip').tooltipster({
-			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+			theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 			position: 'right'
 		});
 
 		$(html).find('.tag.tooltip').tooltipster({
-			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+			theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 			position: 'top'
 		});
 
@@ -233,7 +250,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			const $children = $html.find('.mod-tooltip');
 			if ($children.length > 0) {
 				$html.tooltipster({
-					theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+					theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 					position: $children.data('position') || 'bottom',
 					content: `<div class="mod-tooltip">${$children.html()}</div>`,
 					contentAsHTML: true,
@@ -252,6 +269,16 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		// Everything below here is only needed if the sheet is editable
 		if (!this.options.editable) return;
 
+		html.find('.open-xp-pool').click((event) => {
+			event.preventDefault();
+			new PTUXpPoolSheet({ actor: this.actor }).render(true);
+		});
+
+		html.find('.open-trainer-level-up').click((event) => {
+			event.preventDefault();
+			new CONFIG.PTU.ui.trainerLevelUp.sheetClass(this.actor).render(true);
+		});
+
 		// Open Inventory Config
 		html.find('.item-control.item-settings').click((ev) => {
 			const config = new InventoryConfigSheet(this);
@@ -259,38 +286,14 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		});
 
 		html.find('.rollable.skill').click(this._onSkillRoll.bind(this));
-		html.find('.rollable.move').click(async (event) => {
-			const attackId = $(event.currentTarget).closest("li.item").data("item-id");
-			const attack = this.actor.attacks.get(attackId);
-			if (!attack) return;
-
-			await attack.roll?.({
-				event, callback: async (rolls, targets, msg, event) => {
-					if (!game.settings.get("ptu", "autoRollDamage")) return;
-
-					const params = {
-						event,
-						options: msg.context.options ?? [],
-						actor: msg.actor,
-						targets: msg.targets,
-						rollResult: msg.context.rollResult ?? null,
-					}
-					const result = await attack.damage?.(params);
-					if (result === null) {
-						return await msg.update({ "flags.ptu.resolved": false })
-					}
-				}
-			});
-		});
 		html.find('.rollable.save').click(this._onSaveRoll.bind(this));
-
-		html.find('.item .item-icon.rollable').click((event) => {
+		html.find('.item .item-icon').click((event) => {
 			event.preventDefault();
 			const itemId = $(event.currentTarget).closest("li.item").data("item-id");
-			const item = this.actor.items.get(itemId);
+			const item = this.actor.items.get(itemId) ?? this.actor.phantomItems?.get(itemId) ?? this.actor.attacks?.get(itemId);
 			if (!item) return;
 
-			return item.roll?.(event);
+			return item.use?.({ event });
 		})
 
 		// Add Inventory Item
@@ -330,7 +333,10 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		html.find('.item-to-chat').click((ev) => {
 			const li = $(ev.currentTarget).parents('.item');
-			const item = this.actor.items.get(li.data('itemId'));
+			const itemId = li.data('itemId');
+			const item = this.actor.items.get(itemId)
+				?? this.actor.phantomItems?.get(itemId)
+				?? this.actor.attacks?.get(itemId);
 			return item?.sendToChat?.();
 		});
 
@@ -344,9 +350,11 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		});
 
 		// Update Inventory Item
-		html.find('.item-edit').click((ev) => {
+		html.find('.item-edit').click(async (ev) => {
 			const li = $(ev.currentTarget).parents('.item');
-			const item = this.actor.items.get(li.data('itemId'));
+			const itemId = li.data('itemId');
+			const item = this._getOwnedItemByRealId(itemId) ?? await this._materializePhantomItem(itemId);
+			if (!item) return;
 			item.sheet.render(true);
 		});
 
@@ -369,6 +377,54 @@ export class PTUCharacterSheet extends PTUActorSheet {
 				"system.contests.voltage.value": value
 			});
 		});
+
+		this._contextMenu(html);
+	}
+
+	_contextMenu(html) {
+		const htmlElement = html instanceof jQuery ? html[0] : html;
+
+		foundry.applications.ux.ContextMenu.implementation.create(this, htmlElement, ".move-item", [
+			{
+				name: "Roll",
+				icon: '<i class="fas fa-dice"></i>',
+				condition: (el) => {
+					const item = this.actor.items.get(el.dataset.itemId) ?? this.actor.phantomItems?.get(el.dataset.itemId) ?? this.actor.attacks?.get(el.dataset.itemId);
+					return !!item?.rollable;
+				},
+				callback: (el) => {
+					const item = this.actor.items.get(el.dataset.itemId) ?? this.actor.phantomItems?.get(el.dataset.itemId) ?? this.actor.attacks?.get(el.dataset.itemId);
+					return item?.use?.({});
+				},
+			},
+			{
+				name: "Send to Chat",
+				icon: '<i class="fas fa-comment"></i>',
+				callback: (el) => {
+					const item = this.actor.items.get(el.dataset.itemId) ?? this.actor.attacks?.get(el.dataset.itemId);
+					return item?.sendToChat?.();
+				}
+			},
+			{
+				name: "Edit",
+				icon: '<i class="fas fa-edit"></i>',
+				callback: async (el) => {
+					const item = this._getOwnedItemByRealId(el.dataset.itemId) ?? await this._materializePhantomItem(el.dataset.itemId);
+					if (!item) return;
+					item.sheet.render(true);
+				}
+			},
+			{
+				name: "Delete",
+				icon: '<i class="fas fa-trash"></i>',
+				condition: (el) => !!this._getOwnedItemByRealId(el.dataset.itemId),
+				callback: (el) => {
+					const item = this._getOwnedItemByRealId(el.dataset.itemId);
+					if (!item) return;
+					return item.delete();
+				},
+			},
+		], { jQuery: false });
 	}
 
 	_updateItemField(e) {
@@ -442,8 +498,8 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		}
 
 		// If duplicate item gets added instead increase the quantity
-		const existingItem = this.actor.items.getName(item.name);
-		if (existingItem && existingItem.id != item.id && existingItem.system.quantity) {
+		const existingItem = this.actor.getStackableItem(itemData)
+		if (existingItem) {
 			const quantity = foundry.utils.duplicate(existingItem.system.quantity);
 			await existingItem.update({ "system.quantity": Number(quantity) + (item.system.quantity > 0 ? Number(item.system.quantity) : 1) });
 			return false;
@@ -499,7 +555,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 	_onItemDelete(event) {
 		const li = $(event.currentTarget).parents('.item');
 		const itemId = li.data('itemId');
-		const item = this.actor.items.get(itemId);
+		const item = this._getOwnedItemByRealId(itemId);
 		if (!item) throw new Error(`Item ${itemId} not found`);
 
 		const deleteItem = async () => {

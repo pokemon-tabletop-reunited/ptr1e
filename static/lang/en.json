@@ -8,6 +8,7 @@
   "TYPES.Item.ability": "Ability",
   "TYPES.Item.move": "Move",
   "TYPES.Item.item": "Item",
+  "TYPES.Item.pokeball": "Poké Ball",
   "TYPES.Item.capability": "Capability",
   "TYPES.Item.pokeedge": "Poké Edge",
   "TYPES.Item.dexentry": "Dex Entry",
@@ -20,7 +21,17 @@
   "TYPES.Item.condition": "Condition",
   "TYPES.Item.reference": "Reference",
   "TYPES.Item.spiritaction": "Spirit Action",
+  "TYPES.Item.recipe": "Recipe",
+  "TYPES.Item.recipePlural": "Recipes",
   "ITEM": {
+    "ActionCost": "Action Cost",
+    "AP": "Action Point Cost",
+    "APBind": "Bind AP",
+    "APType": {
+      "Use": "Use",
+      "Bind": "Bind",
+      "Drain": "Drain"
+    },
     "StackSlugs": "Stack Slugs",
     "AddButton": "Add",
     "AddRulesButton": "New Rule Element",
@@ -33,8 +44,11 @@
     "Prerequisites": "Prerequisites",
     "Tags": "Tags",
     "Frequency": "Frequency",
+    "FrequencyModifiers": "Frequency Modifiers",
     "FreeFeat": "Free Feat",
     "FreeEdge": "Free Edge",
+    "TutorSlotCost": "Tutor Slot Cost",
+    "Repeatable": "Repeatable",
     "Effect": "Effect",
     "Type": "Type",
     "Category": "Category",
@@ -56,23 +70,32 @@
     "TypeAbilityPlural": "Abilities",
     "TypeMovePlural": "Moves",
     "TypeStrugglePlural": "Struggles",
+    "TypeManeuverPlural": "Maneuvers",
     "TypeItemPlural": "Items",
     "TypeCapabilityPlural": "Capabilities",
     "TypePokeedgePlural": "Poké Edges",
     "TypeDexentryPlural": "Dex Entries",
     "TypeContestMovesPlural": "Contest Moves",
     "TypeSpiritActionPlural": "Spirit Actions",
+    "TypeSpiritAction": {
+      "OnTurn": "Spirit Actions (On-Turn)",
+      "Reaction": "Spirit Actions (Reaction)",
+      "Extended": "Spirit Actions (Extended Action)"
+    },
     "Modifier": "Modifier",
     "ShowInTokenPanel": "Show in Token Panel",
     "Dice": "Base Dice",
     "Snippet": "Effect Snippet",
     "Keywords": "Keywords",
+    "LearnedFrom": "Learned From",
     "Duration": {
       "Value": "Duration",
       "Unit": {
         "Label": "Duration Unit",
         "Rounds": "Rounds",
+        "Turns": "Turns",
         "Encounter": "End of Encounter",
+        "Days": "Days",
         "Unlimited": "Unlimited (never expires)"
       },
       "Expiry": {
@@ -81,7 +104,17 @@
         "TurnEnd": "End of Turn",
         "RoundStart": "Start of Round"
       }
-    }
+    },
+    "Persistent": {
+      "Formula": "Persistent Formula",
+      "Type": "Persistent Type",
+      "DC": "Save DC",
+      "Decrease": "Save DC Decreases",
+      "SaveEnds": "Save Ends"
+    },
+    "ResetEOT": "Reset EOT Tracking",
+    "ContentSet": "Content Set",
+    "ReplacesSlug": "Replaces Slug"
   },
 
   "SPECIES.Height": "Height",
@@ -152,7 +185,11 @@
     "Effectiveness": "Effectiveness",
     "EphemeralEffect": "Ephemeral Effect",
     "ActionPoint": "AP Consumption",
-    "ApplyEffect": "Apply Effect"
+    "ApplyEffect": "Apply Effect",
+    "Reminder": "Reminder",
+    "HealOnDamageDealt": "Heal on Damage Dealt",
+    "InstantChange": "Instant Change",
+    "MassApplyEffect": "Mass Apply Effect"
   },
   "PTU": {
     "Skills": {
@@ -225,13 +262,43 @@
         "Status":"Status",
         "Physical":"Physical",
         "Special":"Special"
+      },
+      "LearnedFrom": {
+        "Level": {
+          "Label": "Level",
+          "Hint": "This move was learned normally during the course of leveling up"
+        },
+        "TM": {
+          "Label": "TM/HM",
+          "Hint": "This move was learned from a TM or HM"
+        },
+        "Egg": {
+          "Label": "Egg",
+          "Hint": "This move was learned from an Egg"
+        },
+        "Tutor": {
+          "Label": "Tutor",
+          "Hint": "This move was learned from a Tutor"
+        },
+        "Grant": {
+          "Label": "Grant",
+          "Hint": "This move was granted by an external source"
+        },
+        "Alpha": {
+          "Label": "Alpha",
+          "Hint": "This move was learned as an Alpha move"
+        },
+        "Unknown": {
+          "Label": "Unknown",
+          "Hint": "This move is of mysterious origin"
+        }
       }
     },
 
     "CapabilityNaturewalk": "Naturewalk",
     "CapabilityOther": "Other Capabilities",
 
-    "TutorPoints": "Tutor Points",
+    "TutorPoints": "Tutor Slots",
     "PokeedgePoints": "Poké Edge Points Used",
 
     "EvasionPhysical": "Physical<br>Evasion",
@@ -337,6 +404,17 @@
 
     "LevelCap": "Level Cap",
     "LevelCapTraining": "EXP Training Level Cap",
+    "LevelMaxControl": "Max Ctrl Lv",
+
+    "LevelUp": "Level Up!",
+    "LevelAtCap": "At cap — level up your trainer to raise the cap.",
+
+    "Loafing": {
+        "CheckLabel": "{trainerName}'s Command — {pokemonName} (DC {dc})",
+        "CommandSuccess": "{trainerName} commands {pokemonName} successfully (rolled {total} vs DC {dc}).",
+        "CommandFailure": "{trainerName} fails to command {pokemonName} (rolled {total} vs DC {dc}) — {pokemonName} is Loafing!",
+        "Warning": "This Pokémon may not obey your commands. Raise its Friendship/Loyalty, your Trainer level, or your Command skill. Current Command DC: {dc}."
+    },
 
     "Money": "Money",
     "ItemCategories": "Item Categories",
@@ -370,6 +448,16 @@
         "Off": "Off",
         "Players": "Players",
         "Opposition": "Opposition",
+        "All": "All",
+        "disabled": "Disabled",
+        "players": "Players",
+        "opposition": "Opposition",
+        "all": "All"
+      },
+      "ApplyToWeather": "Apply to Weather",
+      "ApplyEffect": {
+        "Allies": "Allies",
+        "Enemies": "Enemies",
         "All": "All"
       }
     },
@@ -406,6 +494,7 @@
     "DexScan.Timeout": "Request to DM for Pokédex Scan timed out.",
 
     "RuleElement": {
+      "Title": "Rule Elements",
       "ChoiceSet": {
         "SaveLabel": "Save",
         "DeclineLabel": "Decline",
@@ -418,6 +507,60 @@
         "NoValidOptions": "{actor} has no valid options for {item}",
         "NoSelection": "No selection made: {item} is inactive.",
         "Default": "Make a selection."
+      },
+      "ActiveEffectLike": {
+        "Label": "Active Effect-Like"
+      },
+      "GrantItem": {
+        "Label": "Grant Item"
+      },
+      "RollOption": {
+        "Label": "Roll Option"
+      },
+      "FlatModifier": {
+        "Label": "Flat Modifier"
+      },
+      "TokenImage": {
+        "Label": "Token Image"
+      },
+      "TokenName": {
+        "Label": "Token Name"
+      },
+      "TokenLight": {
+        "Label": "Token Light"
+      },
+      "TemporarySpecies": {
+        "Label": "Temporary Species"
+      },
+      "TypeOverwrite": {
+        "Label": "Type Overwrite"
+      },
+      "TempHP": {
+        "Label": "Temporary HP"
+      },
+      "Effectiveness": {
+        "Label": "Effectiveness"
+      },
+      "EphemeralEffect": {
+        "Label": "Ephemeral Effect"
+      },
+      "ActionPoint": {
+        "Label": "Action Point"
+      },
+      "ApplyEffect": {
+        "Label": "Apply Effect"
+      },
+      "Reminder": {
+        "Label": "Reminder"
+      },
+      "HealOnDamageDealt": {
+        "Label": "Heal On Damage Dealt"
+      },
+      "InstantChange": {
+        "Label": "Instant Change"
+      },
+      "Unrecognized": {
+        "Label": "Unknown Rule Element Type"
       }
     },
 
@@ -431,6 +574,43 @@
     "PokemonTrainingSheet.Title": "Pokemon Training Sheet",
     "PokemonTrainingSheet.AutoDistributeXP": "Auto Distribute XP",
     "ExpCapAmount": "EXP Cap Amount",
+
+    "CombatXP": {
+      "Title": "Award Combat XP",
+      "BudgetLabel": "EXP Budget",
+      "PlayersLabel": "Players",
+      "PerPlayerLabel": "Per Player",
+      "PerPokemonHint": "Half goes to each party Pokémon",
+      "PoolGrantLabel": "Pool Grant",
+      "SetAllLabel": "Set all to",
+      "SetAllButton": "Apply",
+      "PokemonLabel": "Pokémon",
+      "XPLabel": "XP",
+      "ExcludeLabel": "Exclude",
+      "AwardButton": "Award XP",
+      "NoPokemon": "No player-owned Pokémon found in this combat.",
+      "TrainerPoolNote": "Full share also sent to trainer pool",
+      "Reserve": "reserve",
+      "NoPartyPokemon": "This trainer has no party Pokémon."
+    },
+    "PendingExp": "Pending XP",
+    "ApplyXP": "Apply XP",
+    "XPPool": "XP Pool",
+    "AllocateXPPool": "Allocate XP Pool",
+    "AssignXP": "Assign to Pokémon",
+    "XPPoolSheet": {
+      "Title": "XP Pool Allocation",
+      "PoolBalance": "Pool Balance",
+      "Party": "Party",
+      "Box": "Box",
+      "LevelUp": "Level Up",
+      "LevelUpCost": "Cost",
+      "InsufficientPool": "Not enough XP in pool",
+      "Need": "Need",
+      "MaxLevel": "Max Level",
+      "NoPokemon": "No Pokémon found for this trainer."
+    },
+
     "DexSheet": {
       "Title": "Dex",
       "Notifications": {
@@ -448,9 +628,11 @@
 
     "QuickPokemonGeneration": "Quick Generate Pokemon",
     "LevelRange": "Level Range",
-    "ShinyChance": "Shiny Chance",
-    "StatRandomness": "% Stat Randomness",
+    "ShinyChance": "Shiny Chance (%)",
+    "StatRandomness": "Stat Randomness (%)",
     "PreventEvolution": "Prevent Evolution?",
+    "AlphaChance": "Alpha Chance (%)",
+    "GenerateHeldItem": "Generate Held Item?",
     "Submit": "Submit",
 
     "ConditionFainted": "Fainted",
@@ -479,6 +661,7 @@
     "ConditionCheered": "Cheered",
     "ConditionVortex": "Vortex",
     "ConditionSeeded": "Seeded",
+    "ConditionLoafing": "Loafing",
     "Unidentified": "Unidentified Pokemon",
     "Genderless": "Genderless",
     "Male": "Male",
@@ -504,7 +687,14 @@
         "Locked": "Locked until Level",
         "Select": "Select Ability"
       },
-      "EvolutionHint": "It appears {name} is ready to evolve. Would you like to evolve it now?"
+      "EvolutionHint": "It appears {name} is ready to evolve. Would you like to evolve it now?",
+      "TappedStat": "Spending 1 more point here won't increase this stat further"
+    },
+    "LevelCapReached": {
+      "Title": "Level Cap Reached",
+      "Content": "{name} has reached the current level cap of {levelCap}. Raising them above this level will impose penalties. Do you wish to raise their level anyways?",
+      "Yes": "Yes",
+      "No": "No"
     },
 
     "MassGenerator": {
@@ -556,7 +746,11 @@
       },
       "ApproximatePointsRemaining": "Approximate Points Remaining: {points}",
       "Next": "Next",
-      "Submit": "Submit"
+      "Submit": "Submit",
+      "DropActorHint": "Drop a character actor here to import their data",
+      "FeaturesRestricted": "Restrict Features to General + Selected Classes",
+      "FeaturesSource": "Feature Roll Table",
+      "EdgesSource": "Edge Roll Table"
     },
 
     "Stats": {
@@ -599,6 +793,7 @@
       "MoveWhileSleeping": "You can't use moves while sleeping",
       "StatusAttackWhileRaging": "You cannot use a Status Move while Raging",
       "DisabledMove": "This move is disabled",
+      "InsufficientAP": "Not enough AP — need {cost} but only {available} available",
       "CannotAttack": "You cannot attack",
       "SuppressedMove": "While suppressed you can only use at-will moves",
       "ConfusionFail": "{name} hurt itself in its confusion! and takes {damage} damage.",
@@ -627,13 +822,18 @@
         "Success": "{name} is barely containing it's rage!",
         "Create": "{name}'s rage is getting out of hand, they entered Hyper Mode!"
       },
+      "Loafing": "A Loafing Pokémon can only be controlled by the GM!",
       "DamageSelector": "Damage Selector",
       "Damage": "Damage",
       "Apply": "Apply Damage",
       "CaptureRoll": "Capture Roll",
+      "CaptureCheck": "Capture Check",
+      "CriticalCapture": "Critical Capture",
       "CaptureNoTarget": "You need to target a Pokémon to capture",
       "CaptureWrongTarget": "You need to target a Pokémon to capture",
+      "NoPokeballs": "You can't use an empty stack of Pokéballs",
       "Use": "Apply Effect",
+      "ApplyEffects": "Apply Effects",
       "NoTarget": "You need to target an actor before using a move"
     },
 
@@ -681,7 +881,9 @@
     "UI": {
       "ShiftModifyDamageTitle": "Adjust the rolled damage/healing",
       "ShiftModifyDamageLabel": "Adjust Damage/Healing",
-      "ShiftModifySkipIWRLabel": "Skip Immunities/Weaknesses/Resistances"
+      "ShiftModifySkipIWRLabel": "Skip Immunities/Weaknesses/Resistances",
+      "MuteUntilEndOfCombat": "Mute until end of combat",
+      "Muted": "Muted"
     },
     "Type": {
       "normal": "Normal",
@@ -833,6 +1035,60 @@
         "AllowDuplicate": "Allow Duplicates",
         "ReevaluateOnUpdate": "Reevaluate on Update",
         "ReplaceSelf": "Replace Self"
+      },
+      "ApplyEffect": {
+        "LinkedGroup": "Linked Group",
+        "AffectsWeatherHint": "Adds to Weather instead of targeting individual actors. Requires GM to click 'Apply to Weather' in the chat message."
+      },
+      "Reminder": {
+        "Message": "Message",
+        "MessageHint": "The whisper content. Use {actor|name} for the actor's name and {item|name} for the item's name.",
+        "AffectsTargetHint": "Fires when the actor that owns this item receives the roll (as the defender/target). The whisper is sent to that actor's owners.",
+        "AffectsOriginHint": "Fires when the actor that owns this item makes the roll (as the attacker/origin). The whisper is sent to that actor's owners.",
+        "SelectorsHint": "The roll event(s) that trigger this reminder, e.g. attack-roll, damage-received. Must match the domain of the roll you want to intercept.",
+        "PredicateHint": "Roll options from this actor that are required for the reminder to fire.",
+        "MessagePredicate": "Message Predicate",
+        "MessagePredicateHint": "Roll options from the message that are required for the message to fire.",
+        "Frequency": {
+          "Label": "Frequency",
+          "Always": "Always",
+          "OncePerCombat": "Once per combat",
+          "OncePerRest": "Once per rest"
+        }
+      },
+      "HealOnDamageDealt": {
+        "SelectorsHint": "The roll event(s) that trigger the healing on damage dealt. The basic form is {id}-damage-dealt.",
+        "Percent": "Percent",
+        "PercentHint": "The percentage of damage dealt that will be converted to healing (1 = 100%, -1 = -100%).",
+        "RoundUp": "Round Up",
+        "RoundUpHint": "If enabled, the healing amount will be rounded up instead of down.",
+        "PredicateHint": "Roll options on the damage roll that are required for the healing on damage dealt to trigger."
+      },
+      "InstantChange": {
+        "Trigger": "Trigger",
+        "Selectors": "Selectors",
+        "SelectorsHint": "Roll domain selectors that must match for this rule to fire. Comma-separated. Only used when trigger is 'On Roll'.",
+        "Triggers": {
+          "OnCreate": "On Create",
+          "OnDelete": "On Delete",
+          "OnTurnStart": "On Turn Start",
+          "OnTurnEnd": "On Turn End",
+          "OnCombatStart": "On Combat Start",
+          "OnCombatEnd": "On Combat End",
+          "OnRoundStart": "On Round Start",
+          "OnRoundEnd": "On Round End",
+          "OnRoll": "On Roll"
+        }
+      },
+      "MassApplyEffect": {
+        "Mode": "Mode",
+        "IncludeSelf": "Include Self",
+        "TargetPredicate": "Target Predicate",
+        "Modes": {
+          "Party": "Grant to Trainer's Party",
+          "Allies": "Grant to All Allies",
+          "Emanation": "Grant in Emanation"
+        }
       }
     },
     "Check": {
@@ -842,6 +1098,11 @@
       "SkillDice": "Skill Rank"
     },
     "Configure": "Configuring {name}",
+
+    "SessionEnd": {
+      "Title": "Session End",
+      "Submitted": "End-Of-Session Awards Submitted"
+    },
 
     "Settings": {
       "ResetChanges": "Reset Changes",
@@ -867,6 +1128,10 @@
         "Name": "Variant Rules",
         "Label": "Toggle Variant Rules",
         "Hint": "Enable and configure variant rules like 'Use Dex EXP' for the system.",
+        "UseSessionBasedRecovery": {
+          "Name": "Use Session-Based Recovery",
+          "Hint": "Instead of time-based hit point and injury recovery, Pokémon and Trainers gain the benefits of an Extended Rest at the end of each session, fully healing all damage and injuries."
+        },
         "UseTutorPoints": {
           "Name": "Use Tutor Points for Pokémon",
           "Hint": "Otherwise use the suggested changes in the 'GM Advice and Suggested Houserules' (see: https://pastebin.com/iDt2Mj0d)"
@@ -895,6 +1160,36 @@
         "ImprovedStatsRework": {
           "Name": "Enable Improved Stats Rework",
           "Hint": "Enable the Improved Stats Rework ruleset. For more info see https://ptufvtt.com/en/Rules/Playing-The-Game/Stats#new-playtest"
+        },
+        "UseContestRules": {
+          "Name": "Use Contest Rules",
+          "Hint": "Enable the Pokémon Contest tab and items."
+        },
+        "PokemonAdvancement": {
+          "Name": "Pokémon Advancement Method",
+          "Hint": "Choose how Pokémon gain levels. 'Exp' uses experience points, 'Milestones' uses key achievements, and 'Level Tied' ties Pokémon level to the trainer's level and friendship.",
+          "Exp": "Experience Points",
+          "Milestones": "Pokemon Milestones",
+          "LevelTied": "Level Tied to Trainer"
+        },
+        "StatCalculation": {
+          "Name": "Stat Calculation Method",
+          "Hint": "Choose the method used for calculating Pokémon and Trainer stats.",
+          "Original": "Original PTU Method",
+          "StatRework": "PTR Rework I",
+          "ImprovedStatRework": "PTR Rework II"
+        },
+        "ControllabelLevelCapFormula": {
+          "Name": "Level Cap Formula",
+          "Hint": "Choose the formula used to determine the level cap for Pokémon based on the trainer's level and friendship.",
+          "None": "No Level Cap",
+          "DirectTrainerLevel": "Direct Trainer Level",
+          "FriendshipSpirit": "Friendship & Spirit",
+          "SimplifiedFriendship": "Simplified Friendship (Experimental)"
+        },
+        "LevelCapAffectsLoafing": {
+          "Name": "Level Cap Affects Loafing",
+          "Hint": "When enabled, a Pokémon's number of levels above their level cap is added to the DC of Command checks to command them in battle. This requires the Command Checks automation to be enabled."
         }
       },
       "Automation": {
@@ -944,6 +1239,27 @@
         "HpInjuryGateInterval": {
           "Name": "Injury HP Interval (%)",
           "Hint": "Down from 100% max HP, reaching every interval of this percentage causes an injury. E.g. 50% => 50%, 0%, -50%, ... (A huge percentage like 10000 practically disables Injuries from this source)"
+        },
+        "XpToTrainerPool": {
+          "Name": "Route Combat XP to Trainer Pool",
+          "Hint": "When enabled, XP awarded at the end of combat is sent as discrete chunks to the owning trainer's XP pool instead of directly to the Pokémon. Trainers can then assign each chunk to one of their Pokémon."
+        },
+        "DexOnScan": {
+          "Name": "Update PokéDex on Scan",
+          "Hint": "When enabled, scanning a Pokémon with the PokéDex will mark it as Seen in the trainer's PokéDex and announce the scan in chat."
+        },
+        "AutoRecovery": {
+          "Name": "Auto-Recovery",
+          "Hint": "Automatically handle end-of-scene and end-of-day recovery for Pokémon and Trainers.",
+          "Choices": {
+            "None": "None",
+            "Prompt": "Prompt Before Applying",
+            "Auto": "Auto-Apply"
+          }
+        },
+        "CommandChecks": {
+          "Name": "Command Checks",
+          "Hint": "Automatically perform command checks if necessary for low Loyalty or Friendship Pokemon."
         }
       },
       "Generation": {
@@ -966,6 +1282,10 @@
           "Name": "Pokemon Image Name Type",
           "Hint": "Whether the images are based on name (checked) or dex number (unchecked)"
         },
+        "AlphaMoveUnrestricted": {
+          "Name": "Alpha Move Unrestricted",
+          "Hint": "Allow Alpha moves to be generated without restricting to the Pokémon's Egg/Tutor list."
+        },
         "DefaultDexDragInLevelMin": {
           "Name": "Default Minimum Species Drag-In Level",
           "Hint": "The default minimum level for a Pokémon dragged into a scene from a species item"
@@ -985,6 +1305,10 @@
         "DefaultDexDragInPreventEvolution": {
           "Name": "Default Species Drag-In Prevent Evolution",
           "Hint": "Whether a Pokémon's evolution should be prevented during Species Drag-In Generation."
+        },
+        "DefaultDexDragInAlphaChance": {
+          "Name": "Default Species Drag-In Alpha Chance (%)",
+          "Hint": "The default alpha chance for a Pokémon dragged into a scene from a species item. 0 means no chance, 100 means guaranteed."
         }
       },
       "Metagame": {
@@ -1002,6 +1326,10 @@
         "AllowPlayersToEditSpecies": {
           "Name": "Allow Players to Edit Species",
           "Hint": "Allow players to edit the species of their Pokémon."
+        },
+        "ShowTypeEffectiveness": {
+          "Name": "Show Type Effectiveness in Token Panel",
+          "Hint": "Display type effectiveness (Immune, Not Very Effective, Normal, Supereffective, Ultraeffective) for moves in the Token Panel based on the current target."
         }
       },
       "Homebrew": {
@@ -1015,6 +1343,14 @@
         "ShadowType": {
           "Name": "Enable Shadow Type",
           "Hint": "Adds Pokémon Colosseum's Shadow Type to the game based on PTR Ruleset's Shadow Type."
+        },
+        "SceneDailyEOT": {
+          "Name": "Scene/Daily Every Other Turn Automation",
+          "Hint": "Whether Scene and Daily-frequency items should be restricted to being used every other turn (the default for PTU/PTR1e)."
+        },
+        "KeywordJournals": {
+          "Name": "Keyword Journals",
+          "Hint": "Include additional journals which have Keyword pages, for homebrew Keyword automations."
         }
       },
       "Type": {
@@ -1034,6 +1370,21 @@
         "Reset": {
           "Title": "Reset Type Effectiveness",
           "Content": "Are you sure you want to reset the type effectiveness to the default values?"
+        }
+      },
+      "User": {
+        "AdvancementPendingIndicator": {
+          "Name": "Show Pending Advancement Indicator",
+          "Hint": "Show an indicator on Trainers/Pokémon that have pending level-ups or level-up tasks in the Actors sidebar."
+        }
+      },
+      "Development": {
+        "Name": "Development",
+        "Label": "Development Settings",
+        "Hint": "Settings related to development and debugging.",
+        "AllowUnlinkedTokens": {
+          "Name": "Allow Unlinked Tokens",
+          "Hint": "Allow tokens to be unlinked from their base actor, giving each token its own independent copy of the actor's data. Warning: this is highly experimental and likely to cause spooky bugs. Turn this on at your own peril, and always make a backup of your world before enabling this setting."
         }
       }
     },
@@ -1151,7 +1502,10 @@
         "LearnableMoves": "Learnable Moves",
         "Abilities": "Obtainable Abilities",
         "Capabilities": "Obtainable Capabilities",
-        "Keywords":"Keywords"
+        "Keywords":"Keywords",
+        "Habitats": "Habitats",
+        "EggGroups": "Egg Groups",
+        "AutomationStatus": "Automation Status"
       },
       "Search": {
         "Placeholder": "Your query...",
@@ -1162,6 +1516,12 @@
         "ClearFilters": "Clear Filters",
         "AndLabel": "All of above",
         "OrLabel": "Any of above"
+      },
+      "ContentSets": {
+        "Title": "Content Sets",
+        "Hint": "Content Sets are collections of Class Features, Moves, etc, that can be toggled on and off in the Compendium Browser based on which playtest content you want to include in your game.",
+        "EnableFiltering": "Enable filtering by Content Sets (if disabled, you'll see multiple copies of each Item if multiple Content Sets made changes to it)",
+        "ReloadRequired": "Content Set settings changed — reload to apply changes."
       }
     },
     "Alliance": {
@@ -1170,7 +1530,114 @@
       "Opposition": "Opposition",
       "Party": "Party"
     },
-    "RulebookJournalSheetName": "Rulebook Sheet"
+    "DevAutomation": {
+      "Status": {
+        "Label": "Automation Status",
+        "NeedsAutomation": "Needs Automation",
+        "Completed": "Completed",
+        "RequiresSystemChanges": "Requires System Changes",
+        "NoAutomationNeeded": "No Automation Needed",
+        "Delete": "Should Be Deleted"
+      },
+      "Note": {
+        "Label": "Dev Note",
+        "Placeholder": "Development notes (only visible in dev mode)..."
+      }
+    },
+    "RulebookJournalSheetName": "Rulebook Sheet",
+    "KeywordJournalPageSheet": "Keyword Page Sheet",
+    "KeywordRuleElementDialog": {
+      "Title": "Edit Rule Element"
+    },
+    "Frequency": {
+      "AtWill": {
+        "label": "At Will",
+        "short": "AtW"
+      },
+      "EOT": {
+        "label": "EOT",
+        "short": "EOT"
+      },
+      "Scene": {
+        "label": "Scene",
+        "short": "Scn"
+      },
+      "Daily": {
+        "label": "Daily",
+        "short": "Dly"
+      },
+      "Static": {
+        "label": "Static",
+        "short": "Stc"
+      },
+      "Custom": {
+        "label": "Custom",
+        "short": "Cst"
+      }
+    },
+    "ActionCost": {
+      "Standard": {
+        "label": "Standard",
+        "short": "Std"
+      },
+      "Rapid": {
+        "label": "Rapid",
+        "short": "Rpd"
+      },
+      "Shift": {
+        "label": "Shift",
+        "short": "Sft"
+      },
+      "Free": {
+        "label": "Free",
+        "short": "Fr"
+      },
+      "Extended": {
+        "label": "Extended",
+        "short": "Ext"
+      }
+    },
+    "FrequencyModifier": {
+      "PriorityLimited": "Priority (Limited)",
+      "PriorityAdvanced": "Priority (Advanced)",
+      "Priority": "Priority",
+      "Reaction": "Reaction",
+      "Interrupt": "Interrupt"
+    },
+    "ContentSet": {
+      "None": {
+        "label": "Original PTU",
+        "short": ""
+      },
+      "BlessedAndDamned": {
+        "label": "Blessed & Damned",
+        "short": "[B&D]"
+      },
+      "DoPorygonDreamOfMareep": {
+        "label": "Do Porygon Dream of Mareep",
+        "short": "[DPDM]"
+      },
+      "GameOfThrohs": {
+        "label": "Game of Throhs",
+        "short": "[GOT]"
+      },
+      "ClassRework": {
+        "label": "Class Rework",
+        "short": "[CR]"
+      },
+      "WeatherPlaytest": {
+        "label": "Weather Playtest",
+        "short": "[WP]"
+      },
+      "FriendshipSpirit": {
+        "label": "Friendship & Spirit Playtest",
+        "short": "[FS]"
+      },
+      "Homebrew": {
+        "label": "Homebrew",
+        "short": "[HB]"
+      }
+    }
   },
 
   "physical-evasion": "Physical Evasion",

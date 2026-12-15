@@ -1,0 +1,108 @@
+{
+  "name": "Flip Out",
+  "system": {
+    "origin": "",
+    "effect": "Your Tumbler Moves gain additional effects.\n»» @UUID[Compendium.ptu.moves.Item.9TD6e8JoZBjIuuAP]{Aerial Ace}: If you choose not to test for a Critical Hit, Aerial Ace gains the Pass Keyword.\n»» @UUID[Compendium.ptu.moves.Item.1OeCu4MotfnHbck4]{Splash}: Once a Scene, you may use Splash as if it had the Interrupt keyword upon getting hit with an attack. If you do, you gain Damage Reduction against that attack equal to twice your Acrobatics Rank.\n»» @UUID[Compendium.ptu.moves.Item.VsFJounIwoSOu8g4]{Acrobatics}: You may activate Acrobatics’s extra damage even while holding an Item.\n»» @UUID[Compendium.ptu.moves.Item.ttL8PRerkMtAJOVR]{Bounce}: When you use Bounce, you don’t trigger Hazards that turn and may choose to destroy all Hazards in your landing square and adjacent squares.\n»» @UUID[Compendium.ptu.moves.Item.CQtEgSitXIFDpydm]{Flying Press}: When you use Flying Press you also knock over the target making them @UUID[Compendium.ptu.effects.Item.4lqKV4CxikZxxNWJ]{Tripped}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "flip-out-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "flip-out",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.726Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Aerialist",
+      "Adept Acrobatics"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Tumbler",
+    "automation": [],
+    "name": "Flip Out",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Aerialist, Adept Acrobatics",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1706116152349,
+    "modifiedTime": 1797210816855,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": "2MciwRd3DpIWin4u",
+  "sort": 400000,
+  "_id": "tYrymZ1EAtn74fej"
+}

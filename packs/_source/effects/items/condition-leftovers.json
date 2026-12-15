@@ -1,0 +1,83 @@
+{
+  "name": "Condition: Leftovers",
+  "type": "condition",
+  "img": "systems/ptu/static/images/item_icons/leftovers.webp",
+  "system": {
+    "origin": "Automated",
+    "effect": "Snack. When their Food Buff is traded in, the user recovers 1/16th of their max Hit Points at the beginning of each turn for the rest of the encounter.\n<blockquote>Automated healing condition for Leftovers</blockquote>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "condition-leftovers",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.668Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "-floor(@actor.system.health.total / 16)",
+      "type": "persistent",
+      "dc": 10,
+      "decrease": false,
+      "saveEnds": false
+    },
+    "name": "",
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "effects": [],
+  "folder": "YOFSDHg7L2IrQsvT",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_id": "e6wwb737Gl54C8oG",
+  "sort": 400000,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1709369990548,
+    "modifiedTime": 1797210810719,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "a-brave-new-world",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.1"
+    }
+  }
+}

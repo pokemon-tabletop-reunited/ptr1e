@@ -1,0 +1,105 @@
+{
+  "name": "Highly Responsive to Prayers",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You use @UUID[Compendium.ptu.moves.Item.IhG2cFq2x7jzUzg8]{Wish} or @UUID[Compendium.ptu.moves.Item.v8vXs3oV4YimX2AZ]{Heal Bell}, or an ally receives an Injury\nEffect: You may apply the [Stratagem] of the Sage Feature as a Free Action on the triggering ally. This effect lasts until the start of your next turn, does not require you to Bind AP to use.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "highly-responsive-to-prayers-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "highly-responsive-to-prayers",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.622Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 3,
+      "custom": "Scene x3 – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Mountain of Faith"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Sage",
+    "name": "Highly Responsive to Prayers [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "3RdR0bAuym3k8na2",
+  "_id": "FsXC5Sdw9SyVyUIB",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210810778,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "Strike of the Whip",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Trigger: You use @UUID[Compendium.ptu.feats.Item.Q3fvI2MadGEPL0ag]{Press}\nEffect: You may apply 1 or more of the following effects to the Pokémon hit by Press:\n»» Give the target 1 Injury and a Tick of Temporary Hit Points.\n»» Spend 1 AP and cure the target of @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confusion}, @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuation}, @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Rage}, and @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppression}.\n»» Use an [Orders] with targets you have on the target as a Free Action.\n»» If the target is Weary, the target gains +1 temporary Spirit that can be spent as if not Weary.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "strike-of-the-whip-fs",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "strike-of-the-whip",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.518Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "F&S"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Taskmaster",
+      "Press"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Taskmaster",
+    "name": "Strike of the Whip",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Taskmaster, Press",
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078946,
+    "modifiedTime": 1797210808838,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "_id": "4jxHNxdqNp1U7x8q",
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  }
+}

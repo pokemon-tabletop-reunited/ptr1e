@@ -1,0 +1,184 @@
+{
+  "name": "Glamour Mastery",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose two of @UUID[Compendium.ptu.abilities.Item.3zEQl6AsWskjTjQy]{Magic Guard}, @UUID[Compendium.ptu.abilities.Item.yjMXQVY5eXWyrlzG]{Magic Bounce}, and @UUID[Compendium.ptu.abilities.Item.notS9vQ0jOhImwqe]{Multiscale}. You gain the Chosen Abilities.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.3zEQl6AsWskjTjQy",
+            "label": "Magic Guard",
+            "predicate": [
+              {
+                "not": "ability:magic-guard"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.yjMXQVY5eXWyrlzG",
+            "label": "Magic Bounce",
+            "predicate": [
+              {
+                "not": "ability:magic-bounce"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.notS9vQ0jOhImwqe",
+            "label": "Multiscale",
+            "predicate": [
+              {
+                "not": "ability:multiscale"
+              }
+            ]
+          }
+        ],
+        "flag": "glamourmastery1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.glamourmastery1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.3zEQl6AsWskjTjQy",
+            "label": "Magic Guard",
+            "predicate": [
+              {
+                "not": "ability:magic-guard"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.yjMXQVY5eXWyrlzG",
+            "label": "Magic Bounce",
+            "predicate": [
+              {
+                "not": "ability:magic-bounce"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.notS9vQ0jOhImwqe",
+            "label": "Multiscale",
+            "predicate": [
+              {
+                "not": "ability:multiscale"
+              }
+            ]
+          }
+        ],
+        "flag": "glamourmastery2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.glamourmastery2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "glamour-mastery-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "glamour-mastery",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.878Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "4 Glamour Weaver Features"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Glamour Weaver",
+    "name": "Glamour Mastery [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "V3fgrSa9KTcwmesO",
+  "_id": "exlw25KnLKFSqoZ6",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210815058,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

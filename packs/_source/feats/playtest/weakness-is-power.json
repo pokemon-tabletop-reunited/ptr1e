@@ -1,0 +1,99 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "Weakness is Power",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Trigger: Your Pokémon is Wearied and takes a Critical Hit, Super Effective Damage or is given an Injury.\nEffect: Your Pokémon gains a Tick of Hit Points for each level of Weary after resolving the attack. During this Pokémon's next turn, consider your Weary to be Spirit for the purposes of spending Spirit.\n(If you were at 3 Weary, and spend 3 Spirit, you would end up at 0.)",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "weakness-is-power",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.218Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP or Attack"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "2 AP - Scene - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Master Athletics or Acrobatics or Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hustler"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Master Athletics, Acrobatics or Combat",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694147249059,
+    "modifiedTime": 1797210816348,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "pM9kVyQgYwOiHp8B",
+  "sort": 4500000,
+  "ownership": {
+    "default": 0
+  }
+}

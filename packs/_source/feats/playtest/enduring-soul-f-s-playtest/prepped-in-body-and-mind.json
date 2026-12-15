@@ -1,0 +1,111 @@
+{
+  "name": "Prepped in Body and Mind",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Your Pokémon with Spirit gain the following bonuses based on your Focus Rank.\n»» Adept: When your Pokémon starts the day with 2 Spirit or more, that Pokémon gains double the base benefits of the Enduring Soul Class for that day. (not the +HP)\n»» Expert: Your Pokémon who went under training today, with Spirit, gain 1 Temporary Spirit at the beginning of each Scene that disappears at the end of the Scene if not used. \n»» Master: Each time your Pokémon gain a Status Effect, Injury, take a Critical Hit, or Double-Super Effective Attack each scene. It gains 1 Spirit. ",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "prepped-in-body-and-mind",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.129Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "3 Enduring Soul Features"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Enduring Soul",
+    "name": "Shrug Off",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "3 Enduring Soul Features",
+      "automationStatus": "needs-automation",
+      "devNote": "The phrasing of this is clunky and the grammar is broken. As this is from the F&S playtest, not bothering to clean up the phrasing. -WW"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078992,
+    "modifiedTime": 1797210809414,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "folder": "UVQvHiZHa8JnNuHJ",
+  "_id": "7JkfxBoKcIMe2P0q",
+  "sort": 50000,
+  "ownership": {
+    "default": 0
+  }
+}

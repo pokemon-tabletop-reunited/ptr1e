@@ -1,8 +1,8 @@
 import { CheckModifier, PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
-import { PTUPartySheet } from "../../apps/party/sheet.js";
-import { extractModifiers, extractRollSubstitutions } from "../../rules/helpers.js";
+import { extractModifiers, extractRollSubstitutions, extractApplyEffects } from "../../rules/helpers.js";
 import { PTUCheck } from "../../system/check/check.js";
 import { PTUItemItem } from "./document.js";
+import { getMinLevelFromPredicate } from "../../../util/misc.js";
 
 class PokeballItem extends PTUItemItem {
     get rollable() {
@@ -64,6 +64,7 @@ class PokeballItem extends PTUItemItem {
             const target = params.target ?? game.user.targets.first();
             if (!target?.actor) return ui.notifications.warn("PTU.Action.CaptureNoTarget", { localize: true })
             if (target.actor.type === "character") return ui.notifications.warn("PTU.Action.CaptureWrongTarget", { localize: true })
+            if ((this.system.quantity ?? 1) <= 0) return ui.notifications.warn("PTU.Action.NoPokeballs", { localize: true })
 
             const context = await this.actor.getCheckContext({
                 item: this,
@@ -118,6 +119,7 @@ class PokeballItem extends PTUItemItem {
 
             rollContext.substitutions = extractRollSubstitutions(this.actor.synthetics.rollSubstitutions, selectors, rollContext.options);
 
+            await this.update({ "system.quantity": this.system.quantity - 1 });
 
             const roll = await PTUCheck.roll(
                 new CheckModifier(
@@ -194,9 +196,10 @@ class PokeballItem extends PTUItemItem {
                 const evolutions = target.actor.species?.system?.evolutions ?? [];
                 if (evolutions.length > 1) {
                     const currentEvolution = evolutions.find(e => e.slug == target.actor.species.slug);
-                    const remaining = new Set(evolutions.filter(e => e.level > currentEvolution.level).map(x => x.level)).size;
+                    const currentMinLevel = getMinLevelFromPredicate(currentEvolution?.predicate);
+                    const remaining = new Set(evolutions.filter(e => getMinLevelFromPredicate(e.predicate) > currentMinLevel).map(x => getMinLevelFromPredicate(x.predicate))).size;
                     const stage = (() => {
-                        const stage = new Set(evolutions.map(x => x.level)).size - remaining;
+                        const stage = new Set(evolutions.map(x => getMinLevelFromPredicate(x.predicate))).size - remaining;
                         switch (stage) {
                             case 1: return "1st Stage";
                             case 2: return "2nd Stage";
@@ -312,6 +315,15 @@ class PokeballItem extends PTUItemItem {
                     label: "Pokeball Modifier",
                     modifier: this.modifier
                 }));
+
+                // Critical capture bonus
+                if (params.isCrit) {
+                    rollModifiers.push(new PTUModifier({
+                        slug: "critical-capture",
+                        label: game.i18n.localize("PTU.Action.CriticalCapture"),
+                        modifier: -10
+                    }));
+                }
             }
 
             rollModifiers.push(
@@ -326,7 +338,8 @@ class PokeballItem extends PTUItemItem {
                 item: context.self.item,
                 domains: selectors,
                 options: context.options,
-                captureModifier: DCCheck
+                captureModifier: DCCheck,
+                title: game.i18n.localize("PTU.Action.CaptureCheck"),
             }
             if (params.getFormula) rollContext.skipDialog = true;
 
@@ -366,6 +379,11 @@ class PokeballItem extends PTUItemItem {
     }
 
 
+    async use(options = {}) {
+        if (this.isUsageProhibited()) return;
+        return this.roll(options.event);
+    }
+
     async roll(event) {
         //TODO: Request GM throw roll
 
@@ -380,8 +398,11 @@ class PokeballItem extends PTUItemItem {
     }
 
     async rollCapture(event, args) {
+        const roll = args[0]?.[0];
         const target = await fromUuid(args[1]?.[0]?.token ?? "")?.object;
-        return this.action.capture({ event, target, /*callback: (...args) => this.applyCapture(args)*/ });
+        const diceResult = roll?.dice?.find(d => d.faces === 20)?.total;
+        const isCrit = diceResult === 20;
+        return this.action.capture({ event, target, isCrit });
     }
 
     async applyCapture(args) {
@@ -414,13 +435,23 @@ class PokeballItem extends PTUItemItem {
                         const user = game.users.find(u => u.character?.id === trainer.id);
                         if (!user) return ui.notifications.error("PTU.Dialog.CaptureSuccess.UserNotFound", { localize: true });
 
-                        const party = new PTUPartySheet({ actor: trainer });
-
                         const location = formData.location;
                         if (!["party", "box", "available"].includes(location)) return ui.notifications.error("PTU.Dialog.CaptureSuccess.LocationNotFound", { localize: true });
 
                         const pokemon = await fromUuid(args.targets[0].actor);
                         if (!pokemon) return ui.notifications.error("PTU.Dialog.CaptureSuccess.PokemonNotFound", { localize: true });
+
+                        // Resolve the target folder, creating Party/Box subfolders under the trainer if needed
+                        const trainerFolder = trainer.folder;
+                        let targetFolderId = trainerFolder?.id;
+                        if (location !== "available" && trainerFolder) {
+                            const subFolderName = location === "party" ? "Party" : "Box";
+                            let subFolder = trainerFolder.children?.find(c => c.folder.name === subFolderName)?.folder;
+                            if (!subFolder) {
+                                subFolder = await Folder.create({ name: subFolderName, type: "Actor", folder: trainerFolder.id });
+                            }
+                            targetFolderId = subFolder.id;
+                        }
 
                         const pokemonUpdateData = {
                             "_id": pokemon.id,
@@ -428,17 +459,17 @@ class PokeballItem extends PTUItemItem {
                                 default: game.settings.get("ptu", "transferOwnershipDefaultValue") || CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE,
                                 [user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER
                             },
-                            "system.pokeball": this.name
+                            "system.pokeball": this.name,
+                            "system.boss.is": false,
+                            "system.boss.turns": 1,
+                            "system.boss.bars": 0,
+                            "folder": targetFolderId,
                         }
                         if (location !== "available") {
                             pokemonUpdateData["flags.ptu.party"] = {
                                 trainer: trainer.id,
                                 boxed: location === "box",
                             }
-                            pokemonUpdateData["folder"] = party.folders?.[location]?.id ?? trainer.folder.id;
-                        }
-                        else {
-                            pokemonUpdateData["folder"] = party.folders?.root?.id ?? trainer.folder.id;
                         }
 
                         const trainerUpdateData = {
@@ -450,8 +481,33 @@ class PokeballItem extends PTUItemItem {
                         }
 
                         await Actor.updateDocuments([pokemonUpdateData, trainerUpdateData]);
+
+                        // Remove all Boss keywords from the captured Pokémon
+                        const pokemonBossItems = pokemon.items.filter(i => i.system?.keywords?.includes("Boss"));
+                        if (pokemonBossItems.length > 0) await pokemon.deleteEmbeddedDocuments("Item", pokemonBossItems.map(i => i.id));
+
+                        // apply any Capture effects
+                        const rollOptions = [
+                            ...trainer.getRollOptions(["apply-capture"]),
+                            ...pokemon.getSelfRollOptions("target"),
+                        ]
+                        const captureEffects = await extractApplyEffects({
+                            affects: "target",
+                            origin: trainer,
+                            target: pokemon,
+                            item: this,
+                            domains: [`${this.id}-apply-capture`, "apply-capture"],
+                            options: rollOptions
+                        });
+                        console.log(captureEffects);
+                        if (captureEffects.length > 0) {
+                            await pokemon.createEmbeddedDocuments("Item", captureEffects, { render: false });
+                            pokemon.sheet?.render?.();
+                        }
+
+                        const targetFolder = targetFolderId ? game.folders.get(targetFolderId) : null;
                         await ChatMessage.create({
-                            content: `<span class="statements">${await foundry.applications.ux.TextEditor.implementation.enrichHTML(game.i18n.format("PTU.Dialog.CaptureSuccess.ChatMessage", { pokemon: pokemon.link, trainer: trainer.link, location: (party.folders?.[location === "available" ? "root" : location]?.link ?? location) }), { async: true })}</span>`,
+                            content: `<span class="statements">${await foundry.applications.ux.TextEditor.implementation.enrichHTML(game.i18n.format("PTU.Dialog.CaptureSuccess.ChatMessage", { pokemon: pokemon.link, trainer: trainer.link, location: (targetFolder?.link ?? location) }), { async: true })}</span>`,
                             speaker: ChatMessage.getSpeaker({ actor: trainer }),
                         })
                     }

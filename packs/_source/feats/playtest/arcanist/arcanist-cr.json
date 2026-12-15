@@ -1,0 +1,135 @@
+{
+  "folder": "ArQ1VkEqvLAXjU2D",
+  "name": "Arcanist",
+  "type": "feat",
+  "_id": "VMwd7JnYdcSyyQF0",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: An Arcane Weapon\nEffect: You create a Soul Bond with the target Weapon. You may make a Soul Bond with only one weapon at a time. If you create a new Soul Bond, previously Soul Bound weapons lose the Bond. Soul Bound Weapons gain\nthe following benefits:\n- Increase the Damage Base and Effect Range of Struggle Attacks and Arcane Weapon Moves made with your Soul Bonded Weapon equal to your Occult Education Rank divided by 2, rounded up.\n- As a Shift Action, you may beckon your Soul Bonded Weapon to your hands if it is within 10 meters. If it is being held by someone else who does not want to let go of the weapon, make an Occult vs Athletics Opposed Check. If you win, they their lose grip on your Weapon and it flies to your hand as normal.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": [
+          "move:arcane"
+        ],
+        "hideIfDisabled": false,
+        "selectors": "damage-base",
+        "value": "floor(@actor.system.skills.occultEd.value.total / 2)"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [
+          "move:arcane"
+        ],
+        "mode": "add",
+        "path": "system.modifiers.effectRange.mod",
+        "phase": "afterDerived",
+        "value": "floor(@actor.system.skills.occultEd.value.total / 2)",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "arcanist-cr",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Special Attack",
+      "Weapon",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Arcane Training"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Arcanist",
+    "name": "Arcanist [CR]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    },
+    "LocknKey": {
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210786232,
+    "modifiedTime": 1797210813656,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Signature Technique",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: Your Pokémon 1 Tutor Slot remaining\nEffect: The target fills 1 Tutor Slot. Choose one Move on the Target’s Move List. That Move becomes the target’s Signature Technique, and you may apply one of these @UUID[Compendium.ptu.references.Item.uiCdtBpTenpQXxNJ]{Modifications} to the Move. The Move being modified must fit the category of the modification.\nA Pokémon may only have one Signature Technique at a time; the TS is refunded if the Move is forgotten, or if you choose to make a different Move a Signature Technique.\n> Note: Be sure to give a cool name to your Pokémon’s Signature Technique!",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "signature-technique-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "signature-technique",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elite Trainer",
+      "Expert Command"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ace Trainer",
+    "name": "Signature Technique [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "18LvSoVBoPmxJnOL",
+  "_id": "V4kK8jVCPZ0jeL3B",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813656,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

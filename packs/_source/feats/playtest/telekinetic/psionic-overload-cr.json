@@ -1,0 +1,105 @@
+{
+  "name": "Psionic Overload",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You hit with a Damaging Telekinetic Move or use another Telekinetic Move\nEffect: The effect of this Feature depends on the Triggering Move.\n- @UUID[Compendium.ptu.moves.Item.dwKfen4bsSh3Q640]{Barrier}: Place 2 additional segments of Barrier, and you may place the Barriers anywhere within 6 meters of yourself. They do not need to remain contiguous, nor does one segment have to touch you.\n- @UUID[Compendium.ptu.moves.Item.8SwtCsUUCbHbGWo6]{Kinesis}: The user of the triggering attack becomes @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confused} and @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}.\n- @UUID[Compendium.ptu.moves.Item.URD2vV0dvN5vhbsK]{Meditate}: You gain +1 Defense, Special Attack, and Special Defense Combat Stages.\n- @UUID[Compendium.ptu.moves.Item.mw0PcwRSYEbxYyWs]{Psychic}: The target becomes @UUID[Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI]{Vulnerable} for one full round, and may be Pushed 2 additional meters.\n- @UUID[Compendium.ptu.moves.Item.tNexDVIwrtPBsV0u]{Telekinesis}: At the end of each turn that the target remains Lifted, they lose a Tick of Hit Points.\n- @UUID[Compendium.ptu.moves.Item.Ad8f7gyjwE4CR0GJ]{Twin Beam}: You may use of Twin Beam again, ignoring Frequency, against the same or another target in range, although this use of Twin Beam lacks the \"Double Strike\" keyword.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "psionic-overload-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "psionic-overload",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "2 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "PK Omega",
+      "Master Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Telekinetic",
+    "name": "Psionic Overload [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "k9NMANuFU8PfFW1I",
+  "_id": "RvsANtHlRbPYBwPk",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813062,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

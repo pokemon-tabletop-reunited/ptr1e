@@ -1,0 +1,115 @@
+{
+  "name": "Broodlord",
+  "system": {
+    "origin": "",
+    "effect": "You gain the following Ability based on your Embrace.\nArachnid’s Embrace: Tinted Lens\nMonarch’s Embrace: Compound Eyes",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "move",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "Arachnid's Embrace: Tinted Lens",
+            "value": "Compendium.ptu.abilities.Item.cdumkKxEQ2R7sNiG"
+          },
+          {
+            "label": "Monarch's Embrace: Compound Eyes",
+            "value": "Compendium.ptu.abilities.Item.25NJNoqly3Vx4LiD"
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move}"
+      }
+    ],
+    "enabled": true,
+    "slug": "broodlord",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.502Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Enhanced Embrace Rank 2",
+      "Expert Command or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Swarmlord",
+    "name": "Broodlord",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Enhanced Embrace Rank 2, Expert Command or Survival"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078802,
+    "modifiedTime": 1797210812741,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 26800000,
+  "_id": "OiDUiucWovLF8sfp"
+}

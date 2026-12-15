@@ -1,0 +1,96 @@
+{
+  "name": "Chef",
+  "system": {
+    "origin": "",
+    "effect": "You may use any Chef Recipe for which you qualify.\nRecipes - @UUID[Compendium.ptu.references.Item.98MnkOJAGDuSYv7C]{Meal Planner} and @UUID[Item.6LOQT8LrBC5Ggdp4]{Tasty Snacks}(@UUID[Compendium.ptu.references.Item.l7AHefBzQJp3M5hL]{Salty Surprise}, @UUID[Compendium.ptu.references.Item.JaC2CGqH3qpoJiwp]{Spicy Wrap}, @UUID[Compendium.ptu.references.Item.aBrvpJfpy6A3cFGt]{Sour Candy}, @UUID[Compendium.ptu.references.Item.bajfkZcAu5T2Pqt7]{Dry Wafer}, @UUID[Compendium.ptu.references.Item.YEuKDIALD23rzEZa]{Bitter Treat}, @UUID[Compendium.ptu.references.Item.Au0ZNfWlMPtdYEJC]{Sweet Confection})\n\n<em>Note: Chefs need access to a kitchen or to a @UUID[Compendium.ptu.items.Item.Ge4pxy8WA0wraphQ]{Cooking Set} to create food.</em>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "chef",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.831Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Basic Cooking",
+      "Novice Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "name": "Chef",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Basic Cooking, Novice Intuition",
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084453,
+    "modifiedTime": 1797210813995,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 37900000,
+  "_id": "YhVGlEUkq6BLORNM",
+  "folder": null
+}

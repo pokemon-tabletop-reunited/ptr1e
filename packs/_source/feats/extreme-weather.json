@@ -1,0 +1,94 @@
+{
+  "name": "Extreme Weather",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: You or your Pokémon create a Weather Condition\nEffect: The Weather is particularly intense and has additional effects.\n»» Hail: All Trainers and Pokémon that take Hail Damage take a -5 Penalty to all Damage Rolls.\n»» Rain: All Trainers and Pokémon that are not Water or Grass typed can only take Standard OR Shift Action during their turns, but not both.\n»» Sandstorm: All Trainers and Pokémon that take Sandstorm damage take a -2 Penalty to Accuracy Rolls.\n»» Sun: Trainers and Pokémon that are not Fire or Grass Typed can only use At-Will and EOT Frequency Moves.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "extreme-weather",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.477Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Climatology Research Field",
+      "Branch"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Climate Control",
+      "Master Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Climatology)",
+    "name": "Extreme Weather",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Climate Control, Master Survival"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081744,
+    "modifiedTime": 1797210816599,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 61500000,
+  "_id": "t2mXx0GOLYAMLpbV",
+  "folder": null
+}

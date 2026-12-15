@@ -1,0 +1,130 @@
+{
+  "name": "Musician",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may use Musician Songs.\nBonus: You gain the Ability @UUID[Compendium.ptu.abilities.Item.CLHnXbO5J6lson7C]{Drown Out}.\n\nMechanic: Songs – Musician Songs can be triggered one of four ways. Regardless of the Area of Effect, Songs always affect the user.\n- When using a Move with the Sonic keyword, Songs may be triggered as a Rapid Action, and the Song’s Area of Effect is the same as the triggering Move’s.\n- When using a Dance Move, Songs may be triggered as a Shift Action with an Area of Effect of Burst 2.\n- As a Standard Action, you may trigger one Song, with an Area of Effect of Burst 4.\n- As a Full Action, you may trigger two Songs, each with an Area of Effect of Burst 4.\n@UUID[Compendium.ptu.moves.Item.9Z21sxI6QAsDVudC]{Song of Courage}\n@UUID[Compendium.ptu.moves.Item.N5mM55wNX61mTimc]{Song of Might}\n@UUID[Compendium.ptu.moves.Item.AbMrFjiw5lueLUzm]{Song of Life}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.CLHnXbO5J6lson7C"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.9Z21sxI6QAsDVudC"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.AbMrFjiw5lueLUzm"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.N5mM55wNX61mTimc"
+      }
+    ],
+    "enabled": true,
+    "slug": "musician-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "musician",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.502Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Charm",
+      "Novice Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Musician",
+    "name": "Musician [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "WRKXvQaKG4o08kOu",
+  "_id": "P9qp8s16QBoiUkAA",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210812742,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

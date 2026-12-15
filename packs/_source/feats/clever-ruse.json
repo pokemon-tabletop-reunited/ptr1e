@@ -1,0 +1,95 @@
+{
+  "name": "Clever Ruse",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon misses all targets with a Dark-Type attack on their turn\nEffect: Your Pokémon may apply two of the effects below after the triggering attack is resolved. Your Pokémon may also take a Standard Action to trigger this Feature. This Feature may be triggered only once per round.\n»» They gain +4 Evasion for one full round.\n»» Their attacks ignore Evasion from Stats until the end of their next turn.\n»» They may immediately @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} as a Free Action.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "clever-ruse",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.218Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Dark)"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Dark)",
+    "name": "Clever Ruse",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Type Ace, Dark as Chosen Type",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078841,
+    "modifiedTime": 1797210816348,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 58000000,
+  "_id": "pWDr8KTIimNCFfpP",
+  "folder": null
+}

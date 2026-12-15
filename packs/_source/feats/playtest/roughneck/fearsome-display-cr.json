@@ -1,0 +1,104 @@
+{
+  "name": "Fearsome Display",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You use Leer or a Roughneck Move\nEffect: The Move gains additional effects.\n- @UUID[Compendium.ptu.moves.Item.XQOEuOenSzYNz4eO]{Leer}: Attacks against affected foes gain a +2 Bonus to their Critical Range for one full round.\n- @UUID[Compendium.ptu.moves.Item.jA1lUJTWb7izUm2l]{Chip Away}: The target is considered @UUID[Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI]{Vulnerable} against this attack, and may not activate Interrupts or Moves with the @CompSearch[Moves keywords=Shield]{Shield} Keyword in response to it.\n- @UUID[Compendium.ptu.moves.Item.4a68jMGmkXi2pkfF]{Headbutt}: The target is automatically @UUID[Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA]{Flinched}, and you may initiate a @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push Maneuver} against the target, using your Intimidate or Athletics skill. This Maneuver automatically hits, but you must still roll an opposed check.\n- @UUID[Compendium.ptu.moves.Item.VUD1mCjhImVmtttd]{Glare}: The target loses 2 Speed Combat Stages, and is @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} for one full round. This occurs whether Glare hits or misses.\n- @UUID[Compendium.ptu.moves.Item.mddjD9rQYW5169un]{Mean Look}: The target is @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed} for one full round, and has a random Move @UUID[Compendium.ptu.effects.Item.GUKAMwsFi0EJ56WD]{Disabled}.\n- @UUID[Compendium.ptu.moves.Item.IAFYzSRQGxZM1SSQ]{Endure}: You gain two Ticks of Temporary Hit Points.\n- @UUID[Compendium.ptu.moves.Item.hP6wlI0unApyOP9E]{Slack Off}: You are cured of one Status Affliction.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "fearsome-display-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "fearsome-display",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.490Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "2 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Malice"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Roughneck",
+    "name": "Fearsome Display [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "UjDP0F2khMUTsYeP",
+  "_id": "JAPRWhASejjurJBI",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210811768,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

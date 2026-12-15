@@ -1,0 +1,156 @@
+{
+  "name": "Ability Mastery",
+  "system": {
+    "origin": "",
+    "effect": "The Pokémon gains an additional Ability, picked from any Ability it could naturally qualify for.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "{actor|species.system.abilities.basic.0.uuid}",
+            "label": "{actor|species.system.abilities.basic.0.slug}",
+            "predicate": [
+              {
+                "not": "ability:{actor|species.system.abilities.basic.0.slug}"
+              }
+            ]
+          },
+          {
+            "value": "{actor|species.system.abilities.basic.1.uuid}",
+            "label": "{actor|species.system.abilities.basic.1.slug}",
+            "predicate": [
+              {
+                "not": "ability:{actor|species.system.abilities.basic.1.slug}"
+              }
+            ]
+          },
+          {
+            "value": "{actor|species.system.abilities.advanced.0.uuid}",
+            "label": "{actor|species.system.abilities.advanced.0.slug}",
+            "predicate": [
+              {
+                "not": "ability:{actor|species.system.abilities.advanced.0.slug}"
+              }
+            ]
+          },
+          {
+            "value": "{actor|species.system.abilities.advanced.1.uuid}",
+            "label": "{actor|species.system.abilities.advanced.1.slug}",
+            "predicate": [
+              {
+                "not": "ability:{actor|species.system.abilities.advanced.1.slug}"
+              }
+            ]
+          },
+          {
+            "value": "{actor|species.system.abilities.advanced.2.uuid}",
+            "label": "{actor|species.system.abilities.advanced.2.slug}",
+            "predicate": [
+              {
+                "not": "ability:{actor|species.system.abilities.advanced.2.slug}"
+              }
+            ]
+          },
+          {
+            "value": "{actor|species.system.abilities.high.0.uuid}",
+            "label": "{actor|species.system.abilities.high.0.slug}",
+            "predicate": [
+              {
+                "not": "ability:{actor|species.system.abilities.high.0.slug}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.abilityMastery}"
+      }
+    ],
+    "enabled": true,
+    "slug": "ability-mastery",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Level 60"
+    ],
+    "cost": "3 TP",
+    "tutorSlotCost": 0,
+    "name": "Ability Mastery",
+    "useCount": 0
+  },
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/poke_edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Level 60",
+      "automationStatus": "needs-automation",
+      "devNote": "Functional, but the selection interface does not cause the names of the options to appear, making the selection process unclear",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683369202690,
+    "modifiedTime": 1797210805253,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 2400000,
+  "_id": "ecZWvsBldvQABdsJ",
+  "folder": null
+}

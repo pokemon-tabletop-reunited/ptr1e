@@ -1,0 +1,178 @@
+{
+  "name": "Bag of Tricks Rank 2",
+  "system": {
+    "origin": "",
+    "effect": "You gain two Trickster Techniques of your choice.\nTrickster Techniques: @UUID[Compendium.ptu.capabilities.Item.gl9T1fD5x6daeTaW]{Mind Games}, @UUID[Compendium.ptu.capabilities.Item.CaUNlrhKFrb3O06Q]{Escape Artist}, @UUID[Compendium.ptu.capabilities.Item.3Kr0SvObcFLQAfFk]{Shell Game}, @UUID[Compendium.ptu.capabilities.Item.pZ8edwxgiCLa5ETD]{Impromptu Trick}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.gl9T1fD5x6daeTaW",
+            "label": "Mind Games",
+            "predicate": {
+              "not": "capability:mind-games"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.CaUNlrhKFrb3O06Q",
+            "label": "Escape Artist",
+            "predicate": {
+              "not": "capability:escape-artist"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.3Kr0SvObcFLQAfFk",
+            "label": "Shell Game",
+            "predicate": {
+              "not": "capability:shell-game"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.pZ8edwxgiCLa5ETD",
+            "label": "Impromptu Trick",
+            "predicate": {
+              "not": "capability:impromptu-trick"
+            }
+          }
+        ],
+        "adjustName": false,
+        "flag": "bagoftricks2-1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.bagoftricks2-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.gl9T1fD5x6daeTaW",
+            "label": "Mind Games",
+            "predicate": {
+              "not": "capability:mind-games"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.CaUNlrhKFrb3O06Q",
+            "label": "Escape Artist",
+            "predicate": {
+              "not": "capability:escape-artist"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.3Kr0SvObcFLQAfFk",
+            "label": "Shell Game",
+            "predicate": {
+              "not": "capability:shell-game"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.pZ8edwxgiCLa5ETD",
+            "label": "Impromptu Trick",
+            "predicate": {
+              "not": "capability:impromptu-trick"
+            }
+          }
+        ],
+        "flag": "bagoftricks2-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.bagoftricks2-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "bag-of-tricks-rank-2",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.162Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Trickster"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Trickster",
+    "name": "Bag of Tricks Rank 2",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Trickster",
+      "showInTokenPanel": false,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079316,
+    "modifiedTime": 1797210814335,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 38700000,
+  "_id": "Zgnnmkuwz7EPyPl7",
+  "folder": null
+}

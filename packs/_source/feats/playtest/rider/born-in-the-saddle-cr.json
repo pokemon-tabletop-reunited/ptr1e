@@ -1,0 +1,106 @@
+{
+  "name": "Born In The Saddle",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: Your Mount with @UUID[Compendium.ptu.abilities.Item.bVfHKUw8zNuseH0b]{Run Up} makes a Damage Roll for a Dash or Pass Move OR your Mount with @UUID[Compendium.ptu.abilities.Item.G9hF2ZJDvnrp7Ezx]{Run Away} is hit with a damaging attack.\nEffect: The target receives the following effects based on which Ability it possesses.\n- Run Up: Your Pokémon adds their Speed Stat in addition to their normal attacking Stat to their Damage Roll. The target gains Damage Reduction against this attack equal to their own Speed Stat.\n- Run Away: Your Pokémon gains Damage Reduction against this attack equal to the difference between their own Speed Stat and the attacker's Speed Stat.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "born-in-the-saddle-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "born-in-the-saddle",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.830Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Conqueror's March",
+      "Expert Acrobatics or Athletics"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Rider",
+    "name": "Born In The Saddle [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "3tqdXgsWtyq6Ai5Q",
+  "_id": "XIgtbkh9qaFtrsos",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813993,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

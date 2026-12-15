@@ -1,0 +1,91 @@
+{
+  "folder": "qTpnO40ECElzVbUP",
+  "name": "Effect: Sandstorm",
+  "type": "effect",
+  "img": "systems/ptu/static/css/images/icons/effect_weather_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "While it is Sandstorming, all non-Ground, Rock, or Steel Type Pokémon lose a Tick of Hit Points at the beginning of their turn.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "predicate": {
+          "and": [
+            {
+              "not": "self:type:ground"
+            },
+            {
+              "not": "self:type:rock"
+            },
+            {
+              "not": "self:type:steel"
+            }
+          ]
+        },
+        "trigger": "onTurnStart",
+        "mode": "subtract",
+        "path": "system.health.value",
+        "value": "{actor|system.health.tick}",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-sandstorm",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797219292784,
+    "modifiedTime": 1797219524508,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "pw8n9xAbsIOZwn5o",
+  "sort": 300000
+}

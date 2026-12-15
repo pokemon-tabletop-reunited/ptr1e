@@ -1,0 +1,93 @@
+{
+  "folder": "NnfaFh8VNQHvCKdr",
+  "name": "Encouraged",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Pokémon or Trainers may either give up the Encouraged condition when being targeted by an attack to increase their Evasion by 2 against that attack or when making an attack to increase their Accuracy by 2 for that attack.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "Reminder",
+        "predicate": [],
+        "selectors": "attack-roll",
+        "frequency": "always",
+        "messagePredicate": [],
+        "affects": "target",
+        "message": "{actor|name} can gain +2 Evasion for this attack by expending the Encouraged effect!"
+      },
+      {
+        "key": "Reminder",
+        "predicate": [],
+        "affects": "origin",
+        "selectors": "attack-roll",
+        "frequency": "always",
+        "messagePredicate": [],
+        "message": "{actor|name} can gain +2 Accuracy for this attack by expending the Encouraged effect!"
+      }
+    ],
+    "enabled": true,
+    "slug": "encouraged",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.376Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1728098297091,
+    "modifiedTime": 1797210811519,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "qRDaSypajeZhawMD",
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  }
+}

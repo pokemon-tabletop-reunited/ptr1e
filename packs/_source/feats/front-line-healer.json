@@ -1,0 +1,93 @@
+{
+  "name": "Front Line Healer",
+  "system": {
+    "origin": "",
+    "effect": "When you apply a Restorative, you gain +5 Damage Reduction for 1 full round. Whenever you use @UUID[Compendium.ptu.items.Item.N2bJbPIcolivz0s6]{Combat Medic’s Primer}’s Rank 2 effect, you may apply the same effect on yourself. Damage Reduction from this Feature does not stack with itself.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "front-line-healer",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.830Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Medic"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Medic",
+    "name": "Front Line Healer",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Medic",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079347,
+    "modifiedTime": 1797210813992,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 36400000,
+  "_id": "XAJLbqh6PBfnKl9d",
+  "folder": null
+}

@@ -1,0 +1,162 @@
+{
+  "name": "Condition: Shadow Pokemon",
+  "type": "condition",
+  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "system": {
+    "origin": "Shadow Subsytem",
+    "effect": "Shadow Pokémon possess @UUID[Compendium.ptu.abilities.Item.6XpwCLUT2uMAN0aM] as a free, additional Ability.\n\nThey possess a default Speed Combat Stage of +2.\n\nThey can know and use Shadow-type Moves.\n\nAny of their known Moves beyond their Shadow-type Moves are considered “Unknown” and cannot be used while the Shadow Pokemon is at Friendship Level 1.\n\nThey cannot be subjected to actions that utilize Tutor Slots.\n\n@UUID[Compendium.ptu.feats.Item.xIpxTe5bmLD9rPLp]{Channeling} Shadow Pokemon requires a DC 20 Intuition Check, rather than 15, and only give off extremely primal intentions and thoughts.\n\nThey cannot utilize Experience, Level Up, Evolve, or undergo miscellaneous transforms (Transform, Mega Evolution, Dynamax, Terastalization, etc.). Any Experience earned is banked.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.6XpwCLUT2uMAN0aM"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.stats.spd.stage.mod",
+        "phase": "applyAEs",
+        "value": 2,
+        "priority": null
+      },
+      {
+        "key": "TypeOverwrite",
+        "value": [
+          "Shadow"
+        ],
+        "overwrite": false
+      },
+      {
+        "key": "TokenImage",
+        "tint": "#9f9f9f"
+      },
+      {
+        "key": "TokenLight",
+        "value": {
+          "alpha": 1,
+          "angle": 360,
+          "bright": 0,
+          "coloration": 4,
+          "dim": 0.1,
+          "attenuation": 1,
+          "luminosity": 0.5,
+          "saturation": 1,
+          "contrast": 0,
+          "shadows": 1,
+          "animation": {
+            "type": "ghost",
+            "speed": 4,
+            "intensity": 7
+          },
+          "darkness": {
+            "min": 0,
+            "max": 1
+          },
+          "color": "#330000"
+        }
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.0C31b3ZhHHDPkI1A"
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Injuries",
+        "selectors": [
+          "save-dc"
+        ],
+        "predicate": [
+          "condition:save:condition-shadow-pokemon"
+        ],
+        "value": "{actor|system.health.injuries}*2",
+        "hideIfDisabled": false
+      }
+    ],
+    "enabled": true,
+    "slug": "condition-shadow-pokemon",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.985Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 0,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "",
+      "type": "save",
+      "dc": 5,
+      "decrease": false,
+      "saveEnds": false
+    },
+    "level": {
+      "value": 1
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "dDpOEXjREUS6rAWH",
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699753663348,
+    "modifiedTime": 1797210808078,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "ptr-dev-world",
+      "uuid": null,
+      "coreVersion": "11.311",
+      "systemId": "ptu",
+      "systemVersion": "4.0.2"
+    }
+  },
+  "_id": "80KB09PboWA3jxOK",
+  "sort": 200000,
+  "flags": {}
+}

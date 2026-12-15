@@ -18,10 +18,7 @@ export class AttackRoll extends CheckRoll {
 
         const item = await (async () => {
             if(!actor) return null;
-            const modifier = actor.attacks.get(attack.id);
-            if(!modifier) return null;
-
-            return modifier.item;
+            return actor.attacks.get(attack.id) ?? null;
         })();
 
         const targets = await (async () => {
@@ -32,12 +29,12 @@ export class AttackRoll extends CheckRoll {
             for(const target of data) {
                 if(typeof target?.actor === "object") {
                     const actor = game.actors.get(target.actor._id) ?? null;
-                    targets.push({...(target.actor.toObject?.() ?? target.actor), dc: target.dc, isPrivate: actor?.isPrivate});
+                    targets.push({...(target.actor.toObject?.() ?? target.actor), token: target.token, dc: target.dc, isPrivate: actor?.isPrivate});
                     continue;
                 }
                 const actor = await fromUuid(target.actor ?? "");
                 if(!actor) continue;
-                targets.push({...(actor.toObject?.() ?? actor), uuid: target.actor, dc: target.dc, isPrivate: actor.isPrivate});
+                targets.push({...(actor.toObject?.() ?? actor), uuid: target.actor, token: target.token, dc: target.dc, isPrivate: actor.isPrivate});
             }
             return targets;
         })();
@@ -47,7 +44,7 @@ export class AttackRoll extends CheckRoll {
 
             const tags = [];
             if(item.system.effect) tags.push({slug: "effect", label: game.i18n.localize("PTU.Tags.Effect"), value: item.system.effect });
-            if(item.system.frequency) tags.push({slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: item.system.frequency });
+            if(item.system.frequency?.type) tags.push({slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: item.system.frequency.type });
             if(item.system.range) tags.push({slug: "range", label: game.i18n.localize("PTU.Tags.Range"), value: item.system.range });
             return tags;
         })();
@@ -68,6 +65,6 @@ export class AttackRoll extends CheckRoll {
         }
 
         const content = await foundry.applications.handlebars.renderTemplate(template ?? AttackRoll.CHAT_TEMPLATE, chatData);
-        return foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {async: true})
+        return foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {async: true, relativeTo: this })
     }
 }

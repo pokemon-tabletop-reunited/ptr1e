@@ -1,0 +1,100 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "Limit Break",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "You must declare Limit Break at the beginning of the Round. Both you and your Pokémon act immediately before Priority can trigger. You and your Pokémon take a Full Action to shift and then attack the same target. Limit Break cannot be avoided by Moves with the @CompSearch[Moves keywords=Shield]{Shield} Keyword, the @UUID[Compendium.ptu.abilities.Item.TAtIrb9iZKJLUtQT]{Dodge} Ability, or similar effect, and @CompSearch[Moves Intercept]{Intercepts} may not be attempted in response. If this attack faints the target, both you and your Pokémon restore HP equal to the damage dealt (to 0) and supernaturally heal 1 injury. If it does not, both you and your Pokémon's HP is set to 1 and you both gain an injury.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "limit-break",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:25.997Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP or Attack"
+    ],
+    "frequency": {
+      "type": "custom",
+      "max": 2,
+      "custom": "Daily x2 – Full Action, Special, Pokemon at Weary 3",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Hustler",
+      "2 of Master Athletics or Acrobatics or Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hustler"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Hustler, 2 of Master Athletics, Acrobatics or Combat",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694147249059,
+    "modifiedTime": 1797210807503,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "1Bk5w83AA5x7r2iv",
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  }
+}

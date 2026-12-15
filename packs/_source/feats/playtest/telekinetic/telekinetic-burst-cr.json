@@ -1,0 +1,104 @@
+{
+  "name": "Telekinetic Burst",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose one of the following effects to activate:\n- You perform a @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarm}, @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip}, or @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push}Maneuver using your @UUID[Compendium.ptu.capabilities.Item.bYwetISXI1HZMl3M]{Telekinetic} Capability, with a bonus of half of your Focus Rank to the roll.\n- Your @UUID[Compendium.ptu.abilities.Item.WsNZitOqUrhu9k78]{Levitate} Speed increases by half of your Focus Rank until your next turn.\n- The range of your @UUID[Compendium.ptu.abilities.Item.NGesozzcq6yYzALH]{Interference} Ability increases to 5 meters, and its effect lasts for 2 rounds, rather than 1.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "telekinetic-burst-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "telekinetic-burst",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.190Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "PK Combat or Expert Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Telekinetic",
+    "name": "Telekinetic Burst [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "k9NMANuFU8PfFW1I",
+  "_id": "SV6rC1roEvlrWjAk",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813457,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

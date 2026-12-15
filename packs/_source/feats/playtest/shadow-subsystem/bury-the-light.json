@@ -1,0 +1,92 @@
+{
+  "folder": "TajSsOGM13zplgIH",
+  "name": "Bury the Light",
+  "type": "feat",
+  "_id": "UO2wiMe8cjQ8oqYR",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: You enter @UUID[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]{Hyper Mode}.\nEffect: Your Hyper Mode becomes significantly more potent, becoming something akin to a transformation or a Forme Change. But now you carry the weight of your destroyer’s might, even when at rest.\nWhen you enter Hyper Mode, you instead enter Apex Hyper Mode, receiving the following abilities and conditions in addition to those normally conferred by Hyper Mode:\n»» You gain six Combat Stages, but lose four, split between the Stats of your choice, with a maximum of two Stage granted or lost per Combat Stat. You cannot grant Combat Stages in a Stat, and then choose to lose them in that same Stat. You may also assign these Combat Stages to your Accuracy or Evasion.\n»» When you inflict a Critical Hit, you deal +20 damage on the Attack, but you suffer 1 Injury.\n»» You heal a Tick of Hit Points at the start of each of your turns.\n»» For the duration of the Mode, you have the @UUID[Compendium.ptu.abilities.Item.Fi2GT4YpvrH2Qa7l]{Hustle} and @UUID[Compendium.ptu.abilities.Item.77wWcWPZRDWaq8Dh]{Bully} Abilities.\n\nHowever, this barely-fettered brutality confers a number of penalties to your existence outside of combat:\n»» Social interaction tests (excluding uses of Intimidation) are innately more difficult for you. Conversely, you gain +4 to your Intimidation rolls.\n»» Your natural healing rate is halved, meaning your heal 1/8th of your Hit Points every two hours. Additionally, you can only heal 2 Injuries per day, instead of the normally allowable 3.\n»» After an Extended Rest, you only regain half of your Drained AP, up to a minimum of 1.\n»» The intensity of your malicious aura even scars your surroundings. Upon using Apex Hyper Mode, you leave Psychic Residue in the spaces you are in or move through. The residue persists for 10 days.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "bury-the-light",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.541Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack or Special Attack"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Drain 2 AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Not a God, But a Demon",
+      "Master Intimidation or Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Heartless"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1697670431226,
+    "modifiedTime": 1797210813654,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

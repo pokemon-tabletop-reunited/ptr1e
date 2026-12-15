@@ -1,0 +1,103 @@
+{
+  "folder": "lpdptis936rBZFDU",
+  "name": "Shadow Scope",
+  "type": "item",
+  "_id": "twCEGui6ti82vT6n",
+  "img": "/systems/ptu/static/css/images/icons/item_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "This is an advanced, more specialized Aura Scope, designed to be integrated alongside a Snag Machine, being worn as a Head Item. While still allowing the user to see the Auras of living creatures, it is designed to lock out the user from using the Snag Machine’s Snag Balls on anything but another Trainer’s Shadow Pokémon. The Balls upgraded by the integrated Snag Machine receive an additional -10 Modifier to Capture Rolls. The Shadow Scope also notifies the wearer automatically when a Shadow Pokémon is in the user’s field of vision, and specifically pinpoints it via its heads-up display.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [
+          "target:types:shadow"
+        ],
+        "label": "Shadow pokemon?",
+        "hideIfDisabled": false,
+        "selectors": "capture-roll",
+        "value": -10
+      }
+    ],
+    "enabled": true,
+    "slug": "shadow-scope",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.185Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Equipment",
+      "Head",
+      "Shadow"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "quantity": "1",
+    "category": "",
+    "cost": "8000",
+    "consumable": 0,
+    "subtype": "",
+    "container": false
+  },
+  "effects": [],
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1697671539030,
+    "modifiedTime": 1797210812301,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

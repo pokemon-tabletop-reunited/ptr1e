@@ -2,9 +2,9 @@
 <form class="item-sheet {{cssClass}}" autocomplete="off">
     <header class="sheet-header sheet-tabs" data-group="primary" style="background: #AED3A2;">
         <nav class="tabs" data-group="primary">
-            <a class="item tooltip ball-themes nest" title="Overview" data-tab="overview"><i class="fas fa-house"></i></a>
-            <a class="item tooltip ball-themes nest" title="Details" data-tab="details"><i class="fas fa-gear"></i></a>
-            <a class="item tooltip ball-themes nest" title="Rules" data-tab="rules"><i class="fas fa-toolbox"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Overview" data-tab="overview"><i class="fas fa-house"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Details" data-tab="details"><i class="fas fa-gear"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Rules" data-tab="rules"><i class="fas fa-toolbox"></i></a>
         </nav>
     </header>
 
@@ -20,6 +20,7 @@
             />
         </header>
         <div class="tab overview h-100" data-group="primary" data-tab="overview">
+            {{> systems/ptu/static/templates/partials/dev-automation.hbs}}
             <div class="move-row p-2">
                 <div class="move-column">
                     <div class="avatar ml-3 mr-4 mt-2 mb-2">
@@ -91,7 +92,7 @@
             </div>
             <div class="item-row" style="justify-content: flex-start;">
                 <label for="flags.ptu.showInTokenPanel">{{localize "ITEM.ShowInTokenPanel"}}</label>
-                <input class="ml-1 mr-1" name="flags.ptu.showInTokenPanel" type="checkbox" {{checked item.flags.ptu.showInTokenPanel}}/>
+                <input class="ml-1 mr-1" name="flags.ptu.showInTokenPanel" type="checkbox" {{checked item.showInTokenPanel}}/>
             </div>
         </div>
         <div class="tab rules h-100" data-group="primary" data-tab="rules">

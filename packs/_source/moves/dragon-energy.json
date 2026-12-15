@@ -1,0 +1,166 @@
+{
+  "name": "Dragon Energy",
+  "type": "move",
+  "img": "/systems/ptu/static/css/images/types2/DragonIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "For each 10% of HP the user is missing, Dragon Energy's Damage Base is reduced by 1.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "value": {
+          "brackets": [
+            {
+              "start": 81,
+              "end": 90,
+              "value": -1
+            },
+            {
+              "start": 71,
+              "end": 80,
+              "value": -2
+            },
+            {
+              "start": 61,
+              "end": 70,
+              "value": -3
+            },
+            {
+              "start": 51,
+              "end": 60,
+              "value": -4
+            },
+            {
+              "start": 41,
+              "end": 50,
+              "value": -5
+            },
+            {
+              "start": 31,
+              "end": 40,
+              "value": -6
+            },
+            {
+              "start": 21,
+              "end": 30,
+              "value": -7
+            },
+            {
+              "start": 11,
+              "end": 20,
+              "value": -8
+            },
+            {
+              "start": 1,
+              "end": 10,
+              "value": -6
+            },
+            {
+              "start": -100,
+              "end": 0,
+              "value": -10
+            }
+          ],
+          "field": "actor|system.health.percent"
+        },
+        "hideIfDisabled": false,
+        "selectors": "dragon-energy-damage-base"
+      }
+    ],
+    "enabled": true,
+    "slug": "dragon-energy",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.518Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Signature"
+    ],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "daily",
+      "max": 2,
+      "custom": "Daily x2",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Dragon",
+    "category": "Special",
+    "damageBase": "15",
+    "ac": "2",
+    "range": "Cone 3 or Line 8",
+    "contestType": "Cool - Seen Nothing Yet",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "_id": "G4qhZQPeTbsEKn1C",
+  "effects": [],
+  "sort": 20600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "used": null,
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1692963260348,
+    "modifiedTime": 1797210809724,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null
+}

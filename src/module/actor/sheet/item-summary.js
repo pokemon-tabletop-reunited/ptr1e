@@ -37,8 +37,11 @@ class ItemSummaryRenderer {
 
         const duration = 0.4;
 
-        const item = actor.items.get(itemId);
+        // Fall back to phantom items (struggles, spirit actions) when not a real owned item
+        const item = actor.items.get(itemId)
+            ?? actor.phantomItems?.get(itemId);
         if(!item) return;
+        const isPhantom = !!(item.flags?.ptu?.phantom);
 
         const summary = await (async () => {
             const existing = element.querySelector(':scope > .item-summary');
@@ -67,13 +70,15 @@ class ItemSummaryRenderer {
             summary.hidden = false;
             await new Promise(resolve => setTimeout(resolve, 1));
             summary.classList.add('show');
-            await game.user.setFlag("ptu", "sheetStates", foundry.utils.mergeObject(game.user.getFlag("ptu", "sheetStates") || {}, {
-                [actor.id]: {
-                    [item.type]: {
-                        [item.id]: true
+            if(!isPhantom) {
+                await game.user.setFlag("ptu", "sheetStates", foundry.utils.mergeObject(game.user.getFlag("ptu", "sheetStates") || {}, {
+                    [actor.id]: {
+                        [item.type]: {
+                            [item.id]: true
+                        }
                     }
-                }
-            }));
+                }));
+            }
         }
         else {
             element.classList.remove('expanded');
@@ -82,23 +87,25 @@ class ItemSummaryRenderer {
             await new Promise(resolve => setTimeout(resolve, duration * 1000));
             summary.classList.remove('transitioning')
             summary.hidden = true;
-            await game.user.setFlag("ptu", "sheetStates", foundry.utils.mergeObject(game.user.getFlag("ptu", "sheetStates") || {}, {
-                [actor.id]: {
-                    [item.type]: {
-                        [item.id]: false
+            if(!isPhantom) {
+                await game.user.setFlag("ptu", "sheetStates", foundry.utils.mergeObject(game.user.getFlag("ptu", "sheetStates") || {}, {
+                    [actor.id]: {
+                        [item.type]: {
+                            [item.id]: false
+                        }
                     }
-                }
-            }));
+                }));
+            }
         }
     }
 
     async renderItemSummary(element, item) {
         const textContent = this._newLineToBreak(item.system.snippet ? item.system.snippet : item.system.effect).trim();
-        const slice = textContent.indexOf('Effect:');
-        const content = "<p>" + (slice > 0 ? textContent.slice(0, slice) + "</p><hr><p>" + textContent.slice(slice) : textContent) + "</p>"
+        const slice = textContent.indexOf('<br>Effect:');
+        const content = "<p>" + (slice > 0 ? textContent.slice(0, slice) + "</p><hr><p>" + textContent.slice(slice+4) : textContent) + "</p>"
             + (item.referenceEffect ? `<hr><p>@UUID[${item.referenceEffect}]</p>` : "");
 
-        element.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {async: true})
+        element.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {async: true, relativeTo: item})
         return element;
     }
 

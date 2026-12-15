@@ -1,6 +1,5 @@
 import { PTUActor, PTUSkills } from "../index.js";
-import { calculateStatTotal } from "../helpers.js";
-import { calculateLevel } from "./level.js";
+import { calcLevelCap } from "../helpers.js";
 import { LevelUpForm } from "../../apps/level-up-form/sheet.js";
 import { sluggify } from "../../../util/misc.js";
 import { PokemonGenerator } from "./generator.js";
@@ -29,6 +28,30 @@ class PTUPokemonActor extends PTUActor {
         return this.system.nature.value;
     }
 
+    get natureLikes() {
+        switch (CONFIG.PTU.data.natureData[this.nature]?.at(0)) {
+            case "Attack": return "Spicy";
+            case "Defense": return "Sour";
+            case "Special Attack": return "Dry";
+            case "Special Defense": return "Bitter";
+            case "Speed": return "Sweet";
+            case "HP": return "Salty";
+            default: return "Unknown";
+        }
+    }
+
+    get natureDislikes() {
+        switch (CONFIG.PTU.data.natureData[this.nature].at(1)) {
+            case "Attack": return "Spicy";
+            case "Defense": return "Sour";
+            case "Special Attack": return "Dry";
+            case "Special Defense": return "Bitter";
+            case "Speed": return "Sweet";
+            case "HP": return "Salty";
+            default: return "Unknown";
+        }
+    }
+
     get moves() {
         return this.itemTypes.move.filter(m => !m.system.isStruggle);
     }
@@ -43,16 +66,79 @@ class PTUPokemonActor extends PTUActor {
     }
 
     /**
-     * Force refresh of level caps when trainer data changes
+     * At the start of each combat round, check if the trainer can command this Pokemon.
+     * If commandDC > trainer's guaranteed minimum Command roll, roll Command vs the DC.
+     * On failure, apply the Loafing condition.
      */
-    refreshPreparedData() {
-        // Force a full data preparation cycle
-        this.prepareData();
-        
-        // Update any rendered sheets
-        if (this.sheet?.rendered) {
-            this.sheet.render(false);
-        }
+    async rollLoafingCheck() {
+        if (!game.settings.get("ptu", "automation.commandChecks")) return;
+
+        const trainer = this.trainer;
+        if (!trainer) return;
+
+        const dc = this.system.commandDC;
+        if (dc <= 0) return; // Pokemon always obeys; no check needed.
+
+        // Minimum possible roll = all dice showing 1 + modifier.
+        const commandSkill = trainer.system.skills?.command;
+        if (!commandSkill) return;
+        const diceCount = Math.clamp(commandSkill.value?.total ?? 1, 1, 6);
+        const modifier = commandSkill.modifier?.total ?? 0;
+        const minimumRoll = diceCount + modifier;
+
+        if (dc <= minimumRoll) return; // Guaranteed pass — skip the roll.
+
+        const commandAction = trainer.attributes.skills?.command;
+        if (!commandAction) return;
+
+        const pokemon = this;
+        const pokemonToken = this.getActiveTokens()[0]?.document ?? null;
+        const trainerToken = trainer.getActiveTokens()[0]?.document ?? null;
+        const speaker = ChatMessage.getSpeaker({ actor: trainer, token: trainerToken });
+
+        const alreadyLoafing = this.items.find(
+            i => (i.type === "condition" || i.type === "effect") && i.slug === "loafing"
+        );
+
+        await commandAction.roll({
+            dc: {
+                value: dc,
+                slug: "command-dc",
+                uuids: {
+                    actor: pokemon.uuid,
+                    token: pokemonToken?.uuid ?? null,
+                },
+            },
+            overrideLabel: game.i18n.format("PTU.Loafing.CheckLabel", {
+                trainerName: trainer.name,
+                pokemonName: this.name,
+                dc,
+            }),
+            additionalDomains: ["loafing-check"],
+            skipDialog: true,
+            targets: [], // DC-based check, no token targets needed
+            callback: async (_rolls, targets, _msg) => {
+                const outcome = targets[0]?.outcome;
+                const total = _rolls[0]?.total ?? 0;
+                const passed = outcome === "hit";
+
+                // Post success/failure message
+                const contentKey = passed ? "PTU.Loafing.CommandSuccess" : "PTU.Loafing.CommandFailure";
+                await ChatMessage.create({
+                    speaker,
+                    content: `<p>${game.i18n.format(contentKey, { trainerName: trainer.name, pokemonName: pokemon.name, dc, total })}</p>`,
+                    style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+                });
+
+                if (!passed && !alreadyLoafing) {
+                    const LOAFING_UUID = "Compendium.ptu.effects.Item.loafing000000000";
+                    await this.createEmbeddedDocuments("Item", [(await fromUuid(LOAFING_UUID)).toObject()]);
+                }
+                if (passed && alreadyLoafing) {
+                    await alreadyLoafing.delete();
+                }
+            },
+        });
     }
 
     /** @override */
@@ -66,6 +152,78 @@ class PTUPokemonActor extends PTUActor {
             }
         }
         return super.createEmbeddedDocuments(embeddedName, data, options);
+    }
+
+    _prepareEvolutionRollOptions() {
+        this.flags.ptu.rollOptions.evolution = {};
+        const trainerId = this.flags?.ptu?.party?.trainer;
+        if (!trainerId) return;
+        for (const member of game.actors.filter(a => a !== this && a.flags?.ptu?.party?.trainer === trainerId && !a.flags?.ptu?.party?.boxed)) {
+            const species = member._source?.items?.find(i => i.type === "species")?.system?.slug;
+            if (species) {
+                this.flags.ptu.rollOptions.evolution[`party:species:${species}`] = true;
+            }
+        }
+    }
+
+    _calculateSkillRanks() {
+        const speciesSystem = this.species.system;
+        if (!speciesSystem) {
+            return this.system.skills;
+        }
+        const skills = {};
+        for (const [key, skill] of Object.entries(speciesSystem?.skills ?? {})) {
+            skills[key] = foundry.utils.duplicate(this.system.skills[key] ?? {});
+            skills[key].slug = key;
+            skills[key].value.value = skill.value;
+            skills[key].value.total = skill.value + skills[key].value.mod;
+            skills[key].modifier.value = skill.modifier;
+            skills[key].modifier.total = skill.modifier + skills[key].modifier.mod + (this.system.modifiers.skillBonus?.total ?? 0);
+            skills[key].rank = PTUSkills.getRankSlug(skills[key].value.total);
+        }
+        return skills;
+    }
+
+    _calculateContestStats() {
+        const contests = foundry.utils.deepClone(this.system.contests);
+        // This is to force the order of the stats to be the same as the order in the sheet
+        contests.stats = {
+            cool: contests.stats.cool,
+            tough: contests.stats.tough,
+            beauty: contests.stats.beauty,
+            smart: contests.stats.smart,
+            cute: contests.stats.cute
+        }
+        contests.voltage.value = this.trainer?.system?.contests?.voltage?.value ?? 0;
+        for (const stat of Object.keys(contests.stats)) {
+            const combatStat = (() => {
+                switch (stat) {
+                    case "cool": return "atk";
+                    case "tough": return "def";
+                    case "beauty": return "spatk";
+                    case "smart": return "spdef";
+                    case "cute": return "spd";
+                }
+            })();
+            contests.stats[stat].stats.value = Math.min(Math.floor(this.system.stats[combatStat].total / 10), 3);
+            contests.stats[stat].stats.mod ??= 0;
+            contests.stats[stat].stats.total = Math.min(contests.stats[stat].stats.value + contests.stats[stat].stats.mod, 3);
+
+            contests.stats[stat].poffins.mod ??= 0;
+            contests.stats[stat].poffins.total = contests.stats[stat].poffins.value + contests.stats[stat].poffins.mod;
+
+            contests.stats[stat].dice = contests.stats[stat].stats.total + contests.stats[stat].poffins.total + (contests.voltage.value ?? 0);
+        }
+
+        contests.appeal = this.trainer?.system?.contests?.appeal ?? {};
+        contests.appeal.value ??= 0;
+        contests.appeal.mod ??= 0;
+        contests.appeal.total = contests.appeal.value + contests.appeal.mod;
+        return contests;
+    }
+
+    _calculateTyping() {
+        return this.species?.system?.types ?? this.system?.typing ?? ['Untyped'];
     }
 
     /** @override */
@@ -131,15 +289,41 @@ class PTUPokemonActor extends PTUActor {
             }
         }
 
-        system.level.current = calculateLevel(system.level.exp);
+        /* Calculate level and associated caps */
+        const trainerLevel = this.trainer?.system?.level?.current ?? 0;
+        const hardLevelCap = Math.max(...Object.keys(CONFIG.PTU.data.levelProgression));
+        const softLevelCap = calcLevelCap({ trainerLevel, friendship: system.friendship });
+        system.level.softCap = softLevelCap;
 
-        system.level.expTillNextLevel = CONFIG.PTU.data.levelProgression[Math.min(system.level.current + 1, 100)];
-        system.level.percent = Math.round(
-            (
-                (system.level.exp - CONFIG.PTU.data.levelProgression[system.level.current])
-                /
-                (system.level.expTillNextLevel - CONFIG.PTU.data.levelProgression[system.level.current])
-            ) * 100);
+        if (game.settings.get("ptu", "variant.pokemonAdvancement") === "milestones") {
+            system.level.milestones ??= this._calculateLevel({ exp: system.level.exp, pokemonAdvancementVariant: "exp" }) - 1;
+            system.level.current = Math.clamp(system.level.milestones + 1, 1, hardLevelCap);
+            system.level.expTillNextLevel = CONFIG.PTU.data.levelProgression[Math.min(system.level.current + 1, hardLevelCap)];
+            system.level.percent = 0;
+            system.level.totalEffectiveExp = CONFIG.PTU.data.levelProgression[system.level.current] ?? 0;
+            system.level.effectivePercent = 0;
+        } else {
+            system.level.current = this._calculateLevel({ exp: system.level.exp });
+            system.level.expTillNextLevel = CONFIG.PTU.data.levelProgression[Math.min(system.level.current + 1, hardLevelCap)];
+            system.level.percent = Math.round(
+                (
+                    (system.level.exp - CONFIG.PTU.data.levelProgression[system.level.current])
+                    /
+                    (system.level.expTillNextLevel - CONFIG.PTU.data.levelProgression[system.level.current])
+                ) * 100);
+
+            // Compute effective XP (applied + pending) for display purposes on the sheet
+            const pendingExp = system.level.pendingExp ?? 0;
+            system.level.totalEffectiveExp = system.level.exp + pendingExp;
+            system.level.effectivePercent = pendingExp > 0
+                ? Math.min(Math.round(
+                    (
+                        (system.level.totalEffectiveExp - CONFIG.PTU.data.levelProgression[system.level.current])
+                        /
+                        (system.level.expTillNextLevel - CONFIG.PTU.data.levelProgression[system.level.current])
+                    ) * 100), 100)
+                : system.level.percent;
+        }
 
 
         // Set attributes which are underrived data
@@ -148,12 +332,55 @@ class PTUPokemonActor extends PTUActor {
             health: { current: system.health.value, temp: system.tempHp, injuries: system.health.injuries },
             skills: {},
         }
+
+        // set spirit roll options
+        Object.keys(this.flags.ptu.rollOptions.all ?? {}).filter(k=>k.startsWith("self:spirit:")).forEach(key => delete this.flags.ptu.rollOptions.all[key]);
+        this.flags.ptu.rollOptions.all[`self:spirit:${system.spirit.value}`] = true
+
+        // set level roll option
+        this.flags.ptu.rollOptions.all[`self:level:${system.level.current}`] = true;
+        
+        // set gender roll option
+        this.flags.ptu.rollOptions.all[`self:gender:${sluggify(system.gender || "genderless")}`] = true;
+
+        // add evolution-based roll options from party members
+        this._prepareEvolutionRollOptions();
     }
 
     /** @override */
-    prepareDerivedData() {
-        super.prepareDerivedData();
+    prepareRuleElements() {
+        const baseRules = super.prepareRuleElements();
 
+        if (!game.settings?.get("ptu", "variant.spiritPlaytest")) return baseRules;
+        const cache = game.ptu?.spiritActionCache;
+        if (!cache?.length) return baseRules;
+
+        const ownedSlugs = new Set(
+            (this.itemTypes.spiritaction ?? []).map(i => i.system?.slug).filter(Boolean)
+        );
+
+        const phantomRules = [];
+        for (const sa of cache) {
+            if (ownedSlugs.has(sa.system?.slug)) continue;
+            const data = sa.toObject();
+            foundry.utils.setProperty(data, 'flags.ptu.phantom', true);
+            foundry.utils.setProperty(data, 'flags.ptu.sourceUuid', sa.uuid);
+            const phantomItem = new Item.implementation(data, { parent: this, temporary: true });
+            this._phantomItems.set(data._id, phantomItem);
+            try {
+                phantomRules.push(...phantomItem.prepareRuleElements());
+            } catch (err) {
+                console.error(`PTU | Failed to prepare rule elements for phantom spirit action "${sa.name}":`, err);
+            }
+        }
+
+        if (!phantomRules.length) return baseRules;
+        return [...baseRules, ...phantomRules.filter(r => !r.ignored)].sort((a, b) => a.priority - b.priority);
+    }
+
+    /** @override */
+    onPrepareDerivedData() {
+        super.onPrepareDerivedData?.();
         const system = this.system;
 
         if (!this.species) {
@@ -204,37 +431,11 @@ class PTUPokemonActor extends PTUActor {
         // Calculate Level related data
         system.levelUpPoints = system.level.current + system.modifiers.statPoints.total + 10;
         system.stats = this._calcBaseStats();
-
-        const leftoverLevelUpPoints = system.levelUpPoints - Object.values(system.stats).reduce((a, v) => v.levelUp + a, 0);
-        const actualLevel = Math.max(1, system.level.current - Math.max(0, Math.clamp(0, leftoverLevelUpPoints, leftoverLevelUpPoints - system.modifiers.statPoints.total ?? 0)));
-
-        const result = calculateStatTotal({
-            level: actualLevel,
-            actorStats: system.stats,
-            nature: system.nature.value,
-            isTrainer: false,
-            twistedPower: this.rollOptions.all["self:ability:twisted-power"],
-            hybridArmor: this.rollOptions.all["self:ability:hybrid-armor"],
-        })
+        const result = this._calculateStatTotal()
 
         system.stats = result.stats;
         system.levelUpPoints = system.levelUpPoints - result.pointsSpend;
 
-        const types = [];
-        if (system.modifiers?.typeOverwrite) {
-            const splitTypes = system.modifiers?.typeOverwrite?.split('/');
-            for (const type of splitTypes) {
-                if (CONFIG.PTU.data.typeEffectiveness[Handlebars.helpers.capitalizeFirst(type.toLowerCase())]) types.push(type);
-            }
-        }
-
-        system.typing = speciesSystem?.types ?? ['Untyped'];
-        if (types.length > 0) system.typing = types;
-        if (this.synthetics.typeOverride.typing) system.typing = this.synthetics.typeOverride.typing;
-
-        // for (const type of system.typing) {
-        //     this.flags.ptu.rollOptions.all["self:types:" + type.toLowerCase()] = true;
-        // }
         if (system.shiny) this.flags.ptu.rollOptions.all["self:pokemon:shiny"] = true;
 
         system.health.total = 10 + system.level.current + (system.stats.hp.total * 3);
@@ -254,6 +455,13 @@ class PTUPokemonActor extends PTUActor {
         Hooks.call("updateInitiative", this);
 
         system.tp.max = (system.level.current > 0 ? Math.floor(system.level.current / 5) : 0) + 1 + (system.modifiers.tp ?? 0);
+        const tutorSlotCostTotal = this.items.reduce((sum, item) => {
+            if (["move", "ability", "pokeedge"].includes(item.type)) {
+                return sum + (item.system.tutorSlotCost ?? 0);
+            }
+            return sum;
+        }, 0);
+        system.tp.max = Math.max(0, system.tp.max - tutorSlotCostTotal);
         system.tp.pep.value = this.items.filter(x => x.type == "pokeedge" && x.system.origin?.toLowerCase() != "pusher").length;
         system.tp.pep.max = system.level.current > 0 ? Math.floor(system.level.current / 10) + 1 : 1;
 
@@ -264,61 +472,13 @@ class PTUPokemonActor extends PTUActor {
         system.egggroup = (speciesSystem?.breeding?.eggGroups || []).join?.(' & ') ?? [];
 
         // Calculate Skill Ranks
-        for (const [key, skill] of Object.entries(speciesSystem?.skills ?? {})) {
-            system.skills[key].slug = key;
-            system.skills[key]["value"]["value"] = skill["value"]
-            system.skills[key]["value"]["total"] = skill["value"] + system.skills[key]["value"]["mod"];
-            system.skills[key]["modifier"]["value"] = skill["modifier"]
-            system.skills[key]["modifier"]["total"] = skill["modifier"] + system.skills[key]["modifier"]["mod"] + (system.modifiers.skillBonus?.total ?? 0);
-            system.skills[key]["rank"] = PTUSkills.getRankSlug(system.skills[key]["value"]["total"]);
-            this.attributes.skills[key] = this.prepareSkill(key);// PTUSkills.calculate({actor: this, context: {skill: key, options: []}})
-        }
+        system.skills = this._calculateSkillRanks();
 
         // Contests
-        // This is to force the order of the stats to be the same as the order in the sheet
-        system.contests.stats = {
-            cool: system.contests.stats.cool,
-            tough: system.contests.stats.tough,
-            beauty: system.contests.stats.beauty,
-            smart: system.contests.stats.smart,
-            cute: system.contests.stats.cute
-        }
-        system.contests.voltage.value = this.trainer?.system?.contests?.voltage?.value ?? 0;
-        for (const stat of Object.keys(system.contests.stats)) {
-            const combatStat = (() => {
-                switch (stat) {
-                    case "cool": return "atk";
-                    case "tough": return "def";
-                    case "beauty": return "spatk";
-                    case "smart": return "spdef";
-                    case "cute": return "spd";
-                }
-            })();
-            system.contests.stats[stat].stats.value = Math.min(Math.floor(system.stats[combatStat].total / 10), 3);
-            system.contests.stats[stat].stats.mod ??= 0;
-            system.contests.stats[stat].stats.total = Math.min(system.contests.stats[stat].stats.value + system.contests.stats[stat].stats.mod, 3);
-
-            system.contests.stats[stat].poffins.mod ??= 0;
-            system.contests.stats[stat].poffins.total = system.contests.stats[stat].poffins.value + system.contests.stats[stat].poffins.mod;
-
-            system.contests.stats[stat].dice = system.contests.stats[stat].stats.total + system.contests.stats[stat].poffins.total + (system.contests.voltage.value ?? 0);
-        }
-
-        system.contests.appeal = this.trainer?.system?.contests?.appeal ?? {};
-        system.contests.appeal.value ??= 0;
-        system.contests.appeal.mod ??= 0;
-        system.contests.appeal.total = system.contests.appeal.value + system.contests.appeal.mod;
+        system.contests = this._calculateContestStats();
 
         this.attributes.health.max = system.health.max;
 
-        const calcLevelCap = (friendship) => {
-            const trainerLevel = this.trainer?.system.level.current ?? 0;
-            return Math.ceil(
-                5 + 
-                (79/50) * trainerLevel + 
-                (4/3) * friendship * Math.pow(1 + (trainerLevel/34), 2)
-            );
-        };
         
         // Calculate EXP Training Level Cap: Trainer Level × Milestone Multiplier
         // Milestone Multiplier = 2 + 2 × Milestones earned
@@ -347,14 +507,29 @@ class PTUPokemonActor extends PTUActor {
         };
 
         this.attributes.level.cap = {
-            current: calcLevelCap(system.friendship ?? 0),
-            training: calcLevelCap(0), // The EXP Training Level Cap is based on the Level Cap without Friendship, it's the max level a Pokémon can reach through EXP Training
+            current: calcLevelCap({ trainerLevel:this.trainer?.system.level.current ?? 0, friendship: system.friendship ?? 0 }),
+            training: calcLevelCap({ trainerLevel:this.trainer?.system.level.current ?? 0 }), // The EXP Training Level Cap is based on the Level Cap without Friendship, it's the max level a Pokémon can reach through EXP Training
             amount: calcExpTrainingCap(), // The amount a Pokémon can gain from Daily EXP Training
         }
 
-        /* The Corner of Exceptions */
+        // Command DC
+        const friendshipSetting = game.settings.get("ptu", "variant.spiritPlaytest");
+        const levelCapAffectsLoafing = game.settings.get("ptu", "variant.levelCapAffectsLoafing");
+        const commandDCLevelPenalty = levelCapAffectsLoafing ? Math.max(0, this.system.level.current - this.system.level.softCap) : 0;
+        const commandDC = (()=>{
+            switch (Math.clamp(Math.floor(friendshipSetting ? this.system.friendship : this.system.loyalty), 0, 6)) {
+                case 0: return 20 + commandDCLevelPenalty;
+                case 1: return 8 + commandDCLevelPenalty;
+                case 2: return 0 + commandDCLevelPenalty;
+                case 3: return -8 + commandDCLevelPenalty;
+                case 4: return -16 + commandDCLevelPenalty;
+                case 5: return -20 + commandDCLevelPenalty;
+                case 6: return -60 + commandDCLevelPenalty;
+            }
+        })();
+        system.commandDC = Math.clamp(commandDC, 0, 30);
 
-        // Shedinja will always be a special case.
+        // TODO: add a migration to copy Shedinja's rule elements to pre-existing Pokemon, then remove this
         if (this.species.slug === "shedinja") {
             system.health.max = 1;
             system.health.tick = 1;
@@ -462,6 +637,23 @@ class PTUPokemonActor extends PTUActor {
         return finalCapabilities;
     }
 
+    _calculateLevel({ exp, milestones, pokemonAdvancementVariant}={}) {
+        const json = CONFIG.PTU.data.levelProgression;
+        const maxLevel = Math.max(...Object.keys(json));
+
+        pokemonAdvancementVariant ??= game.settings.get("ptu", "variant.pokemonAdvancement");
+
+        if (pokemonAdvancementVariant === "milestones") {
+            return Math.clamp(milestones + 1, 1, maxLevel);
+        }
+
+        if (exp <= json[1]) { return 1; }
+        for (let level = maxLevel; level >= 1; level--) {
+            if (exp >= json[level]) return level;
+        }
+        return 1;
+    }
+
     /** @override */
     _setDefaultChanges() {
         super._setDefaultChanges();
@@ -552,11 +744,23 @@ class PTUPokemonActor extends PTUActor {
 
     /** @override */
     async _preUpdate(changed, options, userId) {
-        if (!game.settings.get("ptu", "automation.levelUpScreen") || (changed.system?.level?.exp ?? null) === null || changed.system.level.exp === this.system.level.exp)
+        const skipLevelUp = (()=>{
+            if (!game.settings.get("ptu", "automation.levelUpScreen")) return true;
+            // Milestone XP mode
+            if (game.settings.get("ptu", "variant.pokemonAdvancement") === "milestones") {
+                return (changed.system?.level?.milestones ?? null) === null || changed.system.level.milestones === this.system.level.milestones;
+            }
+            // Normal XP mode
+            return (changed.system?.level?.exp ?? null) === null || changed.system.level.exp === this.system.level.exp;
+        })();
+        if (skipLevelUp)
             return super._preUpdate(changed, options, userId);
 
-        const newLevel = calculateLevel(changed.system.level.exp, this.system.level.current);
+        const newLevel = this._calculateLevel({ exp: changed.system.level.exp, milestones: changed.system.level.milestones });
         if (newLevel <= this.system.level.current) return super._preUpdate(changed, options, userId);
+
+        // If the actor has no species yet or the species is being updated, skip the level-up screen.
+        if (!this.species || !!changed?.items?.find(i=>i.type=="species")) return super._preUpdate(changed, options, userId);
 
         const actor = this;
 
@@ -571,6 +775,10 @@ class PTUPokemonActor extends PTUActor {
 
         if (result) {
             if (result.changed) foundry.utils.mergeObject(changed, result.changed);
+            options.ptu ??= {};
+            options.ptu[this.id] = {
+                oldMaxHp: this.system.health.max,
+            };
         }
 
         await super._preUpdate(changed, options, userId);
@@ -583,16 +791,26 @@ class PTUPokemonActor extends PTUActor {
             const update = {}
             const tokenUpdates = {};
 
-            const curImg = await PokemonGenerator.getImage(this.species, { gender: this.system.gender, shiny: this.system.shiny });
-            const curTokenImg = (() => {
+            const curImg = await PokemonGenerator.getImage(this.species, { gender: this.system.gender, shiny: this.system.shiny }) ?? this.img;
+            const curTokenImg = await (async () => {
                 const tokenImageExtension = game.settings.get("ptu", "generation.defaultTokenImageExtension");
+                if (tokenImageExtension === ".webm") {
+                    const tokenImg = await PokemonGenerator.getTokenImage(this.species, { gender: this.system.gender, shiny: this.system.shiny });
+                    if (tokenImg) return tokenImg;
+                    return curImg;
+                }
                 if(curImg.endsWith(tokenImageExtension)) return curImg;
                 const actorImageExtension = game.settings.get("ptu", "generation.defaultImageExtension");
                 return curImg.replace(actorImageExtension, tokenImageExtension);
             })();
-            const newImg = await PokemonGenerator.getImage(result.evolution, { gender: this.system.gender, shiny: this.system.shiny });
-            const newTokenImg = (() => {
+            const newImg = await PokemonGenerator.getImage(result.evolution, { gender: this.system.gender, shiny: this.system.shiny }) ?? this.img;
+            const newTokenImg = await (async () => {
                 const tokenImageExtension = game.settings.get("ptu", "generation.defaultTokenImageExtension");
+                if (tokenImageExtension === ".webm") {
+                    const tokenImg = await PokemonGenerator.getTokenImage(result.evolution, { gender: this.system.gender, shiny: this.system.shiny });
+                    if (tokenImg) return tokenImg;
+                    return newImg;
+                }
                 if(newImg.endsWith(tokenImageExtension)) return newImg;
                 const actorImageExtension = game.settings.get("ptu", "generation.defaultImageExtension");
                 return newImg.replace(actorImageExtension, tokenImageExtension);
@@ -668,6 +886,36 @@ class PTUPokemonActor extends PTUActor {
 
         if (toRemove.length > 0) await this.deleteEmbeddedDocuments("Item", toRemove);
         if (toAdd.length > 0) await this.createEmbeddedDocuments("Item", toAdd);
+    }
+
+    /** @override */
+    async onDayEnd() {
+        await super.onDayEnd();
+        const actorUpdate = {};
+        const itemCreations = [];
+
+        // Handle end-of-day Spirit recharging
+        if (game.settings.get("ptu", "variant.spiritPlaytest") && this.trainer !== null) {
+            // Spirit gets set to Friendship -2, unless it was at -3. Then it's Friendship -3.
+
+            let newSpirit = this.system.friendship - 2;
+            if (this.system.spirit.value <= -3) newSpirit -= 1;
+
+            // if spirit was -2, lose a tick of hit points
+            if (this.system.spirit.value <= -2) {
+                actorUpdate["system.health.value"] = Math.max(this.system.health.value - this.system.health.tick, 0);
+            }
+
+            // if spirit was at -1, add the -1 penalty
+            if (this.system.spirit.value <= -1) {
+                itemCreations.push(foundry.utils.deepClone((await fromUuid("Compendium.ptu.effects.Item.I42OHlDF6lnNLp2I")).toObject()));
+            }
+
+            actorUpdate["system.spirit.value"] = newSpirit;
+        }
+
+        if (itemCreations.length > 0) await this.createEmbeddedDocuments("Item", itemCreations);
+        if (Object.keys(actorUpdate).length > 0) await this.update(actorUpdate);
     }
 }
 

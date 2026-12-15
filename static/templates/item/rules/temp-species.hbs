@@ -1,0 +1,24 @@
+<div class="form-group">
+    <label class="short">Species UUID</label>
+    <div class="d-flex flex-row" data-action="uuid-drop">
+        <input type="text" name="system.rules.{{index}}.uuid" value="{{rule.uuid}}" placeholder="Drag a Pokémon actor here, or paste UUID"/>
+        {{#if species}}
+        {{!--  TODO use actual links for this and all similar things! --}}
+            <a class="content-link ml-1" data-uuid="{{species.uuid}}">{{species.name}}</a>
+        {{/if}}
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="short">{{localize "PTU.RuleEditor.General.Predicate"}}</label>
+    <div class="attached-input">
+        <button type="button" class="attachment" data-action="toggle-predicate">
+            {{#if predicationIsMultiple}}Multiple{{else}}Complex{{/if}}
+        </button>
+        {{#if predicationIsMultiple}}
+            <input type="text" class="ptu-tagify predicate-list" name="system.rules.{{index}}.predicate" value="{{json rule.predicate}}" data-dtype="JSON"/>
+        {{else}}
+            <input type="text" name="system.rules.{{index}}.predicate" value="{{json rule.predicate}}" />
+        {{/if}}
+    </div>
+</div>

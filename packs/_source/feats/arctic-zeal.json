@@ -1,0 +1,97 @@
+{
+  "name": "Arctic Zeal",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Ice-Type Pokémon uses an Ice-Type Move\nEffect: Your Pokémon uses the Move @UUID[Compendium.ptu.moves.Item.uaOHYAjzdGsqGBJ0]{Mist} as if it were on their Move List. When used this way, in addition to its normal effects, your Ice-Type Pokémon may expend uses of the Mist Blessing to do the following:\n»» As a Rapid Action on their turn to cause a foe within 5 meters to take a -5 penalty to Damage Rolls and become @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} for one full round.\n»» As a Free Action when being hit by a Fighting, Fire, Rock, or Steel-Typed attack dealing Super-Effective Damage to add their Tick Value to their Damage Reduction gained from @UUID[Compendium.ptu.feats.Item.Vdsv3DmTNYYI4hwp]{Glacial Ice}.\n»» As a Rapid Action on their turn to increase their Defense or Special Defense by 1 Combat Stage.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "arctic-zeal",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.878Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Glacial Ice",
+      "Expert Athletics or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Ice)",
+    "name": "Arctic Zeal",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Glacial Ice, Type-Linked Skill at Expert",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084411,
+    "modifiedTime": 1797210815057,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 45000000,
+  "_id": "efiZfqF576GXB5WN",
+  "folder": null
+}

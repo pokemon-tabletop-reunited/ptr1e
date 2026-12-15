@@ -1,0 +1,97 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "You've Got it in You",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Trigger: Your Pokémon Spends Spirit\nEffect: Choose one of the following effects to give your Pokémon. Each Pokémon can only gain each effect once per day.\n\nOn this Pokemons next skill check, roll one less dice and +6 instead.\nGain +1 Accuracy until the end of its next turn (Including this turn).\nGain a Tick of Temporary Hit Points.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "youve-got-it-in-you",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.744Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Mystic",
+      "Adept Pokémon Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Mystic"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Mystic, Adept Pokémon Education",
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694149275274,
+    "modifiedTime": 1797210815863,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "lMCoJw3dr0stKgyw",
+  "sort": 4200000,
+  "ownership": {
+    "default": 0
+  }
+}

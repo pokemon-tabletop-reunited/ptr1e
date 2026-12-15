@@ -1,0 +1,815 @@
+{
+  "name": "Martial Training Rank 3",
+  "system": {
+    "origin": "",
+    "effect": "Learn two Martial Artist Moves. You may choose any Move marked with the Martial Training Rank you are taking or lower. Moves marked with an Ability require that Ability to be chosen.\nRank 1: @UUID[Compendium.ptu.moves.Item.iQXpUEYL3sawCfvM]{Acupressure}(Limber), @UUID[Compendium.ptu.moves.Item.MVQIN27r61bxzB7J]{Arm Thrust}(Technician), @UUID[Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0]{Double Kick}, @UUID[Compendium.ptu.moves.Item.TbqvNIqswHYAVHOW]{Focus Energy}, @UUID[Compendium.ptu.moves.Item.AJTIueQXgC9l1plL]{Karate Chop}(inner Focus), @UUID[Compendium.ptu.moves.Item.PdslVg2qIvDMDHiA]{Low Sweep}, @UUID[Compendium.ptu.moves.Item.tfZD8XbANRwj7C1a]{Mach Punch}(Iron Fist), @UUID[Compendium.ptu.moves.Item.SLG74AL41rgCYYrw]{Rolling Kick}(Reckless), @UUID[Compendium.ptu.moves.Item.NNIBGqOXtXQDkeky]{Vital Throw}(Guts)\n\nRank 2: @UUID[Compendium.ptu.moves.Item.QD9iT4AII5PpKxab]{Brick Break}, @UUID[Compendium.ptu.moves.Item.zGKvNAhdvuPO5Bxo]{Circle Throw}(Guts), @UUID[Compendium.ptu.moves.Item.lZlIuEyXp4Xt2It8]{Comet Punch}(Iron Fist), @UUID[Compendium.ptu.moves.Item.fm4wwdVZiUeL6yFQ]{Counter}(Limber), @UUID[Compendium.ptu.moves.Item.dOMKjZx7flfPZTtV]{Low Kick}(Inner Focus), @UUID[Compendium.ptu.moves.Item.X5S085dhT6JG9Top]{Jump Kick}(Reckless), @UUID[Compendium.ptu.moves.Item.iljoYobHdCVQg42m]{Power Trick}(Limber), @UUID[Compendium.ptu.moves.Item.pAcczsQCPnopyveq]{Quick Guard}(Technician)\n\nRank 3: @UUID[Compendium.ptu.moves.Item.FUT3S0b75wJUZQrh]{Cross Chop}(Inner Focus), @UUID[Compendium.ptu.moves.Item.7CkvaKCsI8Oyb3LO]{Close Combat}, @UUID[Compendium.ptu.moves.Item.87puwvWzfGqdOQVN]{Triple Kick}(Technician), @UUID[Compendium.ptu.moves.Item.3UQ4JHBBipOJg72d]{High Jump Kick}(Reckless), @UUID[Compendium.ptu.moves.Item.hxl2mc7IwXPK406t]{Sky Uppercut}(Iron Fist), @UUID[Compendium.ptu.moves.Item.5ArMjuhjw1Qb16M4]{Storm Throw}(Guts)",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": [
+          "class:martial-artist-guts-hp"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": [
+          {
+            "or": [
+              "class:martial-artist-inner-focus-speed",
+              "class:martial-artist-limber-speed",
+              "class:martial-artist-technician-speed"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.def.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": [
+          "class:martial-artist-iron-fist-defense"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": [
+          "class:martial-artist-reckless-attack"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "martialTrainingRank3Feat1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.iQXpUEYL3sawCfvM",
+            "label": "Acupressure",
+            "predicate": [
+              "ability:limber",
+              {
+                "not": "move:acupressure"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.MVQIN27r61bxzB7J",
+            "label": "Arm Thrust",
+            "predicate": [
+              "ability:technician",
+              {
+                "not": "move:arm-thrust"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0",
+            "label": "Double Kick",
+            "predicate": [
+              {
+                "not": "move:double-kick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.TbqvNIqswHYAVHOW",
+            "label": "Focus Energy",
+            "predicate": [
+              {
+                "not": "move:focus-energy"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.AJTIueQXgC9l1plL",
+            "label": "Karate Chop",
+            "predicate": [
+              "ability:inner-focus",
+              {
+                "not": "move:karate-chop"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.PdslVg2qIvDMDHiA",
+            "label": "Low Sweep",
+            "predicate": [
+              {
+                "not": "move:low-sweep"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tfZD8XbANRwj7C1a",
+            "label": "Mach Punch",
+            "predicate": [
+              "ability:iron-fist",
+              {
+                "not": "move:mach-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.SLG74AL41rgCYYrw",
+            "label": "Rolling Kick",
+            "predicate": [
+              "ability:reckless",
+              {
+                "not": "move:rolling-kick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.NNIBGqOXtXQDkeky",
+            "label": "Vital Throw",
+            "predicate": [
+              "ability:guts",
+              {
+                "not": "move:vital-throw"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.QD9iT4AII5PpKxab",
+            "label": "Brick Break",
+            "predicate": [
+              {
+                "not": "move:brick-break"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.zGKvNAhdvuPO5Bxo",
+            "label": "Circle Throw",
+            "predicate": [
+              "ability:guts",
+              {
+                "not": "move:circle-throw"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lZlIuEyXp4Xt2It8",
+            "label": "Comet Punch",
+            "predicate": [
+              "ability:iron-fist",
+              {
+                "not": "move:comet-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fm4wwdVZiUeL6yFQ",
+            "label": "Counter",
+            "predicate": [
+              "ability:limber",
+              {
+                "not": "move:counter"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.dOMKjZx7flfPZTtV",
+            "label": "Low Kick",
+            "predicate": [
+              "ability:inner-focus",
+              {
+                "not": "move:low-kick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.X5S085dhT6JG9Top",
+            "label": "Jump Kick",
+            "predicate": [
+              "ability:reckless",
+              {
+                "not": "move:jump-kick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.iljoYobHdCVQg42m",
+            "label": "Power Trick",
+            "predicate": [
+              "ability:limber",
+              {
+                "not": "move:power-trick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pAcczsQCPnopyveq",
+            "label": "Quick Guard",
+            "predicate": [
+              "ability:technician",
+              {
+                "not": "move:quick-guard"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.FUT3S0b75wJUZQrh",
+            "label": "Cross Chop",
+            "predicate": [
+              "ability:inner-focus",
+              {
+                "not": "move:cross-chop"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7CkvaKCsI8Oyb3LO",
+            "label": "Close Combat",
+            "predicate": [
+              {
+                "not": "move:close-combat"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.87puwvWzfGqdOQVN",
+            "label": "Triple Kick",
+            "predicate": [
+              "ability:technician",
+              {
+                "not": "move:triple-kick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.3UQ4JHBBipOJg72d",
+            "label": "High Jump Kick",
+            "predicate": [
+              "ability:reckless",
+              {
+                "not": "move:high-jump-kick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.hxl2mc7IwXPK406t",
+            "label": "Sky Uppercut",
+            "predicate": [
+              "ability:iron-fist",
+              {
+                "not": "move:sky-uppercut"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.5ArMjuhjw1Qb16M4",
+            "label": "Storm Throw",
+            "predicate": [
+              "ability:guts",
+              {
+                "not": "move:storm-throw"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+        "onDeleteActions": {
+          "grantee": "restrict",
+          "granter": "cascade"
+        },
+        "predicate": [],
+        "allowDuplicate": false
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "martialTrainingRank3Feat2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.iQXpUEYL3sawCfvM",
+            "label": "Acupressure",
+            "predicate": [
+              "ability:limber",
+              {
+                "not": "move:acupressure"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.iQXpUEYL3sawCfvM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.MVQIN27r61bxzB7J",
+            "label": "Arm Thrust",
+            "predicate": [
+              "ability:technician",
+              {
+                "not": "move:arm-thrust"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.MVQIN27r61bxzB7J"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0",
+            "label": "Double Kick",
+            "predicate": [
+              {
+                "not": "move:double-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.TbqvNIqswHYAVHOW",
+            "label": "Focus Energy",
+            "predicate": [
+              {
+                "not": "move:focus-energy"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.TbqvNIqswHYAVHOW"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.AJTIueQXgC9l1plL",
+            "label": "Karate Chop",
+            "predicate": [
+              "ability:inner-focus",
+              {
+                "not": "move:karate-chop"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.AJTIueQXgC9l1plL"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.PdslVg2qIvDMDHiA",
+            "label": "Low Sweep",
+            "predicate": [
+              {
+                "not": "move:low-sweep"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.PdslVg2qIvDMDHiA"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tfZD8XbANRwj7C1a",
+            "label": "Mach Punch",
+            "predicate": [
+              "ability:iron-fist",
+              {
+                "not": "move:mach-punch"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.tfZD8XbANRwj7C1a"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.SLG74AL41rgCYYrw",
+            "label": "Rolling Kick",
+            "predicate": [
+              "ability:reckless",
+              {
+                "not": "move:rolling-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.SLG74AL41rgCYYrw"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.NNIBGqOXtXQDkeky",
+            "label": "Vital Throw",
+            "predicate": [
+              "ability:guts",
+              {
+                "not": "move:vital-throw"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.NNIBGqOXtXQDkeky"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.QD9iT4AII5PpKxab",
+            "label": "Brick Break",
+            "predicate": [
+              {
+                "not": "move:brick-break"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.QD9iT4AII5PpKxab"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.zGKvNAhdvuPO5Bxo",
+            "label": "Circle Throw",
+            "predicate": [
+              "ability:guts",
+              {
+                "not": "move:circle-throw"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.zGKvNAhdvuPO5Bxo"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.lZlIuEyXp4Xt2It8",
+            "label": "Comet Punch",
+            "predicate": [
+              "ability:iron-fist",
+              {
+                "not": "move:comet-punch"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.lZlIuEyXp4Xt2It8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fm4wwdVZiUeL6yFQ",
+            "label": "Counter",
+            "predicate": [
+              "ability:limber",
+              {
+                "not": "move:counter"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.fm4wwdVZiUeL6yFQ"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.dOMKjZx7flfPZTtV",
+            "label": "Low Kick",
+            "predicate": [
+              "ability:inner-focus",
+              {
+                "not": "move:low-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.dOMKjZx7flfPZTtV"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.X5S085dhT6JG9Top",
+            "label": "Jump Kick",
+            "predicate": [
+              "ability:reckless",
+              {
+                "not": "move:jump-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.X5S085dhT6JG9Top"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.iljoYobHdCVQg42m",
+            "label": "Power Trick",
+            "predicate": [
+              "ability:limber",
+              {
+                "not": "move:power-trick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.iljoYobHdCVQg42m"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pAcczsQCPnopyveq",
+            "label": "Quick Guard",
+            "predicate": [
+              "ability:technician",
+              {
+                "not": "move:quick-guard"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.pAcczsQCPnopyveq"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.FUT3S0b75wJUZQrh",
+            "label": "Cross Chop",
+            "predicate": [
+              "ability:inner-focus",
+              {
+                "not": "move:cross-chop"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.FUT3S0b75wJUZQrh"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7CkvaKCsI8Oyb3LO",
+            "label": "Close Combat",
+            "predicate": [
+              {
+                "not": "move:close-combat"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.7CkvaKCsI8Oyb3LO"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.87puwvWzfGqdOQVN",
+            "label": "Triple Kick",
+            "predicate": [
+              "ability:technician",
+              {
+                "not": "move:triple-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.87puwvWzfGqdOQVN"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.3UQ4JHBBipOJg72d",
+            "label": "High Jump Kick",
+            "predicate": [
+              "ability:reckless",
+              {
+                "not": "move:high-jump-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.3UQ4JHBBipOJg72d"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.hxl2mc7IwXPK406t",
+            "label": "Sky Uppercut",
+            "predicate": [
+              "ability:iron-fist",
+              {
+                "not": "move:sky-uppercut"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.hxl2mc7IwXPK406t"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.5ArMjuhjw1Qb16M4",
+            "label": "Storm Throw",
+            "predicate": [
+              "ability:guts",
+              {
+                "not": "move:storm-throw"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat1}",
+                    "Compendium.ptu.moves.Item.5ArMjuhjw1Qb16M4"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "{item|flags.ptu.rulesSelections.martialTrainingRank3Feat2}",
+        "onDeleteActions": {
+          "grantee": "restrict",
+          "granter": "cascade"
+        },
+        "predicate": [],
+        "allowDuplicate": false
+      }
+    ],
+    "enabled": true,
+    "slug": "martial-training-rank-3",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.491Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 3"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Martial Artist",
+      "Master Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Martial Artist",
+    "name": "Martial Training Rank 3",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Martial Artist, Master Combat",
+      "automationStatus": "needs-automation",
+      "devNote": "Move selection checks abilities, but if a trainer has those abilities outside of their Martial Artist style, those options should not be available",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079047,
+    "modifiedTime": 1797210811771,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 20500000,
+  "_id": "JfxdAc9czuasid6u",
+  "folder": null
+}

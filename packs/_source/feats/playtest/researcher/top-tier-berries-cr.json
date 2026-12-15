@@ -1,0 +1,93 @@
+{
+  "name": "Top Tier Berries",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may grow additional Berries and Herbs, depending on the higher of your General Education or Survival Rank.\n» Novice: You may grow @CompSearch[Items keywords=\"Tier 2\"]{Tier 2 Berries}.\n» Adept: You may grow @UUID[Compendium.ptu.items.Item.cV0b4kZaHh5OuGC8]{Mental Herbs}, @UUID[Compendium.ptu.items.Item.5IJIFPkP9KOMGQvx]{Power Herbs}, @UUID[Compendium.ptu.items.Item.nk3lnYxEsX1KqeAU]{White Herbs}, and @UUID[Compendium.ptu.items.Item.w5F8OjCc7rGRSlXz]{Tiny Mushrooms}.\n» Expert: You may grow @UUID[Compendium.ptu.items.Item.Qr4cNnGJVou1A9yQ]{Revival Herbs}, @UUID[Compendium.ptu.items.Item.7rq6umzCl1cTm5ny]{Energy Roots}, @UUID[Compendium.ptu.items.Item.qjXGxkVxalQcIpuD]{Big Mushrooms}, and @CompSearch[Items keywords=\"Tier 3\"]{Tier 3 Berries}.\n» Master: Increase the Soil Quality of all your plants by +1.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "top-tier-berries-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "top-tier-berries",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.128Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Green Thumb"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Botany)",
+    "name": "Top Tier Berries [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "6nxHSSJQYe2IuYWL",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210809413,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

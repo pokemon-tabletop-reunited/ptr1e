@@ -1,0 +1,172 @@
+{
+  "name": "Shards of Stone",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose two of @UUID[Compendium.ptu.moves.Item.AvGyaqir7qFsEzxk]{Rock Slide}, @UUID[Compendium.ptu.moves.Item.YG7EABDKQsFjDi8E]{Smack Down}, and @UUID[Compendium.ptu.moves.Item.XklsarNBfkknbU8O]{Stealth Rock}. You gain the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AvGyaqir7qFsEzxk",
+            "label": "Rock Slide",
+            "predicate": {
+              "not": "move:rock-slide"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.YG7EABDKQsFjDi8E",
+            "label": "Smack Down",
+            "predicate": {
+              "not": "move:smack-down"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XklsarNBfkknbU8O",
+            "label": "Stealth Rock",
+            "predicate": {
+              "not": "move:stealth-rock"
+            }
+          }
+        ],
+        "flag": "shardsofstone1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shardsofstone1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AvGyaqir7qFsEzxk",
+            "label": "Rock Slide",
+            "predicate": {
+              "not": "move:rock-slide"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.YG7EABDKQsFjDi8E",
+            "label": "Smack Down",
+            "predicate": {
+              "not": "move:smack-down"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XklsarNBfkknbU8O",
+            "label": "Stealth Rock",
+            "predicate": {
+              "not": "move:stealth-rock"
+            }
+          }
+        ],
+        "flag": "shardsofstone2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shardsofstone2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "shards-of-stone-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "shards-of-stone",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.725Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expert Combat or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stone Warrior",
+    "name": "Shards of Stone [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "nC4MYGyp8GMoMBLk",
+  "_id": "t63Pvn96VMLX0PCM",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816854,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "folder": "p9yRJ8QVFrEtl0mK",
+  "name": "The Power of Aura Rank 1",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Each rank, chose one of @UUID[Compendium.ptu.abilities.Item.LVKN9UuObrFnBbxc]{Scrappy}, @UUID[Compendium.ptu.abilities.Item.Id9Q9nTyuepCBG8Y]{Aura Storm}, and @UUID[Compendium.ptu.abilities.Item.XHtToEMKCJmeQzYR]{Mega Launcher}. You gain the chosen Ability.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "auraguardian",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.auraguardian}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ability1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.LVKN9UuObrFnBbxc",
+            "label": "Scrappy",
+            "predicate": {
+              "not": "ability:scrappy"
+            }
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.Id9Q9nTyuepCBG8Y",
+            "label": "Aura Storm",
+            "predicate": {
+              "not": "ability:aura-storm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.XHtToEMKCJmeQzYR",
+            "label": "Mega Launcher",
+            "predicate": {
+              "not": "ability:mega-launcher"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ability1}"
+      }
+    ],
+    "enabled": true,
+    "slug": "the-power-of-aura-rank-1-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "the-power-of-aura-rank-1",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.216Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack or Special Attack",
+      "Ranked 2",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Aura Guardian",
+      "Novice Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Aura Guardian"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1700000012643,
+    "modifiedTime": 1797210816346,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "nwJduLpzndc2nbAI"
+}

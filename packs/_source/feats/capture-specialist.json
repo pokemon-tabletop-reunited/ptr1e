@@ -1,0 +1,300 @@
+{
+  "name": "Capture Specialist",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "You gain two Capture Techniques of your choice. You must meet any prerequisites of the Technique.\nCapture Techniques: @UUID[Compendium.ptu.capabilities.Item.tdhGpjXjYnFGsg5r]{Capture Skills}, @UUID[Compendium.ptu.moves.Item.oCbNYdXL9EM5YyXo]{Curve Ball}, @UUID[Compendium.ptu.capabilities.Item.95Z0ep7uSZb4GYce]{Devitalizing Throw}, @UUID[Compendium.ptu.capabilities.Item.pJLz9aGZzPMhMMZd]{Fast Pitch}, @UUID[Compendium.ptu.capabilities.Item.K24Mww4alZrOwtv2]{Snare}, @UUID[Compendium.ptu.capabilities.Item.bdkhDY1yYn4MPP2d]{Tools of the Trade}, @UUID[Compendium.ptu.capabilities.Item.6OR2Bt76V2jmS9qG]{Catch Combo}, @UUID[Compendium.ptu.capabilities.Item.dQ3pQXZtBVg9vEwd]{False Strike}, @UUID[Compendium.ptu.capabilities.Item.h0xrKDLhLNwESAh7]{Relentless Pursuit}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "label": "Capture Specialist",
+        "prompt": "Choose two Capture Techniques.",
+        "flag": "capture1-1",
+        "rollOption": "capture",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.tdhGpjXjYnFGsg5r",
+            "label": "Capture Skills"
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.6OR2Bt76V2jmS9qG",
+            "label": "Catch Combo",
+            "predicate": [
+              {
+                "not": "capability:catch-combo"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oCbNYdXL9EM5YyXo",
+            "label": "Curve Ball",
+            "predicate": [
+              {
+                "not": "move:curve-ball"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.95Z0ep7uSZb4GYce",
+            "label": "Devitalizing Throw",
+            "predicate": [
+              {
+                "not": "capability:devitalizing-throw"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.dQ3pQXZtBVg9vEwd",
+            "label": "False Strike",
+            "predicate": [
+              {
+                "not": "capability:false-strike"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.pJLz9aGZzPMhMMZd",
+            "label": "Fast Pitch",
+            "predicate": [
+              {
+                "not": "capability:fast-pitch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.h0xrKDLhLNwESAh7",
+            "label": "Relentless Pursuit",
+            "predicate": [
+              {
+                "not": "capability:relentless-pursuit"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.K24Mww4alZrOwtv2",
+            "label": "Snare",
+            "predicate": [
+              {
+                "not": "capability:snare"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.bdkhDY1yYn4MPP2d",
+            "label": "Tools of the Trade",
+            "predicate": [
+              {
+                "not": "capability:tools-of-the-trade"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.capture1-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "label": "Capture Specialist",
+        "prompt": "Choose two Capture Techniques.",
+        "flag": "capture1-2",
+        "rollOption": "capture",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.tdhGpjXjYnFGsg5r",
+            "label": "Capture Skills"
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.6OR2Bt76V2jmS9qG",
+            "label": "Catch Combo",
+            "predicate": [
+              {
+                "not": "capability:catch-combo"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oCbNYdXL9EM5YyXo",
+            "label": "Curve Ball",
+            "predicate": [
+              {
+                "not": "move:curve-ball"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.95Z0ep7uSZb4GYce",
+            "label": "Devitalizing Throw",
+            "predicate": [
+              {
+                "not": "capability:devitalizing-throw"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.dQ3pQXZtBVg9vEwd",
+            "label": "False Strike",
+            "predicate": [
+              {
+                "not": "capability:false-strike"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.pJLz9aGZzPMhMMZd",
+            "label": "Fast Pitch",
+            "predicate": [
+              {
+                "not": "capability:fast-pitch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.h0xrKDLhLNwESAh7",
+            "label": "Relentless Pursuit",
+            "predicate": [
+              {
+                "not": "capability:relentless-pursuit"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.K24Mww4alZrOwtv2",
+            "label": "Snare",
+            "predicate": [
+              {
+                "not": "capability:snare"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.bdkhDY1yYn4MPP2d",
+            "label": "Tools of the Trade",
+            "predicate": [
+              {
+                "not": "capability:tools-of-the-trade"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.capture1-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "capture-specialist",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.252Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Speed"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Acrobatics or Athletics or Stealth or Survival",
+      "Novice Guile or Perception"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "automation": [],
+    "name": "Capture Specialist",
+    "useCount": 0
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Acrobatics, Athletics, Stealth, or Survival at Novice; Guile, or Perception at Novice",
+      "automationStatus": "completed",
+      "devNote": ""
+    },
+    "LocknKey": {
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    }
+  },
+  "_id": "zrB7GlGu51tXcR6P",
+  "folder": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210788963,
+    "modifiedTime": 1797210817405,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "name": "Stone Warrior",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose two of @UUID[Compendium.ptu.moves.Item.AKWt1RNha1S9DMW9]{Accelerock}, @UUID[Compendium.ptu.moves.Item.TYpDbl848dGUkN3q]{Rock Tomb}, and @UUID[Compendium.ptu.moves.Item.x0Ma0IW8uk7gyQ8z]{Wide Guard}. You gain the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "stonewarrior1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AKWt1RNha1S9DMW9",
+            "label": "Accelerock",
+            "predicate": {
+              "not": "move:accelerock"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.TYpDbl848dGUkN3q",
+            "label": "Rock Tomb",
+            "predicate": {
+              "not": "move:rock-tomb"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.x0Ma0IW8uk7gyQ8z",
+            "label": "Wide Guard",
+            "predicate": {
+              "not": "move:wide-guard"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.stonewarrior1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "stonewarrior2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AKWt1RNha1S9DMW9",
+            "label": "Accelerock",
+            "predicate": {
+              "not": "move:accelerock"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.TYpDbl848dGUkN3q",
+            "label": "Rock Tomb",
+            "predicate": {
+              "not": "move:rock-tomb"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.x0Ma0IW8uk7gyQ8z",
+            "label": "Wide Guard",
+            "predicate": {
+              "not": "move:wide-guard"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.stonewarrior2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "stone-warrior-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "stone-warrior",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.524Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Defense",
+      "Type Linked (Rock)",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Rock)",
+      "Novice Combat or Novice Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stone Warrior",
+    "name": "Stone Warrior [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "nC4MYGyp8GMoMBLk",
+  "_id": "itVPnbOkN5FCd5NP",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210815629,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

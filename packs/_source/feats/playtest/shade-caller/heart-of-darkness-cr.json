@@ -1,0 +1,202 @@
+{
+  "name": "Heart of Darkness",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose two of the following Moves, and learn them:\n@UUID[Compendium.ptu.moves.Item.jzkJl5WWIowPQs2b]{Night Daze}, @UUID[Compendium.ptu.moves.Item.EIPvcavZN9cZIXET]{Punishment}, @UUID[Compendium.ptu.moves.Item.rwXswCVSP0XtQtHh]{Lash Out}, and @UUID[Compendium.ptu.moves.Item.kyClgL4mFoL9WQQJ]{Power Trip}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "heartofdarkness",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ],
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.heartofdarkness}.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.jzkJl5WWIowPQs2b",
+            "label": "Night Daze",
+            "predicate": {
+              "not": "move:night-daze"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.EIPvcavZN9cZIXET",
+            "label": "Punishment",
+            "predicate": {
+              "not": "move:punishment"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rwXswCVSP0XtQtHh",
+            "label": "Lash Out",
+            "predicate": {
+              "not": "move:lash-out"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.kyClgL4mFoL9WQQJ",
+            "label": "Power Trip",
+            "predicate": {
+              "not": "move:power-trip"
+            }
+          }
+        ],
+        "adjustName": false,
+        "flag": "heartofdarkness1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.heartofdarkness1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.jzkJl5WWIowPQs2b",
+            "label": "Night Daze",
+            "predicate": {
+              "not": "move:night-daze"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.EIPvcavZN9cZIXET",
+            "label": "Punishment",
+            "predicate": {
+              "not": "move:punishment"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rwXswCVSP0XtQtHh",
+            "label": "Lash Out",
+            "predicate": {
+              "not": "move:lash-out"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.kyClgL4mFoL9WQQJ",
+            "label": "Power Trip",
+            "predicate": {
+              "not": "move:power-trip"
+            }
+          }
+        ],
+        "flag": "heartofdarkness2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.heartofdarkness2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "heart-of-darkness-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "heart-of-darkness",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.476Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack or Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Sharpen Shadows",
+      "Master Guile or Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Shade Caller",
+    "name": "Heart of Darkness [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "QemdecWjlqq4mCe7",
+  "_id": "s6hijElKSg21Ywtt",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210816598,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

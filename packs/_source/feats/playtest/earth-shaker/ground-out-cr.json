@@ -1,0 +1,279 @@
+{
+  "name": "Ground Out",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Pick three of @UUID[Compendium.ptu.moves.Item.CyMarrube3yoGcuy]{Drill Run}, @UUID[Compendium.ptu.moves.Item.Rgd3Ev4mWj8aldu1]{Magnitude}, @UUID[Compendium.ptu.moves.Item.BAmSs75wp3OsvF8d]{Mud Bomb}, @UUID[Compendium.ptu.moves.Item.GQ77dajKVTZN6OTQ]{Shore Up}, or @UUID[Compendium.ptu.moves.Item.2sgLgahHycXD5OuT]{Stomping Tantrum}. You learn the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.CyMarrube3yoGcuy",
+            "label": "Drill Run",
+            "predicate": [
+              {
+                "not": "move:drill-run"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Rgd3Ev4mWj8aldu1",
+            "label": "Magnitude",
+            "predicate": [
+              {
+                "not": "move:magnitude"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.BAmSs75wp3OsvF8d",
+            "label": "Mud Bomb",
+            "predicate": [
+              {
+                "not": "move:mud-bomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GQ77dajKVTZN6OTQ",
+            "label": "Shore Up",
+            "predicate": [
+              {
+                "not": "move:shore-up"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2sgLgahHycXD5OuT",
+            "label": "Stomping Tantrum",
+            "predicate": [
+              {
+                "not": "move:stomping-tantrum"
+              }
+            ]
+          }
+        ],
+        "flag": "groundout1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.groundout1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.CyMarrube3yoGcuy",
+            "label": "Drill Run",
+            "predicate": [
+              {
+                "not": "move:drill-run"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Rgd3Ev4mWj8aldu1",
+            "label": "Magnitude",
+            "predicate": [
+              {
+                "not": "move:magnitude"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.BAmSs75wp3OsvF8d",
+            "label": "Mud Bomb",
+            "predicate": [
+              {
+                "not": "move:mud-bomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GQ77dajKVTZN6OTQ",
+            "label": "Shore Up",
+            "predicate": [
+              {
+                "not": "move:shore-up"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2sgLgahHycXD5OuT",
+            "label": "Stomping Tantrum",
+            "predicate": [
+              {
+                "not": "move:stomping-tantrum"
+              }
+            ]
+          }
+        ],
+        "flag": "groundout2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.groundout2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.CyMarrube3yoGcuy",
+            "label": "Drill Run",
+            "predicate": [
+              {
+                "not": "move:drill-run"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Rgd3Ev4mWj8aldu1",
+            "label": "Magnitude",
+            "predicate": [
+              {
+                "not": "move:magnitude"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.BAmSs75wp3OsvF8d",
+            "label": "Mud Bomb",
+            "predicate": [
+              {
+                "not": "move:mud-bomb"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GQ77dajKVTZN6OTQ",
+            "label": "Shore Up",
+            "predicate": [
+              {
+                "not": "move:shore-up"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2sgLgahHycXD5OuT",
+            "label": "Stomping Tantrum",
+            "predicate": [
+              {
+                "not": "move:stomping-tantrum"
+              }
+            ]
+          }
+        ],
+        "flag": "groundout3",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.groundout3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "ground-out-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "ground-out",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.040Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Earth Shaker",
+      "Expert Focus or Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Earth Shaker",
+    "name": "Ground Out [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "d3NxFgIfiV3ERXZj",
+  "_id": "H1BrUqKDcanLAxVk",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210811264,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "name": "Hero's Journey Rank 4",
+  "type": "feat",
+  "_id": "HWFtCf1FbTHX3gTG",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Each Rank, you may gain two Backpacker Talents for which you qualify.\nTalents: @UUID[Compendium.ptu.capabilities.Item.rgZARySYBFTnoMNZ]{Call to Adventure}, @UUID[Compendium.ptu.capabilities.Item.FnEb80T4dtIfCTJT]{Hat Trick}, @UUID[Compendium.ptu.capabilities.Item.JNf8suPf2nzG4rmo]{Frisk}, @UUID[Compendium.ptu.capabilities.Item.cYmfaYp6eN94F9CF]{Handyman}, @UUID[Compendium.ptu.capabilities.Item.eh4cGM2DpLFprazD]{Movement Mastery}, @UUID[Compendium.ptu.capabilities.Item.l35R0FpQysFZ072H]{Sole Power}, @UUID[Compendium.ptu.capabilities.Item.1GG6KVr3GmMUexIP]{Wayfarer}, @UUID[Compendium.ptu.capabilities.Item.XwnymStQhTW5Xu9k]{Wear It Better}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "label": "Hero's Journey Rank 4",
+        "prompt": "Choose two Backpacker Talents.",
+        "flag": "herosJourney4-1",
+        "rollOption": "heros-journey",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.rgZARySYBFTnoMNZ",
+            "label": "Call to Adventure",
+            "predicate": [
+              {
+                "not": "capability:call-to-adventure"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.JNf8suPf2nzG4rmo",
+            "label": "Frisk",
+            "predicate": [
+              {
+                "not": "capability:frisk"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.cYmfaYp6eN94F9CF",
+            "label": "Handyman",
+            "predicate": [
+              {
+                "not": "capability:handyman"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.FnEb80T4dtIfCTJT",
+            "label": "Hat Trick",
+            "predicate": [
+              {
+                "not": "capability:hat-trick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.eh4cGM2DpLFprazD",
+            "label": "Movement Mastery",
+            "predicate": [
+              {
+                "not": "capability:movement-mastery"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.l35R0FpQysFZ072H",
+            "label": "Sole Power",
+            "predicate": [
+              {
+                "not": "capability:sole-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.1GG6KVr3GmMUexIP",
+            "label": "Wayfarer",
+            "predicate": [
+              {
+                "not": "capability:wayfarer"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.XwnymStQhTW5Xu9k",
+            "label": "Wear it Better",
+            "predicate": [
+              {
+                "not": "capability:wear-it-better"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.herosJourney4-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "label": "Hero's Journey Rank 4",
+        "prompt": "Choose two Backpacker Talents.",
+        "flag": "herosJourney4-2",
+        "rollOption": "heros-journey",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.rgZARySYBFTnoMNZ",
+            "label": "Call to Adventure",
+            "predicate": [
+              {
+                "not": "capability:call-to-adventure"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.JNf8suPf2nzG4rmo",
+            "label": "Frisk",
+            "predicate": [
+              {
+                "not": "capability:frisk"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.cYmfaYp6eN94F9CF",
+            "label": "Handyman",
+            "predicate": [
+              {
+                "not": "capability:handyman"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.FnEb80T4dtIfCTJT",
+            "label": "Hat Trick",
+            "predicate": [
+              {
+                "not": "capability:hat-trick"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.eh4cGM2DpLFprazD",
+            "label": "Movement Mastery",
+            "predicate": [
+              {
+                "not": "capability:movement-mastery"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.l35R0FpQysFZ072H",
+            "label": "Sole Power",
+            "predicate": [
+              {
+                "not": "capability:sole-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.1GG6KVr3GmMUexIP",
+            "label": "Wayfarer",
+            "predicate": [
+              {
+                "not": "capability:wayfarer"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.XwnymStQhTW5Xu9k",
+            "label": "Wear it Better",
+            "predicate": [
+              {
+                "not": "capability:wear-it-better"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.herosJourney4-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "heros-journey-rank-4",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.041Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 4",
+      "+Speed"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Backpacker",
+      "Expert Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Backpacker",
+    "automation": [],
+    "name": "Hero's Journey Rank 4",
+    "useCount": 0
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Backpacker, Expert Survival",
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210784544,
+    "modifiedTime": 1797210811265,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

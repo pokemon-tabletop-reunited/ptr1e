@@ -1,0 +1,92 @@
+{
+  "folder": "b1UhavwkzmtNgiIb",
+  "name": "Climate Controller",
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/pokeedge_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Choose a Weather Move the target knows. That Move no longer counts takes up a Move Slot for the user. Once a day, when the user uses the selected Weather Move, the Move instead sets the Tier 2 variant of its associated Weather. This Edge may be taken multiple times, each time selecting a different Weather Move.\n\n<strong>Your Weather Moves:</strong> @ItemSearch[itemtype=move keyword=Weather]",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "climate-controller-wp",
+    "contentSet": "weather-playtest",
+    "replacesSlug": "climate-controller",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather",
+      "Playtest"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 1,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Level 30",
+      "User knows a Weather Move"
+    ],
+    "cost": 0,
+    "tutorSlotCost": 0
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "Checks for the user's Moves with the Weather keyword. System doesn't currently check or enforce Move Slots.",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1707854272746,
+    "modifiedTime": 1797210805253,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "WSLHrYZ7LlyHhHHu",
+  "sort": 0
+}

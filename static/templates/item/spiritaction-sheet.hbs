@@ -2,9 +2,9 @@
 <form class="item-sheet {{cssClass}}" autocomplete="off">
     <header class="sheet-header sheet-tabs" data-group="primary" style="background: #AED3A2;">
         <nav class="tabs" data-group="primary">
-            <a class="item tooltip ball-themes nest" title="Overview" data-tab="overview"><i class="fas fa-house"></i></a>
-            <a class="item tooltip ball-themes nest" title="Details" data-tab="details"><i class="fas fa-gear"></i></a>
-            <a class="item tooltip ball-themes nest" title="Rules" data-tab="rules"><i class="fas fa-toolbox"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Overview" data-tab="overview"><i class="fas fa-house"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Details" data-tab="details"><i class="fas fa-gear"></i></a>
+            <a class="item tooltip ball-themes ball-theme-nest" title="Rules" data-tab="rules"><i class="fas fa-toolbox"></i></a>
         </nav>
     </header>
 
@@ -20,6 +20,7 @@
             />
         </header>
         <div class="tab overview h-100" data-group="primary" data-tab="overview">
+            {{> systems/ptu/static/templates/partials/dev-automation.hbs}}
             <div class="move-row p-2">
                 <div class="move-column">
                     <div class="avatar ml-3 mr-4 mt-2 mb-2">
@@ -40,6 +41,32 @@
                     <div class="move-info-row">
                         <div class="move-info-col">
                             <div class="move-other-info mt-2">
+                                <span style="flex: 0 0 100%;">
+                                    {{#if ppVariant}}
+                                        PP COST 
+                                        <input
+                                            class="ml-2"
+                                            name=""
+                                            type="text"
+                                            value="{{effectivePpCost}}"
+                                            placeholder="{{effectivePpCost}}"
+                                            disabled
+                                        />
+                                    {{else}}
+                                        FREQ 
+                                        <input
+                                            class="ml-2"
+                                            name=""
+                                            type="text"
+                                            value="{{combinedFrequency item}}"
+                                            placeholder=""
+                                            disabled
+                                        />
+                                    {{/if}}
+                                    {{#if eotCooldown}}
+                                    <button type="button" data-action="resetEOT" class="ml-1" data-tooltip="ITEM.ResetEOT"><i class="fas fa-undo"></i></button>
+                                    {{/if}}
+                                </span>
                                 <span style="flex: 0 0 100%;">
                                     TRIGGER 
                                     <input
@@ -80,6 +107,7 @@
             </div>
         </div>
         <div class="tab details h-100" data-group="primary" data-tab="details">
+            {{> systems/ptu/static/templates/partials/item-frequency-partial.hbs hasAP=false}}
             <div class="item-row">
                 <label for="system.trigger">{{localize "ITEM.Trigger"}}</label>
                 <input class="ml-1 mr-1" name="system.trigger" type="text" value="{{item.system.trigger}}" placeholder="{{localize "ITEM.Trigger"}}"/>

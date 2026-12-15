@@ -1,0 +1,233 @@
+{
+  "name": "From the Sidelines Rank 1",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: At each rank, choose two moves from the following list.\n@UUID[Compendium.ptu.moves.Item.OGcEIK4DjhajZg4s]{Assist}, @UUID[Compendium.ptu.moves.Item.SOLt8IpPbPOZVZCq]{Brace}, @UUID[Compendium.ptu.moves.Item.nqcLxXATvTYyFTCs]{Heal Pulse}, @UUID[Compendium.ptu.moves.Item.LdT7bwzKhtuBpR4Z]{Beguile}, @UUID[Compendium.ptu.moves.Item.6CxHDY1wKBeVb26e]{Defensive Charm}, @UUID[Compendium.ptu.moves.Item.tN8mJsaydjHVwmg7]{Dispel}, @UUID[Compendium.ptu.moves.Item.fYCIYwP3rgO9UDcX]{Offensive Charm}, @UUID[Compendium.ptu.moves.Item.cnaybNPcq7GJeIv4]{Speed Charm}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "rank1move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.OGcEIK4DjhajZg4s",
+            "label": "Assist",
+            "predicate": {
+              "not": "move:assist"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.SOLt8IpPbPOZVZCq",
+            "label": "Brace",
+            "predicate": {
+              "not": "move:brace"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nqcLxXATvTYyFTCs",
+            "label": "Heal Pulse",
+            "predicate": {
+              "not": "move:heal-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.LdT7bwzKhtuBpR4Z",
+            "label": "Beguile",
+            "predicate": {
+              "not": "move:beguile"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.6CxHDY1wKBeVb26e",
+            "label": "Defensive Charm",
+            "predicate": {
+              "not": "move:defensive-charm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tN8mJsaydjHVwmg7",
+            "label": "Dispel",
+            "predicate": {
+              "not": "move:dispel"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fYCIYwP3rgO9UDcX",
+            "label": "Offensive Charm",
+            "predicate": {
+              "not": "move:offensive-charm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cnaybNPcq7GJeIv4",
+            "label": "Speed Charm",
+            "predicate": {
+              "not": "move:speed-charm"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.rank1move1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "rank1move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.OGcEIK4DjhajZg4s",
+            "label": "Assist",
+            "predicate": {
+              "not": "move:assist"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.SOLt8IpPbPOZVZCq",
+            "label": "Brace",
+            "predicate": {
+              "not": "move:brace"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nqcLxXATvTYyFTCs",
+            "label": "Heal Pulse",
+            "predicate": {
+              "not": "move:heal-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.LdT7bwzKhtuBpR4Z",
+            "label": "Beguile",
+            "predicate": {
+              "not": "move:beguile"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.6CxHDY1wKBeVb26e",
+            "label": "Defensive Charm",
+            "predicate": {
+              "not": "move:defensive-charm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tN8mJsaydjHVwmg7",
+            "label": "Dispel",
+            "predicate": {
+              "not": "move:dispel"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fYCIYwP3rgO9UDcX",
+            "label": "Offensive Charm",
+            "predicate": {
+              "not": "move:offensive-charm"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cnaybNPcq7GJeIv4",
+            "label": "Speed Charm",
+            "predicate": {
+              "not": "move:speed-charm"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.rank1move2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "from-the-sidelines-rank-1-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "from-the-sidelines-rank-1",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.067Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Cheerleader"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Cheerleader",
+    "name": "From the Sidelines [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "gFSt4QEIkRBOMEOK",
+  "_id": "Cy6Dq76YJj484yRz",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210810344,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

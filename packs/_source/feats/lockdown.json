@@ -1,0 +1,95 @@
+{
+  "name": "Lockdown",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: Your Pokémon’s Damaging Electric Attack would inflict @UUID[Compendium.ptu.effects.Item.bzZaLfYxVyKbJOCo]{Paralysis} on an already Paralyzed foe\nEffect: For 1 full round, that foe is instead @UUID[Compendium.ptu.effects.Item.OzGm9ZwyLd8yEhCK]{Stuck} and may only use At-Will Frequency Moves.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "lockdown",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.131Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace (Electric)"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Electric)",
+    "name": "Lockdown",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Type Ace, Electric as Chosen Type",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078844,
+    "modifiedTime": 1797210809417,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 10600000,
+  "_id": "9dIVZF4kxwEiKaoI",
+  "folder": null
+}

@@ -1,0 +1,281 @@
+{
+  "name": "Earth Shaker",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Pick three of @UUID[Compendium.ptu.moves.Item.J2l5Cmp9LEW7Jvgu]{Bulldoze}, @UUID[Compendium.ptu.moves.Item.qBTkrmyYzB0z6MVB]{Mud Shot}, @UUID[Compendium.ptu.moves.Item.rDlHKWGG9k3AxIlP]{Mud-Slap}, @UUID[Compendium.ptu.moves.Item.GorxsfqD0s09olBW]{Mud Sport}, or @UUID[Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx]{Sand Attack}. You learn the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.J2l5Cmp9LEW7Jvgu",
+            "label": "Bulldoze",
+            "predicate": [
+              {
+                "not": "move:bulldoze"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qBTkrmyYzB0z6MVB",
+            "label": "Mud Shot",
+            "predicate": [
+              {
+                "not": "move:mud-shot"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rDlHKWGG9k3AxIlP",
+            "label": "Mud-Slap",
+            "predicate": [
+              {
+                "not": "move:mud-slap"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GorxsfqD0s09olBW",
+            "label": "Mud Sport",
+            "predicate": [
+              {
+                "not": "move:mud-sport"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx",
+            "label": "Sand Attack",
+            "predicate": [
+              {
+                "not": "move:sand-attack"
+              }
+            ]
+          }
+        ],
+        "flag": "shaker1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shaker1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.J2l5Cmp9LEW7Jvgu",
+            "label": "Bulldoze",
+            "predicate": [
+              {
+                "not": "move:bulldoze"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qBTkrmyYzB0z6MVB",
+            "label": "Mud Shot",
+            "predicate": [
+              {
+                "not": "move:mud-shot"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rDlHKWGG9k3AxIlP",
+            "label": "Mud-Slap",
+            "predicate": [
+              {
+                "not": "move:mud-slap"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GorxsfqD0s09olBW",
+            "label": "Mud Sport",
+            "predicate": [
+              {
+                "not": "move:mud-sport"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx",
+            "label": "Sand Attack",
+            "predicate": [
+              {
+                "not": "move:sand-attack"
+              }
+            ]
+          }
+        ],
+        "flag": "shaker2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shaker2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.J2l5Cmp9LEW7Jvgu",
+            "label": "Bulldoze",
+            "predicate": [
+              {
+                "not": "move:bulldoze"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qBTkrmyYzB0z6MVB",
+            "label": "Mud Shot",
+            "predicate": [
+              {
+                "not": "move:mud-shot"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rDlHKWGG9k3AxIlP",
+            "label": "Mud-Slap",
+            "predicate": [
+              {
+                "not": "move:mud-slap"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GorxsfqD0s09olBW",
+            "label": "Mud Sport",
+            "predicate": [
+              {
+                "not": "move:mud-sport"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IU5XxUVfxPggP6Rx",
+            "label": "Sand Attack",
+            "predicate": [
+              {
+                "not": "move:sand-attack"
+              }
+            ]
+          }
+        ],
+        "flag": "shaker3",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.shaker3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "earth-shaker-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "earth-shaker",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.542Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Defense",
+      "Type Linked (Ground)",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Ground)",
+      "Novice Intuition or Novice Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Earth Shaker",
+    "name": "Earth Shaker [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "d3NxFgIfiV3ERXZj",
+  "_id": "VhRc8TSpwKXUE5g2",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813657,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

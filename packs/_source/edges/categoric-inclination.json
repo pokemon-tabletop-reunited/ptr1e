@@ -1,0 +1,362 @@
+{
+  "name": "Categoric Inclination",
+  "system": {
+    "origin": "",
+    "effect": "Choose Body, Mind, or Spirit. You gain a +1 Bonus to all Skill Checks of that Category.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "body",
+            "label": "Body",
+            "predicate": [
+              {
+                "not": "edge:categoric-inclination-body"
+              }
+            ]
+          },
+          {
+            "value": "mind",
+            "label": "Mind",
+            "predicate": [
+              {
+                "not": "edge:categoric-inclination-mind"
+              }
+            ]
+          },
+          {
+            "value": "spirit",
+            "label": "Spirit",
+            "predicate": [
+              {
+                "not": "edge:categoric-inclination-spirit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "body",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.acrobatics.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "body",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.athletics.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "spirit",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.charm.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "body",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.combat.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "spirit",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.command.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.generalEd.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.medicineEd.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.occultEd.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.pokemonEd.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.techEd.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "spirit",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.focus.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.guile.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "body",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.intimidate.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "spirit",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.intuition.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "mind",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.perception.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "body",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.stealth.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "body",
+            "{item|flags.ptu.rulesSelections.categoricInclination}"
+          ]
+        },
+        "path": "system.skills.survival.modifier.mod",
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "categoric-inclination",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.308Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "-"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "name": "Categoric Inclination",
+    "useCount": 0
+  },
+  "type": "edge",
+  "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "-",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683367953764,
+    "modifiedTime": 1797210805258,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "_id": "REYVuT7qPBMVbwMo",
+  "folder": null
+}

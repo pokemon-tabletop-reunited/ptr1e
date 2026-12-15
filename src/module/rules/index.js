@@ -1,5 +1,6 @@
 import { RuleElementPTU } from "./rule-element/base.js";
 import { AELikeRuleElement } from "./rule-element/ae-like.js";
+import { InstantChangeRuleElement } from "./rule-element/instant-change.js";
 import { GrantItemRuleElement } from "./rule-element/grant-item/rule-element.js";
 import { RollOptionRuleElement } from "./rule-element/roll-option.js";
 import { ChoiceSetRuleElement } from "./rule-element/choice-set/rule-element.js";
@@ -14,6 +15,9 @@ import { EffectivenessRuleElement } from "./rule-element/effectiveness.js";
 import { EphemeralEffectRuleElement } from "./rule-element/ephemeral-effect.js";
 import { ActionPointsRuleElement } from "./rule-element/ap.js";
 import { ApplyEffectRuleElement } from "./rule-element/apply-effect.js";
+import { ReminderRuleElement } from "./rule-element/reminder.js";
+import { HealOnDamageDealtRuleElement } from "./rule-element/heal-on-damage-dealt.js";
+import { MassApplyEffectRuleElement } from "./rule-element/mass-apply-effect.js";
 
 class RuleElements {
     static builtin = {
@@ -32,12 +36,38 @@ class RuleElements {
         "EphemeralEffect": EphemeralEffectRuleElement,
         "ActionPoint": ActionPointsRuleElement,
         "ApplyEffect": ApplyEffectRuleElement,
+        "Reminder": ReminderRuleElement,
+        "HealOnDamageDealt": HealOnDamageDealtRuleElement,
+        "InstantChange": InstantChangeRuleElement,
+        "MassApplyEffect": MassApplyEffectRuleElement,
     }
 
     static custom = {}
 
     static get all() {
-        return {...this.builtin, ...this.custom};
+        return {...RuleElements.builtin, ...RuleElements.custom};
+    }
+    
+    static getRuleElementDocument(key) {
+        return RuleElements.custom[key] ?? RuleElements.builtin[key];
+    }
+
+    static fromSource(source, item, options = {}) {
+        source = foundry.utils.deepClone(source);
+        const RuleElementDocument = RuleElements.getRuleElementDocument(source.key);
+        if (!RuleElementDocument) {
+            console.warn(`PTU | RuleElements | Unrecognized rule element: ${source.key} on item ${item.name} (${item.uuid})`);
+            return null;
+        }
+
+        try {
+            return new RuleElementDocument(source, item, options);
+        } catch (error) {
+            if (!options.suppressWarnings) {
+                console.warn(`PTU | RuleElements | Error creating rule element: ${source.key} on item ${item.name} (${item.uuid})`, error);
+            }
+            return null;
+        }
     }
 
     static fromOwnedItem(item, options = {}) {
@@ -48,27 +78,11 @@ class RuleElements {
                 console.error(`PTU | RuleElements | Invalid rule key: ${source.key} on item ${item.name} (${item.uuid})`);
                 continue;
             }
-            const RuleElementDocument = this.custom[source.key] ?? this.builtin[source.key];
-            if(RuleElementDocument) {
-                const rule = (() => {
-                    try {
-                        return new RuleElementDocument(source, item, {...(options ?? {}), sourceIndex});
-                    }
-                    catch(error) {
-                        if(!options.suppressWarnings) {
-                            console.warn(`PTU | RuleElements | Error creating rule element: ${source.key} on item ${item.name} (${item.uuid})`, error);
-                        }
-                        return null;
-                    }
-                })();
-                if(rule) rules.push(rule);
-            }
-            else {
-                console.warn(`PTU | RuleElements | Unrecognized rule element: ${source.key} on item ${item.name} (${item.uuid})`);
-            }
+            const rule = RuleElements.fromSource(source, item, {...(options ?? {}), sourceIndex});
+            if(rule) rules.push(rule);
         }
         return rules;
     }
 }
 
-export { RuleElements, RuleElementPTU }
+export { RuleElements, RuleElementPTU, MassApplyEffectRuleElement }

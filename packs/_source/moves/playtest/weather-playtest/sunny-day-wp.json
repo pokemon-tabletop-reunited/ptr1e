@@ -1,0 +1,117 @@
+{
+  "name": "Sunny Day",
+  "type": "move",
+  "img": "systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "folder": "9RUwT68fcksatpSD",
+  "system": {
+    "origin": "",
+    "effect": "The weather becomes @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.ETqz0t2fRNU5t0Ty] for 5 rounds.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.8WiOH4IOYo2geGWJ",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "all"
+      }
+    ],
+    "enabled": true,
+    "slug": "sunny-day-wp",
+    "contentSet": "weather-playtest",
+    "replacesSlug": "sunny-day",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.346Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.8WiOH4IOYo2geGWJ",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather",
+      "Playtest",
+      "Weather Creation"
+    ],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "Scene",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Fire",
+    "category": "Status",
+    "damageBase": "--",
+    "ac": "--",
+    "range": "Field",
+    "contestType": "Beauty - Sabotage",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1707854135403,
+    "modifiedTime": 1797214167497,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "q5LVpuZBDxntzB4D"
+}

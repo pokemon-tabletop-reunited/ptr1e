@@ -1,0 +1,362 @@
+{
+  "folder": "VZSMHMJcCWCVyQIC",
+  "name": "Athletic Moves Rank 3",
+  "type": "feat",
+  "_id": "CfGdDQef0E7ctOpT",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You learn two Athlete Moves marked with the Rank of this Feature you are taking or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.nzd3auiq1JwJFmCb]{Bind}, @UUID[Compendium.ptu.moves.Item.PvmLk3AU04nOjH4x]{Block}, @UUID[Compendium.ptu.moves.Item.B6mHk3zIO3QaXnIQ]{Slam}, @UUID[Compendium.ptu.moves.Item.v7BArKd17sdkD59s]{Strength}\nRank 2: @UUID[Compendium.ptu.moves.Item.DzD1pun72sIQFQle]{Body Slam}, @UUID[Compendium.ptu.moves.Item.rmDcfFfrdq5PgwF9]{Take Down}, @UUID[Compendium.ptu.moves.Item.d4ZmIYX6ghY0hw7p]{Extreme Speed}\nRank 3: @UUID[Compendium.ptu.moves.Item.P6WwfKrGPuSohaOH]{Mega Kick}, @UUID[Compendium.ptu.moves.Item.QhQ2vUo3KMKo4Xou]{Facade}, @UUID[Compendium.ptu.moves.Item.P0VBbEO76A1KyQIM]{Retaliate}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "athleticMovesRank3Feat1",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "Bind",
+            "value": "Compendium.ptu.moves.Item.nzd3auiq1JwJFmCb",
+            "predicate": {
+              "not": "move:bind"
+            }
+          },
+          {
+            "label": "Block",
+            "value": "Compendium.ptu.moves.Item.PvmLk3AU04nOjH4x",
+            "predicate": {
+              "not": "move:block"
+            }
+          },
+          {
+            "label": "Slam",
+            "value": "Compendium.ptu.moves.Item.B6mHk3zIO3QaXnIQ",
+            "predicate": {
+              "not": "move:slam"
+            }
+          },
+          {
+            "label": "Strength",
+            "value": "Compendium.ptu.moves.Item.v7BArKd17sdkD59s",
+            "predicate": {
+              "not": "move:strength"
+            }
+          },
+          {
+            "label": "Body Slam",
+            "value": "Compendium.ptu.moves.Item.DzD1pun72sIQFQle",
+            "predicate": {
+              "not": "move:body-slam"
+            }
+          },
+          {
+            "label": "Take Down",
+            "value": "Compendium.ptu.moves.Item.rmDcfFfrdq5PgwF9",
+            "predicate": {
+              "not": "move:take-down"
+            }
+          },
+          {
+            "label": "Extreme Speed",
+            "value": "Compendium.ptu.moves.Item.d4ZmIYX6ghY0hw7p",
+            "predicate": {
+              "not": "move:extreme-speed"
+            }
+          },
+          {
+            "label": "Mega Kick",
+            "value": "Compendium.ptu.moves.Item.P6WwfKrGPuSohaOH",
+            "predicate": {
+              "not": "move:mega-kick"
+            }
+          },
+          {
+            "label": "Facade",
+            "value": "Compendium.ptu.moves.Item.QhQ2vUo3KMKo4Xou",
+            "predicate": {
+              "not": "move:facade"
+            }
+          },
+          {
+            "label": "Retaliate",
+            "value": "Compendium.ptu.moves.Item.P0VBbEO76A1KyQIM",
+            "predicate": {
+              "not": "move:retaliate"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "athleticMovesRank3Feat2",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "Bind",
+            "value": "Compendium.ptu.moves.Item.nzd3auiq1JwJFmCb",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.nzd3auiq1JwJFmCb"
+                  ]
+                }
+              },
+              {
+                "not": "move:bind"
+              }
+            ]
+          },
+          {
+            "label": "Block",
+            "value": "Compendium.ptu.moves.Item.PvmLk3AU04nOjH4x",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.PvmLk3AU04nOjH4x"
+                  ]
+                }
+              },
+              {
+                "not": "move:block"
+              }
+            ]
+          },
+          {
+            "label": "Slam",
+            "value": "Compendium.ptu.moves.Item.B6mHk3zIO3QaXnIQ",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.B6mHk3zIO3QaXnIQ"
+                  ]
+                }
+              },
+              {
+                "not": "move:slam"
+              }
+            ]
+          },
+          {
+            "label": "Strength",
+            "value": "Compendium.ptu.moves.Item.v7BArKd17sdkD59s",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.v7BArKd17sdkD59s"
+                  ]
+                }
+              },
+              {
+                "not": "move:strength"
+              }
+            ]
+          },
+          {
+            "label": "Body Slam",
+            "value": "Compendium.ptu.moves.Item.DzD1pun72sIQFQle",
+            "predicate": [
+              {
+                "not": "move:body-slam"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.DzD1pun72sIQFQle"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "Take Down",
+            "value": "Compendium.ptu.moves.Item.rmDcfFfrdq5PgwF9",
+            "predicate": [
+              {
+                "not": "move:take-down"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.rmDcfFfrdq5PgwF9"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "Extreme Speed",
+            "value": "Compendium.ptu.moves.Item.d4ZmIYX6ghY0hw7p",
+            "predicate": [
+              {
+                "not": "move:extreme-speed"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.d4ZmIYX6ghY0hw7p"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "Mega Kick",
+            "value": "Compendium.ptu.moves.Item.P6WwfKrGPuSohaOH",
+            "predicate": [
+              {
+                "not": "move:mega-kick"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.P6WwfKrGPuSohaOH"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "Facade",
+            "value": "Compendium.ptu.moves.Item.QhQ2vUo3KMKo4Xou",
+            "predicate": [
+              {
+                "not": "move:facade"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.QhQ2vUo3KMKo4Xou"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "Retaliate",
+            "value": "Compendium.ptu.moves.Item.P0VBbEO76A1KyQIM",
+            "predicate": [
+              {
+                "not": "move:retaliate"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat1}",
+                    "Compendium.ptu.moves.Item.P0VBbEO76A1KyQIM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.athleticMovesRank3Feat2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "athletic-moves-rank-3-cr",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.067Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Athlete",
+      "Master Athletics",
+      "Athletic Moves Rank 2"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Athlete ",
+    "name": "Athletic Moves [CR]Rank 1 [CR]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210783655,
+    "modifiedTime": 1797210810344,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

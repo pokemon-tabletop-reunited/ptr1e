@@ -1,0 +1,106 @@
+{
+  "name": "Trapper",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "<blockquote>This Feat has been replaced with @UUID[Compendium.ptu.feats.Item.gcaBHgzPnfVGzpEO]</blockquote>\nEffect: You create a consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at least one other space of the Hazard. These Hazards cause foes that run into them to become @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} until the end of their next turn and have an additional effect based on the terrain in which the item was made. When foes run into these Hazards, they are destroyed after their effects resolve. You may create and hold a number of these items equal to half your Survival Rank. If you create any more, one of the older items loses all effect.\n- Dust Trap – Grassland or Desert: A foe that runs into this Hazard is @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} until the end of their next turn.\n- Tangle Trap – Forest or Wetlands: A foe that runs into this Hazard is must immediately stop Shifting, and they are @UUID[Compendium.ptu.effects.Item.OzGm9ZwyLd8yEhCK]{Stuck} instead of Slowed until the end of their next turn.\n- Slick Trap – Ocean or Tundra: A foe that runs into this Hazard becomes @UUID[Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI]{Vulnerable} until the end of their next Turn.\n- Abrasion Trap – Mountain, Cave, or Urban: A foe that runs into this Hazard lowers their Defense and Special Defense by 1 Combat Stage.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "trapper-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "trapper",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.621Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 2,
+      "custom": "Daily x2 – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Survivalist",
+      "Adept Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Survivalist",
+    "name": "Trapper [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "jwSUGJETAKuub2Ws",
+  "_id": "F1yu54RHaeG0VPrr",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210810776,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

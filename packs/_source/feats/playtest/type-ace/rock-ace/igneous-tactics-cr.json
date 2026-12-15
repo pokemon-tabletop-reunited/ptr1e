@@ -1,0 +1,101 @@
+{
+  "folder": "F8TUNvOCEnUFlpxZ",
+  "name": "Igneous Tactics",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: Your Rock-Type Pokémon may activate Igneous Tactics as a Standard Action. They freely Shift as though Flying for a number of meters up to your Combat or Survival Rank, either moving to an empty square or colliding with another creature. On collision, the user makes a \"Melee, 1 Target\" Physical attack with an AC of 2, causing the creature to to lose HP equal to the level of Igneous Tactics' user, and become Grounded for 3 Rounds. Unlike similar set damage effects, this collision attack benefits from @UUID[Compendium.ptu.feats.Item.4AkHVOKgUWep26AT]{Bigger and Boulder} and @UUID[Compendium.ptu.feats.Item.eTjOwFWUyiZo2NRS]{Heavy as Schist}, as well as any other effects that affect \"Melee, 1 Target\" and Physical attacks. Neither your Pokémon nor any others collided with suffer fall damage after resolving Igneous Tactics.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "igneous-tactics-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "igneous-tactics",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.130Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Bedrock Foundation",
+      "Master Combat or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Type Ace (Rock)"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "WW - Make a Igneous Tactics Move?",
+      "used": null
+    }
+  },
+  "_id": "8Bhy9tIih0mfmGVL",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710767188045,
+    "modifiedTime": 1797210809416,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.2.2"
+    }
+  }
+}

@@ -5,7 +5,7 @@ class RollOptionRuleElement extends RuleElementPTU {
     constructor(source, item, options = {}) {
         const sourceValue = source.value;
 
-        super({ priority: CONST.ACTIVE_EFFECT_MODES.OVERRIDE * 10, ...source }, item, options);
+        super({ priority: CONST.ACTIVE_EFFECT_CHANGE_TYPES.override * 10, ...source }, item, options);
 
         this.value = typeof sourceValue === "string" ? sourceValue : !!(sourceValue?.value ?? true);
 
@@ -34,6 +34,11 @@ class RollOptionRuleElement extends RuleElementPTU {
             removeAfterRoll: new fields.BooleanField({ required: false, nullable: false, default: false }),
             value: new ResolvableValueField({ required: false, nullable: false, initial: undefined })
         };
+    }
+
+    /** @override */
+    static async description(source) {
+        return (source?.option ?? "");
     }
 
     #resolveOption() {

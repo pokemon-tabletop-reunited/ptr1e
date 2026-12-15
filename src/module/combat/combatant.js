@@ -1,4 +1,5 @@
 import { PTUCondition } from "../item/index.js";
+import { extractApplyEffects, extractReminders } from "../rules/helpers.js";
 
 class PTUCombatant extends Combatant {
     get encounter() {
@@ -109,6 +110,8 @@ class PTUCombatant extends Combatant {
         if (paralyzed) await PTUCondition.HandleParalyzed(actor, paralyzed);
         const hyperMode = actor.conditions.active.find(c => c.slug == "hyper-mode");
         if (hyperMode) await PTUCondition.HandleHyperMode(actor, hyperMode);
+        const seeded = actor.conditions.active.find(c => c.slug == "seeded");
+        if (seeded) await PTUCondition.HandleSeeded(actor, seeded);
 
         if (this.isBoss) {
             await this.bossTurns.mainTurn.update({ "flags.ptu.roundOfLastTurn": encounter.round });
@@ -119,6 +122,40 @@ class PTUCombatant extends Combatant {
 
         if (Object.keys(actorUpdates).length) {
             await actor.update(actorUpdates);
+        }
+
+        // Dispatch turn-start domain for Reminder and ApplyEffect rule elements.
+        const startOptions = actor.getRollOptions();
+        const startReminders = (await extractReminders({
+            affects: "origin", origin: actor, target: actor, item: null,
+            domains: ["turn-start"], options: startOptions, roll: null,
+        })).filter(Boolean);
+        const seenStartIds = new Set();
+        const seenStartTemplates = new Set();
+        for (const { template, content, speaker, whisper, flags } of startReminders) {
+            const reminderId = flags?.ptu?.reminder?.id;
+            if (reminderId && seenStartIds.has(reminderId)) continue;
+            if (template && seenStartTemplates.has(template)) continue;
+            if (reminderId) seenStartIds.add(reminderId);
+            if (template) seenStartTemplates.add(template);
+            await ChatMessage.create({ content, speaker, whisper, flags });
+        }
+
+        const startEffects = await extractApplyEffects({
+            affects: "origin", origin: actor, target: actor, item: null,
+            domains: ["turn-start"], options: startOptions, roll: 0,
+        });
+        const dedupedStart = Object.values(
+            startEffects.reduce((acc, e) => {
+                if (!e) return acc;
+                const key = e?.system?.slug ?? e?.flags?.core?.sourceId ?? e?.name;
+                if (key && !acc[key]) acc[key] = e;
+                return acc;
+            }, {})
+        );
+        if (dedupedStart.length) {
+            await actor.createEmbeddedDocuments("Item", dedupedStart, { render: false });
+            actor.sheet?.render?.();
         }
 
         Hooks.callAll("ptu.startTurn", this, encounter, game.user.id);
@@ -134,6 +171,54 @@ class PTUCombatant extends Combatant {
             for (const condition of activeConditions) {
                 await condition.onTurnEnd?.({ token: this.token });
             }
+        }
+
+        // do end-of-turn item cooldowns
+        for (const item of actor.items) {
+            if (item.type === "condition") continue;
+            await item.onTurnEnd?.();
+        }
+
+        const actorUpdates = {};
+        for (const rule of actor.rules) {
+            await rule.onTurnEnd?.(actorUpdates);
+        }
+        if (Object.keys(actorUpdates).length) {
+            await actor.update(actorUpdates);
+        }
+
+        // Dispatch turn-end domain for Reminder and ApplyEffect rule elements.
+        const endOptions = actor.getRollOptions();
+        const endReminders = (await extractReminders({
+            affects: "origin", origin: actor, target: actor, item: null,
+            domains: ["turn-end"], options: endOptions, roll: null,
+        })).filter(Boolean);
+        const seenEndIds = new Set();
+        const seenEndTemplates = new Set();
+        for (const { template, content, speaker, whisper, flags } of endReminders) {
+            const reminderId = flags?.ptu?.reminder?.id;
+            if (reminderId && seenEndIds.has(reminderId)) continue;
+            if (template && seenEndTemplates.has(template)) continue;
+            if (reminderId) seenEndIds.add(reminderId);
+            if (template) seenEndTemplates.add(template);
+            await ChatMessage.create({ content, speaker, whisper, flags });
+        }
+
+        const endEffects = await extractApplyEffects({
+            affects: "origin", origin: actor, target: actor, item: null,
+            domains: ["turn-end"], options: endOptions, roll: 0,
+        });
+        const dedupedEnd = Object.values(
+            endEffects.reduce((acc, e) => {
+                if (!e) return acc;
+                const key = e?.system?.slug ?? e?.flags?.core?.sourceId ?? e?.name;
+                if (key && !acc[key]) acc[key] = e;
+                return acc;
+            }, {})
+        );
+        if (dedupedEnd.length) {
+            await actor.createEmbeddedDocuments("Item", dedupedEnd, { render: false });
+            actor.sheet?.render?.();
         }
 
         await this.update({ "flags.ptu.roundOfLastTurnEnd": round });

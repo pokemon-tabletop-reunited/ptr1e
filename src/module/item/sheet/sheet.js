@@ -1,6 +1,8 @@
 import { sluggify, sortStringRecord } from "../../../util/misc.js";
 import { RuleElements } from "../../rules/index.js";
 import { RULE_ELEMENT_FORMS, RuleElementForm } from "./rule-elements/index.js";
+import { GithubSyncManager } from "../../apps/github-sync/manager.js";
+import { processConditionalsHTML } from "../../../scripts/hooks/conditional-enricher.js";
 
 class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
     /** @override */
@@ -10,7 +12,8 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             width: 650,
             height: 510,
             tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "overview" }],
-            dragDrop: [{ dragSelector: null, dropSelector: null }]
+            dragDrop: [{ dragSelector: null, dropSelector: null }],
+            scrollY: [".tab.active", ".tab.active .rules-list"]
         });
     }
 
@@ -21,25 +24,28 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
 
     /** @override */
     get template() {
-        return `systems/ptu/static/templates/item/${this.object.type}-sheet.hbs`;
+        const type = this.object.type === "pokeball" ? "item" : this.object.type;
+        return `systems/ptu/static/templates/item/${type}-sheet.hbs`;
     }
 
     /** @override */
     async getData() {
         const data = super.getData();
         data.config = CONFIG.PTU.data;
+        data.isGM = game.user.isGM;
         
         data.editLocked = data.editable == false ? true : this.object.getFlag('ptu', 'editLocked') ?? false;
 
         this.object._updateIcon({update: true});
 
         data.referenceEffect = this.item.referenceEffect ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@UUID[${foundry.utils.duplicate(this.item.referenceEffect)}]`, {async: true}) : null;
-        data.itemEffect = this.item.system.effect ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(foundry.utils.duplicate(this.item.system.effect), {async: true}) : this.item.system.effect;
+        const fullEffect = this.item.fullEffectText;
+        data.itemEffect = fullEffect ? processConditionalsHTML(await foundry.applications.ux.TextEditor.implementation.enrichHTML(foundry.utils.duplicate(fullEffect), {async: true, relativeTo: this.item})) : fullEffect;
         data.itemCost = await (async () => {
             const cost = parseInt(this.item.system.cost);
             if(!cost) return this.item.system.cost || "-";
 
-            return foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Poke[${this.item.uuid} noname]`, {async: true})
+            return foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Poke[${this.item.uuid} noname]`, {async: true, relativeTo: this.item})
         })();
 
         const rules = this.item.toObject().system.rules ?? [];
@@ -79,11 +85,22 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             )
         }
 
-        if(this.item.flags.ptu?.showInTokenPanel === undefined) {
-            if(this.item.type === "item" && this.item.roll) data.item.flags.ptu.showInTokenPanel = true;
-            if (["move", "ability", "feat", "effect"].includes(this.item.type)) data.item.flags.ptu.showInTokenPanel = true;
-        }
-        
+        data.eotCooldown = Boolean(this.item.flags.ptu?.eot);
+        data.freqConst = CONFIG.PTU.data.frequencies[this.item.system.frequency?.type] ?? {};
+        data.ppVariant = game.settings.get("ptu", "variant.usePP");
+        data.effectivePpCost = this.item.effectivePpCost;
+
+        data.automationStatus = this.item.getFlag("ptu", "automationStatus") ?? "needs-automation";
+        data.devNote = this.item.getFlag("ptu", "devNote") ?? "";
+        data.automationStatusOptions = {
+            "needs-automation": "PTU.DevAutomation.Status.NeedsAutomation",
+            "completed": "PTU.DevAutomation.Status.Completed",
+            "requires-system-changes": "PTU.DevAutomation.Status.RequiresSystemChanges",
+            "no-automation-needed": "PTU.DevAutomation.Status.NoAutomationNeeded",
+            "delete": "PTU.DevAutomation.Status.Delete",
+        };
+        data.contentSets = CONFIG.PTU.contentSets;
+
         return data;
     }
 
@@ -99,7 +116,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
 
         if(data.type === "Item" && data.uuid) {
             const item = await fromUuid(data.uuid);
-            if(!["effect", "condition".includes(item.type)]) return;
+            if(!["effect", "condition"].includes(item.type)) return;
 
             this.object.update({"system.referenceEffect": item.uuid});
         }
@@ -115,6 +132,15 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
 			icon: "fas fa-comment",
 			onclick: () => this.object.sendToChat?.()
 		});
+
+        if (game.settings.get("ptu", "devMode") && GithubSyncManager.isCommittableItem(this.object)) {
+            buttons.unshift({
+                label: "Commit to GitHub",
+                class: "commit-to-github",
+                icon: "fa-solid fa-upload",
+                onclick: (event) => GithubSyncManager.commitItemToGithub(this.object, event.currentTarget),
+            });
+        }
 
         return buttons;
     }
@@ -160,6 +186,13 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             }
         }
 
+        html.find('button[data-action="resetEOT"]').click(async (event) => {
+            event.preventDefault();
+            if(this.item.flags?.ptu?.eot) {
+                await this.item.update({"flags.ptu.-=eot": null});
+            }
+        });
+
         html.find('a[data-clipboard]').click((event) => {
             const clipText = event.currentTarget.dataset.clipboard;
             if(clipText) {
@@ -176,12 +209,18 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             html.find("a[data-action='regenerate-slug']").click(() => {
                 if(this._submitting) return;
 
-                slugInput.value = sluggify(this.item.name);
+                const baseName = this.item.name.replace(/\s*\[[^\]]*\]\s*$/, "").trim();
+                const contentSet = this.item.system.contentSet;
+                const suffix = contentSet ? (CONFIG.PTU.contentSets?.[contentSet]?.suffix ?? "") : "";
+                slugInput.value = sluggify(baseName) + suffix;
                 const event = new Event("change");
                 slugInput.dispatchEvent(event);
             });
             if(!slugInput.value) {
-                slugInput.value = sluggify(this.item.name);
+                const baseName = this.item.name.replace(/\s*\[[^\]]*\]\s*$/, "").trim();
+                const contentSet = this.item.system.contentSet;
+                const suffix = contentSet ? (CONFIG.PTU.contentSets?.[contentSet]?.suffix ?? "") : "";
+                slugInput.value = sluggify(baseName) + suffix;
                 const event = new Event("change");
                 slugInput.dispatchEvent(event);
             }

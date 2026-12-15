@@ -365,4 +365,35 @@ function calculateEvasions(data, ptuFlags, actor_items) {
     return evasion;
 }
 
-export { calcBaseStats, calculateStatTotal, calculateOldStatTotal, calculatePTStatTotal, calculateEvasions }
+function calcLevelCap({ trainerLevel, friendship }={}) {
+    const formula = game.settings.get("ptu", "variant.controllabelLevelCapFormula");
+    const POKEMON_LEVEL_CAP = Math.max(...Object.keys(CONFIG.PTU.data.levelProgression)); // TODO: replace this with a game setting so people can do higher-level Pokemon
+    const trainerAdvancement = game.settings.get("ptu", "variant.trainerAdvancement");
+    const tlModifier = CONFIG.PTU.data.trainerProgressions[trainerAdvancement]?.tlModifier ?? 1;
+    trainerLevel ??= 1;
+
+    if (formula === "none") {
+        return POKEMON_LEVEL_CAP;
+    }
+    if (formula === "friendshipSpirit") {
+        friendship ??= 0;
+        return Math.ceil(
+            5 + 
+            (79/50) * trainerLevel + 
+            (4/3) * friendship * Math.pow(1 + (trainerLevel/34), 2)
+        );
+    }
+    if (formula === "simplifiedFriendship") {
+        const basePokemonLevelCap = Math.clamp(Math.floor(trainerLevel * tlModifier * 2 * POKEMON_LEVEL_CAP / 100), 1, POKEMON_LEVEL_CAP);
+        if (friendship === undefined) {
+            return basePokemonLevelCap;
+        }
+        const friendshipModifier = Math.floor(Math.clamp(friendship - 2, -2, 3) * 4);
+        return Math.clamp(basePokemonLevelCap + friendshipModifier, 1, POKEMON_LEVEL_CAP);
+    }
+
+    // direct trainer level fallback
+    return Math.clamp(Math.floor(trainerLevel * tlModifier * 2 * POKEMON_LEVEL_CAP / 100), 1, POKEMON_LEVEL_CAP);
+};
+
+export { calcBaseStats, calculateStatTotal, calculateOldStatTotal, calculatePTStatTotal, calculateEvasions, calcLevelCap }

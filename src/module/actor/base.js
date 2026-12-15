@@ -1,16 +1,10 @@
-import { sluggify } from "../../util/misc.js";
-import { Weather } from "../apps/weather.js";
 import { PTUCombatant } from "../combat/combatant.js";
 import { PTUCondition } from "../item/index.js";
 import { ChatMessagePTU } from "../message/base.js";
 import { extractEphemeralEffects, processPreUpdateActorHooks } from "../rules/helpers.js";
-import { PTUAttackCheck } from "../system/check/attack.js";
-import { PTUDiceCheck, eventToRollParams } from "../system/check/check.js";
-import { PTUDamageCheck } from "../system/check/damage.js";
+import { PTUDiceCheck, } from "../system/check/check.js";
 import { InitiativeRoll } from "../system/check/rolls/initiative-roll.js";
 import { PTUSkillCheck } from "../system/check/skill.js";
-import { PTUDamage } from "../system/damage/damage.js";
-import { PTUMoveDamage } from "../system/damage/move.js";
 import { ActorConditions } from "./conditions.js";
 import { IWRData, ImmunityData, ResistanceData, WeaknessData } from "./iwr.js";
 import { PTUModifier, StatisticModifier } from "./modifiers.js";
@@ -56,16 +50,38 @@ class PTUActor extends Actor {
     }
 
     get sizeClass() {
-        return "Medium;"
+        return "Medium"
     }
 
     get alliance() {
         return this.system.alliance;
     }
 
+    get trainer() {
+        return null;
+    }
+
     get isPrivate() {
         // TODO : make this a meta knowledge setting
         return !(this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER);
+    }
+
+    /**
+     * Returns true if the current user is the "proper" owner of this actor:
+     * - For characters: the user has this actor set as their selected character.
+     * - For pokemon: the user's selected character is this pokemon's trainer
+     *   (whether the pokemon is in the party or boxed).
+     */
+    get isProperOwner() {
+        if (this.type === "character") {
+            return game.user.character?.id === this.id;
+        }
+        if (this.type === "pokemon") {
+            const trainerId = this.flags?.ptu?.party?.trainer;
+            if (!trainerId) return false;
+            return game.user.character?.id === trainerId;
+        }
+        return false;
     }
 
     get types() {
@@ -89,11 +105,16 @@ class PTUActor extends Actor {
         return this.system.attacks;
     }
 
+    /** @returns {Map<string, PTUMove>} Synthetic (phantom) items shown on the sheet but not persisted. */
+    get phantomItems() {
+        return this._phantomItems;
+    }
+
     get iwr() {
         const iwr = this._iwr ?? this.prepareIwr();
 
         /** @type {IWRData[]} */
-        const effectiveness = this.synthetics.effectiveness.flatMap(d => d({ injectables: { acor: this }, test: this.getRollOptions(["all", "initiative"]) }) ?? []).reduce((acc, curr) => {
+        const effectiveness = this.synthetics.effectiveness.flatMap(d => d({ injectables: { actor: this }, test: this.getRollOptions(["all", "initiative"]) }) ?? []).reduce((acc, curr) => {
             acc.set(`${curr.type}:${curr.source}`, curr);
             return acc;
         }, new Map());
@@ -202,10 +223,7 @@ class PTUActor extends Actor {
         const activeUsers = game.users.filter((u) => u.active);
 
         // 1. The first active GM, sorted by ID
-        const firstGM = activeUsers
-            .filter((u) => u.isGM)
-            .sort((a, b) => (a.id > b.id ? 1 : -1))
-            .shift();
+        const firstGM = game.users.activeGM;
         if (firstGM) return firstGM;
 
         // 2. The user with this actor assigned
@@ -213,11 +231,236 @@ class PTUActor extends Actor {
         if (primaryPlayer) return primaryPlayer;
 
         // 3. Anyone who can update the actor
-        const firstUpdater = game.users
+        const firstUpdater = activeUsers
             .filter((u) => this.canUserModify(u, "update"))
             .sort((a, b) => (a.id > b.id ? 1 : -1))
             .shift();
         return firstUpdater ?? null;
+    }
+
+    _calculateLevel({ exp, milestones, dexExp, trainerAdvancementVariant, pokemonAdvancementVariant }={}) {
+        return 1 + milestones;
+    }
+
+    _calculateStatTotal({ level, levelModifier, actorStats, nature, twistedPower, hybridArmor, levelUpPoints, statPointModifier, statCalculation }={}) {
+        level ??= this.system.level.current;
+        levelModifier ??= 1;
+        actorStats ??= this.system.stats;
+        levelUpPoints ??= this.system.levelUpPoints ?? 0;
+        statPointModifier ??= this.system.modifiers.statPoints.total ?? 0;
+        nature ??= this.system.nature?.value;
+        twistedPower ??= this.rollOptions.all["self:ability:twisted-power"] ?? false;
+        hybridArmor ??= this.rollOptions.all["self:ability:hybrid-armor"] ?? false;
+        statCalculation ??= game.settings.get("ptu", "variant.statCalculation");
+        
+        const stats = foundry.utils.deepClone(actorStats);
+        const longShortStatDict = {
+            "HP": "hp",
+            "Attack": "atk",
+            "Defense": "def",
+            "Special Attack": "spatk",
+            "Special Defense": "spdef",
+            "Speed": "spd"
+        };
+        const isTrainer = this.type !== "pokemon";
+        let levelUpPointsSpend = 0;
+
+        const applyAbilities = () => {
+            // twisted power and hybrid armor adjustments
+            if (twistedPower) {
+                const atkTotal = foundry.utils.duplicate(stats.atk.total);
+                const spatkTotal = foundry.utils.duplicate(stats.spatk.total);
+
+                stats.atk.total += Math.floor(spatkTotal / 3);
+                stats.spatk.total += Math.floor(atkTotal / 3);
+            }
+            if (hybridArmor) {
+                const defTotal = foundry.utils.duplicate(stats.def.total);
+                const spdefTotal = foundry.utils.duplicate(stats.spdef.total);
+
+                stats.def.total += Math.floor(spdefTotal / 3);
+                stats.spdef.total += Math.floor(defTotal / 3);
+            }
+        }
+
+        // This is the new Simplified Rework stat calculation logic.
+        // Design Goals:
+        // - incentivise balanced stat distribution by providing bonuses for less spread-out stats
+        // - don't penalize uneven stat distribution
+        // - when allocating one point, that point should *always* have a positive impact on the stat it is added to
+        // - a stat distribution with one stat significantly higher than the next-highest should gain little-to-no benefit in that stat
+        // This is currently dark code
+        if (statCalculation === "simplified-rework") {
+            const statSpread = [];
+            for (const [key, stat] of Object.entries(stats)) {
+                stat.total = stat.value + stat.levelUp + (stat?.mod?.value ?? 0) + (stat?.mod?.mod ?? 0);
+                levelUpPointsSpend += stat.levelUp;
+                statSpread.push([key, stat.total]);
+            }
+
+            // add a bonus that improves based on how spread-out your stat points are
+            const sortedStatSpread = statSpread.sort((a, b) => b[1] - a[1]);
+            let bonusForAllStats = 0;
+            for (let i = 0; i < sortedStatSpread.length - 1; i++) {
+                const spread = sortedStatSpread[i][1] - sortedStatSpread[i + 1][1];
+                bonusForAllStats += Math.floor(spread / 10);
+            }
+            for (const [key, stat] of Object.entries(stats)) {
+                stat.total += bonusForAllStats;
+            }
+
+            applyAbilities();
+
+            // apply stages
+            for (const [key, stat] of Object.entries(stats)) {
+                const stage = Math.clamp(Math.round(stat?.stage?.total), -6, 6);
+                if (stage > 0) {
+                    stat.total = Math.floor(stat.total * (1 + Math.clamp(stage / 5)));
+                } else if (stage < 0) {
+                    stat.total = Math.ceil(stat.total * (1 + (stage / 10)));
+                }
+            }
+            return {
+                pointsSpend: levelUpPointsSpend,
+                stats,
+            }
+        }
+
+        // This is the original PTU stat calculation logic.
+        if (statCalculation === "original") {
+            for (const [key, stat] of Object.entries(stats)) {
+                stat.total = (stat?.value ?? 0) + (stat?.levelUp ?? 0) + (stat?.mod?.value ?? 0) + (stat?.mod?.mod ?? 0);
+                levelUpPointsSpend += stat.levelUp;
+            }
+
+            applyAbilities();
+
+            // apply stages
+            for (const [key, stat] of Object.entries(stats)) {
+                if (key === "hp") continue;
+                stat.stage ??= {};
+                stat.stage.total = Math.clamp(Math.round((stat.stage?.value ?? 0) + (stat.stage?.mod ?? 0)), -6, 6);
+                if (stat.stage.total > 0) {
+                    stat.total = Math.floor(stat.total * (1 + (stat.stage.total / 5)));
+                } else if (stat.stage.total < 0) {
+                    stat.total = Math.ceil(stat.total * (1 + (stat.stage.total / 10)));
+                }
+            }
+            return {
+                pointsSpend: levelUpPointsSpend,
+                stats,
+            }
+        }
+
+        // This is the original PTR stat rework logic
+        if (statCalculation === "rework" || statCalculation === "improved-rework") {
+            const leftoverLevelUpPoints = levelUpPoints - Object.values(stats).reduce((a, v) => v.levelUp + a, 0);
+            const effectiveStatLevel = Math.floor(Math.max(1, level - Math.max(0, Math.clamp(0, leftoverLevelUpPoints, leftoverLevelUpPoints - statPointModifier))) * levelModifier);
+
+            const levelDivisionConstant = isTrainer ? 25 : 50;
+            //find the gross stats = (Base Stat + (level * LevelUpPoints) * Level to the power of 1/2.2)/levelDivisionConstant + Base Stat + LevelUpPoints/5
+            for (const [key, value] of Object.entries(stats)) {
+                value["total"] = (value["value"] + (effectiveStatLevel + value["levelUp"]) * Math.pow(effectiveStatLevel, 1 / 2.2)) / levelDivisionConstant + value["value"] + (value["levelUp"] * CONST.STATS_FACTOR);
+                
+                levelUpPointsSpend += value["levelUp"];
+            }
+            //calculate sigma modifier = 1 + level/(100*sigma)
+            const sigmaMod = Math.max(dev(stats), CONST.STATS_SIGMA);
+            const sigma = 1 + Math.max(effectiveStatLevel, 35) / (100 * sigmaMod);
+
+            //apply sigma modifier
+            for (const [key, value] of Object.entries(stats)) {
+                value["total"] *= sigma;
+
+                //apply nature
+                if (nature && CONFIG.PTU.data.natureData[nature]) {
+                    if (CONFIG.PTU.data.natureData[nature][0] == CONFIG.PTU.data.natureData[nature][1]) {
+                        //neutral nature, do nothing
+                    } else if (longShortStatDict[CONFIG.PTU.data.natureData[nature][0]] == key) {
+                        //positive nature
+                        value["total"] *= 1.1;
+                    } else if (longShortStatDict[CONFIG.PTU.data.natureData[nature][1]] == key) {
+                        //negative nature
+                        value["total"] = Math.max(value["total"] * 0.9, 1);
+                    }
+                }
+
+                //round
+                value["total"] = Math.round(value["total"]);
+            }
+
+            applyAbilities();
+
+            if (statCalculation == "improved-rework") {
+                // The Fox Factor
+                for (const [key, value] of Object.entries(stats)) {
+                    value["total"] += Math.round(value["levelUp"] * 0.3);
+                }
+            }
+
+            //apply mods and stages last
+            for (const [key, value] of Object.entries(stats)) {
+                if (key == "hp") continue;
+                const sub = value.total + (value?.mod?.value ?? 0) + (value?.mod?.mod ?? 0);
+                value.stage ??= {};
+                value.stage.total = Math.clamp((value.stage?.value ?? 0) + (value.stage?.mod ?? 0), -6, 6);
+                if (value.stage?.total > 0) {
+                    if (statCalculation == "improved-rework") {
+                        value.total = Math.floor(sub * value.stage.total * (0.275 * Math.log10(130 - (isTrainer ? effectiveStatLevel * 2 : effectiveStatLevel)) - 0.325) + sub)
+                    }
+                    else {
+                        value.total = Math.floor(sub * (value.stage.total) * 0.1 + sub);
+                    }
+                }
+                else if (value.stage?.total < 0) {
+                    if (statCalculation == "improved-rework") {
+                        value.total = Math.ceil(sub * (value.stage.total) * 0.15 + sub);
+                    }
+                    else {
+                        value.total = Math.ceil(sub * (value.stage.total) * 0.1 + sub);
+                    }
+                }
+                else {
+                    value.total = sub;
+                }
+            }
+
+            return {
+                pointsSpend: levelUpPointsSpend,
+                stats
+            }
+        }
+
+        // unknown calculation
+        return {
+            pointsSpend: 0,
+            stats,
+        }
+    }
+
+    _calculateSkillRanks() {
+        return this.system?.skills; // Implement in subclasses
+    }
+
+    _calculateContestStats() {
+        return this.system?.contests; // Implement in subclasses
+    }
+
+    _calculateTyping() {
+        return this.system?.typing ?? ['Untyped'];
+    }
+
+    refreshPreparedData() {
+        // Use reset() instead of prepareData() so that _initialize() runs first,
+        // properly clearing this.synthetics and reinitialising system from _source.
+        // Calling prepareData() directly skips that reset, doubling of certain
+        // changes.
+        this.reset();
+        
+        // Update any rendered sheets
+        if (this.sheet?.rendered) {
+            this.sheet.render(false);
+        }
     }
 
     /** @override */
@@ -227,6 +470,7 @@ class PTUActor extends Actor {
         this.rules = [];
         this.initiative = null;
         this.conditions = new ActorConditions();
+        this._phantomItems = new Map();
 
         this.synthetics = {
             ephemeralEffects: {},
@@ -240,38 +484,27 @@ class PTUActor extends Actor {
             typeOverride: {},
             effectiveness: [],
             apAdjustments: { drained: [], bound: [] },
-            applyEffects: {}
+            applyEffects: {},
+            reminders: {},
+            healOnDamageDealt: {},
         }
 
+        this.constructed = false;
         super._initialize();
     }
 
     /** @override */
     prepareData() {
-        this.constructed = false;
+        if (this.constructed === true) {
+            // yell very loudly about how actors are not supposed to be reprepared like this
+            console.warn(`PTU | Actor ${this.name} is being reprepared by directly calling prepareData, which is not permitted (use actor.reset() instead). Aborting.`);
+            return;
+        }
         super.prepareData();
         this.constructed = true;
 
-        // Extra Rolloptions before 'After Derived' hooks get called
-        if (!this.types.includes("Untyped")) delete this.flags.ptu.rollOptions.all["self:types:untyped"]
-        for (const type of this.types) {
-            this.flags.ptu.rollOptions.all["self:types:" + type.toLowerCase()] = true;
-        }
-
-        // Call post-derived-preparation `RuleElement` hooks
-        for (const rule of this.rules) {
-            rule.afterPrepareData?.();
-        }
-
-        this.prepareDerivedData();
-
-        this.initiative = this.prepareInitiative();//new ActorInitiative(this);
-
-        // Set origins
-        this._setDefaultChanges();
-
         // Refresh sidebar if needed
-        if (this.constructed && canvas.ready && game.ptu) {
+        if (canvas.ready && game.ptu) {
             const thisTokenIsControlled = canvas.tokens.controlled.some(
                 t => t.document === this.parent || (t.document.actorLink && t.actor === this)
             )
@@ -303,16 +536,171 @@ class PTUActor extends Actor {
             : this.hasPlayerOwner
                 ? "party"
                 : "opposition";
+
+        // PP pool (PP Variant rule)
+        this.system.pp ??= {};
+        this.system.pp.max = 64;
+        if (this.system.pp.value === null || this.system.pp.value === undefined) {
+            this.system.pp.value = this.system.pp.max;
+        }
     }
 
-    prepareDerivedData() {
-        this.prepareSynthetics();
+    prePrepareDerivedData() {
+        this.system.typing = this._calculateTyping();
+
+        // Call pre-derived-preparation `RuleElement` hooks
+        for (const rule of this.rules.filter((r) => !r.ignored)) {
+            try {
+                rule.beforePrepareData?.();
+            } catch (error) {
+                // Ensure that a failing rule element does not block actor initialization
+                console.error(`PTU | Failed to execute beforePrepareData on rule element ${rule}.`, error);
+            }
+        }
+
+        if (this.synthetics?.typeOverride?.typing) {
+            this.system.typing = [...this.synthetics.typeOverride.typing];
+        }
 
         if (this.allowedItemTypes.includes('move')) {
             this.system.attacks = this.prepareMoves();
         }
 
         this.system.spirit.weary = this.system.spirit.value >= 0 ? 0 : Math.abs(this.system.spirit.value);
+
+        // Add the alliance as a roll option
+        this.flags.ptu.rollOptions.all[`self:alliance:${this.system.alliance}`] = true;
+
+        // Mark the currently-active combatant so predicates can gate on it
+        if (game.combat?.combatant?.actor?.uuid === this.uuid) {
+            this.flags.ptu.rollOptions.all["turn:active"] = true;
+        }
+
+        // Extra Rolloptions before 'After Derived' hooks get called
+        if (!this.types.includes("Untyped")) delete this.flags.ptu.rollOptions.all["self:types:untyped"]
+        for (const type of this.types) {
+            this.flags.ptu.rollOptions.all["self:types:" + type.toLowerCase()] = true;
+        }
+    }
+
+    onPrepareDerivedData() {
+        super.onPrepareDerivedData?.();
+    }
+
+    postPrepareDerivedData() {
+        super.postPrepareDerivedData?.();
+
+        // Call post-derived-preparation `RuleElement` hooks
+        for (const rule of this.rules) {
+            rule.afterPrepareData?.();
+        }
+
+        // combat stage roll options
+        for (const statName of Object.keys(this.system.stats)) {
+            this.flags.ptu.rollOptions.all[`self:${statName}:stage:${this.system.stats[statName]?.stage?.total ?? 0}`] = true;
+        }
+
+        this.initiative = this.prepareInitiative();//new ActorInitiative(this);
+
+        // Set origins
+        this._setDefaultChanges();
+    }
+
+    cleanupPrepareDerivedData(derivedData) {
+        // figure out if any of our stats are different
+        const statDiff = foundry.utils.diffObject(derivedData.stats, this.system.stats);
+        const directStatChanges = {};
+        let hasIndirectStatChanges = false;
+        for (const [key, stat] of Object.entries(statDiff)) {
+            if (stat.total !== undefined) {
+                directStatChanges[key] = (this.system.stats?.[key]?.total ?? 0) - stat.total;
+            }
+            hasIndirectStatChanges ||= stat.mod !== undefined || stat.stage !== undefined;
+        }
+
+        // these need to be recomputed
+        if (hasIndirectStatChanges) {
+            const { stats } = this._calculateStatTotal();
+            for (const [key, diff] of Object.entries(stats)) {
+                if (directStatChanges[key] !== undefined) {
+                    diff.total += directStatChanges[key];
+                }
+            }
+            this.system.stats = stats;
+        }
+
+        // figure out if any of our skills are different
+        const skillDiff = foundry.utils.diffObject(derivedData.skills, this.system.skills);
+
+        // these need to be recomputed
+        if (Object.keys(skillDiff).length > 0) {
+            const skills = this._calculateSkillRanks();
+            this.system.skills = skills;
+        }
+
+        // prepare the skill attributes
+        for (let [key, skill] of Object.entries(this.system.skills)) {
+            if (!skill?.rank) continue;
+            this.attributes.skills[key] = this.prepareSkill(key);
+        }
+
+        // figure out if any modifier fields changed (e.g., from afterDerived rule elements)
+        // Mirrors the modifier-total loop in onPrepareDerivedData; only recalculates changed entries.
+        // Preserves any direct changes to .total (beyond value+mod) by applying them as a delta,
+        // analogous to how directStatChanges is handled for stats above.
+        const systemModifiers = this.system.modifiers;
+        if (systemModifiers && derivedData.modifiers) {
+            const MODIFIER_SKIP = new Set(["hardened", "flinch_count", "immuneToEffectDamage", "typeOverwrite", "tp", "capabilities"]);
+            const modifierDiff = foundry.utils.diffObject(derivedData.modifiers, systemModifiers);
+
+            for (const [key, diff] of Object.entries(modifierDiff)) {
+                if (MODIFIER_SKIP.has(key)) continue;
+                const mod = systemModifiers[key];
+                const snap = derivedData.modifiers[key];
+                if (!mod || typeof mod !== "object") continue;
+
+                // Nested modifier (e.g. damageReduction, evasion, baseStats)
+                const firstVal = mod[Object.keys(mod)[0]];
+                if (firstVal !== null && typeof firstVal === "object" && "value" in firstVal) {
+                    for (const [subkey, subDiff] of Object.entries(diff)) {
+                        if (!subDiff || typeof subDiff !== "object") continue;
+                        const subMod = mod[subkey];
+                        const subSnap = snap?.[subkey];
+                        if (!subMod || typeof subMod !== "object") continue;
+                        if ("value" in subDiff || "mod" in subDiff) {
+                            const snapshotBase = (subSnap?.value ?? 0) + (subSnap?.mod ?? 0);
+                            const directDelta = (subMod.total ?? snapshotBase) - snapshotBase;
+                            subMod.total = (subMod.value ?? 0) + (subMod.mod ?? 0) + directDelta;
+                        }
+                    }
+                    continue;
+                }
+
+                // Simple modifier (e.g. initiative, acBonus, saveChecks)
+                if ("value" in diff || "mod" in diff) {
+                    const snapshotBase = (snap?.value ?? 0) + (snap?.mod ?? 0);
+                    const directDelta = (mod.total ?? snapshotBase) - snapshotBase;
+                    mod.total = (mod.value ?? 0) + (mod.mod ?? 0) + directDelta;
+                }
+            }
+        }
+
+        // just recalculate contest stats, since they're based on combat stats
+        this.contests = this._calculateContestStats();
+    }
+
+    /**
+     * This splits the preparation of derived data into FOUR distinct phases:
+     * prePrepareDerivedData, onPrepareDerivedData, postPrepareDerivedData, and cleanupPrepareDerivedData.
+     * 
+     * cleanupPrepareDerivedData is intended to handle changing stages during the postPrepareDerivedData phase.
+     */
+    prepareDerivedData() {
+        this.prePrepareDerivedData();
+        this.onPrepareDerivedData();
+        const derivedData = foundry.utils.deepClone(this.system);
+        this.postPrepareDerivedData();
+        this.cleanupPrepareDerivedData(derivedData);
     }
 
     /** @override */
@@ -344,49 +732,17 @@ class PTUActor extends Actor {
     }
 
     prepareRuleElements() {
-        const globalEffects = [];
-        try {
-            for (const effect of Weather.globalEffects?.values?.() ?? []) {
-                switch(effect.system.mode) {
-                    case "disabled": 
-                        continue;
-                    case "all":
-                        break;
-                    case "players":
-                        if (this.alliance !== "party") continue;
-                        break;
-                    case "opposition":
-                        if (this.alliance !== "opposition") continue;
-                        break;
-                }
-
-                const item = new CONFIG.PTU.Item.proxy(effect.toObject(), { temporary: true, parent: this })
-                item.updateSource({ "flags.core.sourceId": effect.flags?.core?.sourceId ?? effect.uuid });
-                globalEffects.push(item);
-            }
-        }
-        catch (error) {
-            console.error("PTU | Failed to prepare global effects.", error);
-        }
-        return [
-            this.items.contents.flatMap((item) => item.prepareRuleElements()),
-            globalEffects.flatMap((effect) => effect.prepareRuleElements())
-        ]
-            .flat()
+        return this.items.contents
+            .flatMap((item) => item.prepareRuleElements())
             .filter((rule) => !rule.ignored)
             .sort((a, b) => a.priority - b.priority);
     }
 
     prepareSynthetics() {
-        // Call pre-derived-preparation `RuleElement` hooks
-        for (const rule of this.rules.filter((r) => !r.ignored)) {
-            try {
-                rule.beforePrepareData?.();
-            } catch (error) {
-                // Ensure that a failing rule element does not block actor initialization
-                console.error(`PTU | Failed to execute onBeforePrepareData on rule element ${rule}.`, error);
-            }
-        }
+        // Reset all rule-element-populated synthetics before calling beforePrepareData hooks.
+        // This is necessary because prepareDerivedData() (which calls this method) runs twice
+        // per actor preparation cycle: once via super.prepareData() and once explicitly after
+        // roll options are added. Resetting here keeps the function idempotent.
     }
 
     isAllyOf(actor) {
@@ -433,12 +789,27 @@ class PTUActor extends Actor {
         return;
     }
 
+    isUsageProhibited({ notify = true } = {}) {
+        const rollOptions = new Set(Object.keys(this.flags?.ptu?.rollOptions?.all ?? {}));
+        if (rollOptions.has("condition:loafing") && !game.user.isGM) {
+            if (notify) ui.notifications.warn("PTU.Action.Loafing", { localize: true });
+            return true;
+        }
+        if (rollOptions.has("condition:frozen")) {
+            if (notify) ui.notifications.warn("PTU.Action.MoveWhileFrozen", { localize: true });
+            return true;
+        }
+        return false;
+    }
+
     /** @override */
     static async createDocuments(data = [], context = {}) {
-        for (const actorData of data) {
-            if (actorData.prototypeToken?.actorLink !== true) {
-                actorData.prototypeToken ??= {};
-                actorData.prototypeToken.actorLink = true;
+        if (!game.settings.get("ptu", "development.allowUnlinkedTokens")) {
+            for (const actorData of data) {
+                if (actorData.prototypeToken?.actorLink !== true && !foundry.utils.getProperty(foundry.utils.flattenObject(actorData), "flags.item-piles.data.enabled")) {
+                    actorData.prototypeToken ??= {};
+                    actorData.prototypeToken.actorLink = true;
+                }
             }
         }
         return super.createDocuments(data, context);
@@ -463,29 +834,30 @@ class PTUActor extends Actor {
         return super.updateDocuments(updates, context);
     }
 
-    _onCreate(data, options, user) {
-        super._onCreate(data, options, user);
-        if(user !== game.user.id) return;
-        if(data.type === 'character') {
-            if(!data.items.some(i => i.name.endsWith("Training"))) {
-                // Grant lvl 1 training
-                fromUuid('Compendium.ptu.effects.Item.fm0TZUuQK0uRhkJA').then((effect) => {
-                    this.createEmbeddedDocuments('Item', [effect.toObject()]);
-                });
-            }
-        }
-    }
-
     /** @override */
     async _preUpdate(changed, options, user) {
         if (changed?.system?.spirit?.value !== undefined) {
             changed.system.spirit.value = Math.clamp(
                 changed.system.spirit.value,
-                this.system.spirit.min ?? this.system.spirit.min,
+                changed.system.spirit.min ?? this.system.spirit.min,
                 changed.system.spirit.max ?? this.system.spirit.max
             );
         }
-
+        // if base stats are the only thing changing, this is a "soft" level up
+        // so we should update the HP along with the max HP if it changes
+        const flatChanged = Object.entries(foundry.utils.flattenObject(changed)).filter(([k, v]) => v !== foundry.utils.getProperty(this._source, k));
+        if (flatChanged.filter(([k, v]) => !CONFIG.PTU.data.stats.keys.some(s => k.startsWith(`system.stats.${s}.value`) || k.startsWith(`system.modifiers.baseStats.${s}.value`))).length == 0) {
+            options.ptu ??= {};
+            options.ptu[this.id] = {
+                oldMaxHp: this.system.health.max,
+            };
+        }
+        // Track old HP value so post-update hooks can detect reductions
+        if (foundry.utils.hasProperty(changed, "system.health.value")) {
+            options.ptu ??= {};
+            options.ptu[this.id] ??= {};
+            options.ptu[this.id].oldHpValue = this.system.health.value;
+        }
         await super._preUpdate(changed, options, user);
     }
 
@@ -512,7 +884,7 @@ class PTUActor extends Actor {
         skipIWR = false,
     }) {
         const health = this.system.health;
-        if (!health) return this;
+        if (!health) return 0;
 
         const flatDamage = effectiveness === -1;
         if (flatDamage) effectiveness = 1;
@@ -669,7 +1041,7 @@ class PTUActor extends Actor {
             : null;
 
         const statements = [hpStatement, tempHpStatement, bossStatement, ...injuryStatements].filter(s => s).join("<br>");
-        const enrichedHtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(statements, { async: true })
+        const enrichedHtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(statements, { async: true, relativeTo: this })
         const canUndoDamage = !!hpDamage
 
         const content = await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/damage/damage-taken.hbs", {
@@ -720,11 +1092,11 @@ class PTUActor extends Actor {
             },
             flavor,
             content,
-            type: CONST.CHAT_MESSAGE_STYLES.EMOTE,
+            style: CONST.CHAT_MESSAGE_STYLES.OTHER,
             whisper: this.hasPlayerOwner ? [game.user.id] : game.users.filter(u => u.isGM).map(u => u.id),
         });
 
-        return this;
+        return hpDamage;
     }
 
     async undoDamage(appliedDamage) {
@@ -894,10 +1266,17 @@ class PTUActor extends Actor {
     /* -------------------------------------------- */
     /* Event Handlers                               */
     /* -------------------------------------------- */
-
     /** @override */
     _onUpdate(data, options, userId) {
         super._onUpdate(data, options, userId);
+
+        // After a level-up, adjust current HP by the difference in max HP
+        if (options.ptu?.[this.id]?.oldMaxHp !== undefined && this.primaryUpdater?.id === game.user.id) {
+            const diff = this.system.health.max - options.ptu[this.id].oldMaxHp;
+            if (diff !== 0 && this.system.health.value !== null) {
+                this.update({ "system.health.value": Math.max(0, this.system.health.value + diff) });
+            }
+        }
 
         if (data.system?.health?.value !== undefined) {
             if (data.system.health.value <= 0 && game.settings.get("ptu", "automation.autoFaint")) {
@@ -977,7 +1356,7 @@ class PTUActor extends Actor {
     _onEmbeddedDocumentChange(embeddedName) {
         if (this.isToken) {
             return super._onEmbeddedDocumentChange(embeddedName);
-        } else if (game.combat?.getCombatantByActor(this.id)) {
+        } else if (game.combat?.getCombatantsByActor(this.id)?.length) {
             // Needs to be done since `super._onEmbeddedDocumentChange` isn't called
             ui.combat.render();
         }
@@ -989,88 +1368,191 @@ class PTUActor extends Actor {
         }
     }
 
+    /**
+     * Called at the end of a scene, handling end-of-scene cleanup and restoration.
+     */
+    async onSceneEnd() {
+        const itemUpdates = []
+        for (const item of this.items.contents) {
+            itemUpdates.push(await item.onSceneEnd?.({ doUpdates: false }));
+        }
+        if (itemUpdates.filter(Boolean).length) await this.updateEmbeddedDocuments("Item", itemUpdates.filter(Boolean));
+    }
+
+    /**
+     * Called at the end of a day, handling end-of-day cleanup and restoration.
+     * This is an Extended Rest.
+     */
+    async onDayEnd() {
+        const actorUpdate = {};
+        const itemUpdates = [];
+        const itemDeletions = [];
+        for (const item of this.items.contents) {
+            itemUpdates.push(await item.onDayEnd?.({ doUpdates: false }));
+        }
+
+        // Handle healing and injury recovery
+        if (game.settings.get("ptu", "variant.useSessionBasedRecovery")) {
+            actorUpdate["system.health.value"] = this.system.attributes.hp.max;
+            actorUpdate["system.injury.value"] = 0;
+            actorUpdate["system.pp.value"] = this.system.pp.max ?? 0;
+            const persistentConditions = this.items.filter(i => i.type === "condition" && !i.isGranted && i.persistent).map(i => i.id);
+            if (persistentConditions.length > 0) itemDeletions.push(...persistentConditions);
+        }
+
+        if (itemDeletions.length > 0) await this.deleteEmbeddedDocuments("Item", itemDeletions);
+        if (itemUpdates.filter(Boolean).length) await this.updateEmbeddedDocuments("Item", itemUpdates.filter(Boolean));
+    }
+
+    /**
+     * When combat ends, do cleanup
+     */
+    async onDeleteCombat() {
+        if (this.primaryUpdater === game.user) {
+            // effect removal is handled in effect-tracker.js
+
+            // Remove EOT flags
+            const itemsWithEOTFlags = this.items.filter(i => i.flags.ptu?.eot);
+            if (itemsWithEOTFlags.length) await this.updateEmbeddedDocuments("Item", itemsWithEOTFlags.map(i => ({
+                _id: i.id,
+                "flags.ptu.-=eot": null
+            })));
+
+            // Fire onCombatEnd rule element hooks
+            const actorUpdates = {};
+            for (const rule of this.rules) {
+                await rule.onCombatEnd?.(actorUpdates);
+            }
+            if (Object.keys(actorUpdates).length) await this.update(actorUpdates);
+        }
+
+        await this.reset();
+    }
+
     /* -------------------------------------------- */
     /* Moves                                        */
     /* -------------------------------------------- */
 
-    prepareMoves({ includeStruggles = true } = {}) {
-        const struggles = includeStruggles ? (() => {
-            const types = Object.keys(CONFIG.PTU.data.typeEffectiveness)
+    /**
+     * Build the synthetic struggle items for this actor based on roll options.
+     * @returns {PTUMove[]}
+     */
+    _prepareStruggles() {
+        const types = Object.keys(CONFIG.PTU.data.typeEffectiveness);
 
-            // Get the data common between all Struggles out of the way first
-            const strugglePlusRollOptions = this.rollOptions.struggle ? Object.keys(this.rollOptions.struggle).filter(o => o.startsWith("skill:")) : [];
-            const isStrugglePlus = (() => {
-                for (const skill of strugglePlusRollOptions) {
-                    if (this.system.skills?.[skill.replace("skill:", "")]?.value?.total > 4) return true;
-                }
-                return this.system.skills?.combat?.value?.total > 4;
-            })();
-
-            const constructStruggleItem = (type, category, range, ptuFlags, isRangedStruggle = false) => {
-                return new Item.implementation({
-                    name: `Struggle (${type})`,
-                    type: "move",
-                    img: CONFIG.PTU.data.typeEffectiveness[type].images.icon,
-                    system: {
-                        ac: isStrugglePlus ? 3 : 4,
-                        damageBase: isStrugglePlus ? 5 : 4,
-                        stab: false,
-                        frequency: "At-Will",
-                        isStruggle: true,
-                        isRangedStruggle: isRangedStruggle,
-                        category: category,
-                        range: range,
-                        type: type
-                    },
-                    flags: {
-                        ptu: ptuFlags || {}
-                    }
-                },
-                    {
-                        parent: this,
-                        temporary: true
-                    }
-                )
+        const strugglePlusRollOptions = this.rollOptions.struggle ? Object.keys(this.rollOptions.struggle).filter(o => o.startsWith("skill:")) : [];
+        const isStrugglePlus = (() => {
+            for (const skill of strugglePlusRollOptions) {
+                if (this.system.skills?.[skill.replace("skill:", "")]?.value?.total > 4) return true;
             }
+            return this.system.skills?.combat?.value?.total > 4;
+        })();
 
-            const struggles = types.reduce((arr, type) => {
-                const localType = type.toLocaleLowerCase(game.i18n.lang);
+        const STRUGGLE_SOURCE_UUID = "Compendium.ptu.moves.Item.jK9TuStruggle001";
 
-                if (this.rollOptions.struggle?.[localType]) {
-                    // If has <type>:ranged option
-                    if (this.rollOptions.struggle?.[`${localType}:ranged`]) {
-                        const typeRule = this.rules.find(r => !r.ignored && r.key == "RollOption" && r.domain == "struggle" && r.option == `${localType}:ranged`);
-                        const ptuFlags = typeRule ? { grantedBy: { id: typeRule.item.id, onDelete: 'detach' } } : {};
-                        arr.push(constructStruggleItem(type, "Physical", `6, 1 Target`, ptuFlags, true))
-                        arr.push(constructStruggleItem(type, "Special", `6, 1 Target`, ptuFlags, true))
-                        return arr;
+        const constructStruggleItem = (type, category, range, ptuFlags, isRangedStruggle = false) => {
+            return new Item.implementation({
+                name: `Struggle (${type})`,
+                type: "move",
+                img: CONFIG.PTU.data.typeEffectiveness[type].images.icon,
+                system: {
+                    ac: isStrugglePlus ? 3 : 4,
+                    damageBase: isStrugglePlus ? 5 : 4,
+                    stab: false,
+                    frequency: { type: "at-will", max: 0 },
+                    actionCost: { standard: true, swift: false, move: false, free: false },
+                    ap: 0,
+                    isStruggle: true,
+                    isRangedStruggle: isRangedStruggle,
+                    category: category,
+                    range: range,
+                    type: type
+                },
+                flags: {
+                    ptu: {
+                        ...(ptuFlags || {}),
+                        phantom: true,
+                        sourceUuid: STRUGGLE_SOURCE_UUID,
+                        // Store the variant parameters so materialization can build a typed copy
+                        phantomData: {
+                            name: `Struggle (${type})`,
+                            img: CONFIG.PTU.data.typeEffectiveness[type].images.icon,
+                            type,
+                            category,
+                            range,
+                            ac: isStrugglePlus ? 3 : 4,
+                            damageBase: isStrugglePlus ? 5 : 4,
+                            isRangedStruggle
+                        }
                     }
+                }
+            },
+                {
+                    parent: this,
+                    temporary: true
+                }
+            );
+        };
 
-                    const typeRule = this.rules.find(r => !r.ignored && r.key == "RollOption" && r.domain == "struggle" && r.option == localType);
+        return types.reduce((arr, type) => {
+            const localType = type.toLocaleLowerCase(game.i18n.lang);
+
+            if (this.rollOptions.struggle?.[localType]) {
+                if (this.rollOptions.struggle?.[`${localType}:ranged`]) {
+                    const typeRule = this.rules.find(r => !r.ignored && r.key == "RollOption" && r.domain == "struggle" && r.option == `${localType}:ranged`);
                     const ptuFlags = typeRule ? { grantedBy: { id: typeRule.item.id, onDelete: 'detach' } } : {};
-
-                    // Cover for telekinetic
-                    const range = localType === "normal" ? `${this.system.skills?.focus?.value?.total ?? 1}` : "Melee"
-                    arr.push(constructStruggleItem(type, "Physical", `${range}, 1 Target`, ptuFlags))
-                    arr.push(constructStruggleItem(type, "Special", `${range}, 1 Target`, ptuFlags))
+                    arr.push(constructStruggleItem(type, "Physical", `6, 1 Target`, ptuFlags, true));
+                    arr.push(constructStruggleItem(type, "Special", `6, 1 Target`, ptuFlags, true));
                     return arr;
                 }
 
-                if (localType === "normal") {
-                    arr.push(constructStruggleItem(type, "Physical", "Melee, 1 Target"))
-                }
+                const typeRule = this.rules.find(r => !r.ignored && r.key == "RollOption" && r.domain == "struggle" && r.option == localType);
+                const ptuFlags = typeRule ? { grantedBy: { id: typeRule.item.id, onDelete: 'detach' } } : {};
 
+                // Cover for telekinetic
+                const range = localType === "normal" ? `${this.system.skills?.focus?.value?.total ?? 1}` : "Melee";
+                arr.push(constructStruggleItem(type, "Physical", `${range}, 1 Target`, ptuFlags));
+                arr.push(constructStruggleItem(type, "Special", `${range}, 1 Target`, ptuFlags));
                 return arr;
-            }, []);
+            }
 
-            return struggles;
-        })() : [];
+            if (localType === "normal") {
+                arr.push(constructStruggleItem(type, "Physical", "Melee, 1 Target"));
+            }
+
+            return arr;
+        }, []);
+    }
+
+    _prepareManeuvers() {
+        const cache = game.ptu?.maneuverCache;
+        if (!cache?.length) return [];
+
+        return cache.map(maneuver => {
+            const data = maneuver.toObject();
+            foundry.utils.setProperty(data, 'flags.ptu.phantom', true);
+            foundry.utils.setProperty(data, 'flags.ptu.sourceUuid', maneuver.uuid);
+            foundry.utils.setProperty(data, 'flags.ptu.learnedFrom', null);
+            return new Item.implementation(data, { parent: this, temporary: true });
+        });
+    }
+
+    prepareMoves({ includeStruggles = true } = {}) {
+        const struggles = includeStruggles ? this._prepareStruggles() : [];
+        const maneuvers = this._prepareManeuvers();
+
+        // Register struggle and maneuver phantoms so sheets can look them up.
+        // Preserve existing phantom items (e.g. spirit action phantoms added during prepareRuleElements).
+        for (const struggle of struggles) {
+            this._phantomItems.set(struggle.realId, struggle);
+        }
+        for (const maneuver of maneuvers) {
+            this._phantomItems.set(maneuver.realId, maneuver);
+        }
 
         const moves = [];
         this.flags.ptu.disabledOptions = [];
         for (const move of this.itemTypes.move) {
-            if (move.system.isStruggle) continue;
-
             this.flags.ptu.disabledOptions.push({
                 "label": move.name,
                 "value": move.slug,
@@ -1092,164 +1574,49 @@ class PTUActor extends Actor {
         }
         this.flags.ptu.disabledOptions.sort((a, b) => b.sort - a.sort);
 
+        // Suppress phantom struggles that have already been explicitly materialized by the user.
+        // Items created via the phantom Edit flow carry flags.ptu.materializedFrom = phantom.realId.
+        // Struggles dragged directly from the compendium do NOT have this flag and show alongside the phantom.
+        const materializedPhantomRealIds = new Set(
+            this.itemTypes.move
+                .map(m => m.flags?.ptu?.materializedFrom)
+                .filter(Boolean)
+        );
+        const filteredStruggles = struggles.filter(s => !materializedPhantomRealIds.has(s.realId));
+
+        // Suppress phantom maneuvers when the actor already owns a real copy of that move (by slug).
+        const ownedManeuverSlugs = new Set(
+            this.itemTypes.move
+                .filter(m => m.system.keywords?.includes("Maneuver"))
+                .map(m => m.system.slug)
+                .filter(Boolean)
+        );
+        const filteredManeuvers = maneuvers.filter(m => {
+            if (materializedPhantomRealIds.has(m.realId)) return false;
+            if (ownedManeuverSlugs.has(m.system?.slug)) return false;
+            return true;
+        });
+
+        // Return a Collection of PTUMove items keyed by their real ID.
+        // The items themselves now carry roll(), damage(), consume(), and onCooldown.
         return new Collection(
-            [...moves, ...struggles]
-                .map(move => this.prepareAttack(move))
-                .map(modifier => [modifier.item.id ?? modifier.item.realId, modifier])
+            [...moves, ...filteredStruggles, ...filteredManeuvers]
+                .map(move => [move.id ?? move.realId, move])
         );
     }
 
+    /**
+     * @deprecated Roll and damage logic has moved to PTUMove#roll() and PTUMove#damage().
+     *   The collection returned by prepareMoves() now contains PTUMove items directly.
+     * @param {PTUMove} move
+     * @returns {PTUMove}
+     */
     prepareAttack(move) {
-        const attackRollOptions = move.getRollOptions("attack");
-        const modifiers = [];
-
-        const selectors = [
-            `${move.id}-attack`,
-            `${move.slug}-attack`,
-            `${move.system.category.toLocaleLowerCase(game.i18n.lang)}-attack`,
-            `${move.system.type.toLocaleLowerCase(game.i18n.lang)}-attack`,
-            `${sluggify(move.system.frequency)}-attack`,
-            "attack-roll",
-            "attack",
-            "all"
-        ]
-        if (move.system.isStruggle) selectors.push("struggle-attack");
-
-        const rangeType = (() => {
-            const range = move.system.range;
-            if (range.includes("Melee")) return "melee";
-            if (range.includes("Self")) return "self";
-            return "ranged";
-
-        })();
-        if (rangeType) selectors.push(`${rangeType}-attack`);
-
-        const rollOptions = [...this.getRollOptions(selectors), ...attackRollOptions];
-
-        const statistic = new StatisticModifier(move.slug, modifiers)
-
-        const action = foundry.utils.mergeObject(statistic, {
-            label: move.name,
-            img: move.img,
-            domains: selectors,
-            item: move,
-            type: "move",
-            category: move.system.category,
-            options: move.system.options?.value ?? []
-        });
-
-        /** TODO: Add Attack Traits if we decide to add those */
-
-        action.breakdown = action.modifiers
-            .filter(m => m.enabled)
-            .map(m => `${m.label}: ${m.signedValue}`)
-            .join(", ");
-
-        if (!move.rollable) return action
-
-        action.roll = async (params = {}) => {
-            const check = new PTUAttackCheck({
-                source: {
-                    actor: this,
-                    item: move,
-                    token: params.token ?? null,
-                    options: rollOptions
-                },
-                targets: params.targets ?? [...game.user.targets],
-                selectors,
-                event: params.event,
-            })
-
-            return await check.executeAttack(params.callback, action);
-        };
-
-        action.damage = async (params = {}) => {
-            const domains = selectors.map(s => s.replace("attack", "damage"));
-            const accuracyRollResult = params.rollResult;
-
-            const preTargets = params.targets?.length > 0 ? params.targets : [...game.user.targets];
-            const targets = [];
-            let outcomes = {};
-            if (preTargets.length > 0 && !(preTargets[0] instanceof PTUActor)) {
-                for (const target of preTargets) {
-                    if (!target.token?.object) continue;
-                    targets.push(target.token.object);
-                    outcomes[target.token.actorId] = target.outcome;
-                }
-                if (targets.length == 0) {
-                    targets.push(...game.user.targets);
-                    outcomes = null;
-                }
-            }
-
-            const check = new PTUDamageCheck({
-                source: {
-                    actor: this,
-                    item: move,
-                    token: params.token ?? null,
-                    options: params.options ?? []
-                },
-                targets,
-                outcomes,
-                selectors: domains,
-                event: params.event,
-                accuracyRollResult
-            })
-
-            return await check.executeDamage(params.callback, action);
-
-            const contexts = []
-
-            const getContext = async (target) => {
-                return await this.getCheckContext({
-                    item: move,
-                    domains: selectors,
-                    statistic: action,
-                    target: { token: target },
-                    options: new Set([...rollOptions, ...params.options, ...action.options]),
-                    viewOnly: params.getFormula ?? false
-                });
-            }
-
-            for (const target of targets) {
-                contexts.push(await getContext(target));
-            }
-            if (contexts.length == 0) contexts.push(await getContext(null));
-
-            const { item, actor, token } = contexts[0].self;
-
-            const damageContext = {
-                type: "damage-roll",
-                sourceType: "attack",
-                actor,
-                token,
-                item,
-                action,
-                targets: contexts.map(c => ({ ...c.target, options: c.options })),
-                outcomes,
-                options: contexts.length > 1 ? contexts[0].options.filter(o => !o.startsWith("target")) : contexts[0].options,
-                domains,
-                ...eventToRollParams(params.event)
-            }
-            if (params.getFormula) damageContext.skipDialog = true;
-
-            const damage = await PTUMoveDamage.calculate({
-                move,
-                actor: damageContext.actor,
-                context: damageContext
-            });
-            if (!damage) return null;
-
-            damageContext.domains = damage.domains;
-
-            if (params.getFormula) {
-                return damage;
-            } else {
-                return PTUDamage.roll(damage, damageContext, params.event, params.callback);
-            }
-        };
-
-        return action;
+        foundry.utils.logCompatibilityWarning(
+            "PTUActor#prepareAttack() is deprecated. Move roll/damage logic now lives on PTUMove#roll(), #damage(), and #use(). The actor.attacks collection contains PTUMove items directly.",
+            { since: "2.0", until: "3.0", stack: false }
+        );
+        return move;
     }
 
     prepareSkill(skill) {
@@ -1277,6 +1644,9 @@ class PTUActor extends Actor {
             .join(", ");
 
         action.roll = async (params = {}) => {
+            const allSelectors = params.additionalDomains?.length
+                ? [...selectors, ...params.additionalDomains]
+                : selectors;
             const check = new PTUSkillCheck({
                 source: {
                     actor: this,
@@ -1284,11 +1654,13 @@ class PTUActor extends Actor {
                     options
                 },
                 targets: params.targets ?? [...game.user.targets],
-                selectors,
+                selectors: allSelectors,
                 event: params.event,
                 action,
                 dc: params.dc ?? null
             })
+            if (params.skipDialog) check.skipDialogOverride = true;
+            if (params.overrideLabel) check.action = { ...check.action, label: params.overrideLabel };
 
             return await check.executeCheck(params.callback, action);
         }
@@ -1461,7 +1833,7 @@ class PTUActor extends Actor {
             return selfItem ?? null;
         })();
 
-        const itemOptions = originItem?.getRollOptions("item") ?? [];
+        const itemOptions = [...(originItem?.getRollOptions("item") ?? []), ...(originItem?.getRollOptionsWithTarget?.(targetToken?.actor, domains) ?? [])];
 
         const getTargetRollOptions = (actor) => {
             const targetOptions = actor?.getSelfRollOptions("target") ?? [];
@@ -1813,6 +2185,11 @@ class PTUActor extends Actor {
             return this.applyDamage({ damage, token, skipIWR: true });
         }
         return super.modifyTokenAttribute(attribute, value, isDelta, isBar);
+    }
+
+    getStackableItem(itemData) {
+        const stackableItem = this.items.getName(itemData.name);
+        return stackableItem?.canStack ? stackableItem : null;
     }
 
     _setDefaultChanges() {

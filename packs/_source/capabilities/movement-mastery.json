@@ -1,0 +1,132 @@
+{
+  "name": "Movement Mastery",
+  "type": "capability",
+  "_id": "eh4cGM2DpLFprazD",
+  "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Choose one of @UUID[Compendium.ptu.edges.Item.sPvuHJVG5cMuoInm]{Art of Stealth}, @UUID[Compendium.ptu.edges.Item.V6ktbuyfSNmKupfK]{Athletic Initiative}, @UUID[Compendium.ptu.edges.Item.e5w4Szs2uY8PdgNa]{Mounted Prowess}, @UUID[Compendium.ptu.edges.Item.aczRot8F2nvBPjDG]{Nimble Movement}, @UUID[Compendium.ptu.edges.Item.JSOBQlTlh8jXDq1Q]{Slippery}, @UUID[Compendium.ptu.edges.Item.K3mNoXPvVEDTqYOl]{Stamina}, @UUID[Compendium.ptu.edges.Item.BEKoMxGkYLzJyMsG]{Swimmer}, or @UUID[Compendium.ptu.edges.Item.X52pGfIrPF7kr11m]{Wallrunner}. You gain the chosen Edge, even if you do not meet the prerequisites. Additionally, you may take any of these Edges in the future as if you did meet the prerequisites.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "movement-mastery",
+        "adjustName": false,
+        "label": "Movement Mastery",
+        "prompt": "Choose one edge to learn.",
+        "choices": [
+          {
+            "label": "Art of Stealth",
+            "value": "Compendium.ptu.edges.Item.sPvuHJVG5cMuoInm"
+          },
+          {
+            "label": "Athletic Initiative",
+            "value": "Compendium.ptu.edges.Item.V6ktbuyfSNmKupfK"
+          },
+          {
+            "label": "Mounted Prowess",
+            "value": "Compendium.ptu.edges.Item.e5w4Szs2uY8PdgNa"
+          },
+          {
+            "label": "Nimble Movement",
+            "value": "Compendium.ptu.edges.Item.aczRot8F2nvBPjDG"
+          },
+          {
+            "label": "Slippery",
+            "value": "Compendium.ptu.edges.Item.JSOBQlTlh8jXDq1Q"
+          },
+          {
+            "label": "Stamina",
+            "value": "Compendium.ptu.edges.Item.K3mNoXPvVEDTqYOl"
+          },
+          {
+            "label": "Swimmer",
+            "value": "Compendium.ptu.edges.Item.BEKoMxGkYLzJyMsG"
+          },
+          {
+            "label": "Wallrunner",
+            "value": "Compendium.ptu.edges.Item.X52pGfIrPF7kr11m"
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.movement-mastery}"
+      }
+    ],
+    "enabled": true,
+    "slug": "movement-mastery",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.631Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Backpacker Talent"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781472,
+    "modifiedTime": 1797210807729,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

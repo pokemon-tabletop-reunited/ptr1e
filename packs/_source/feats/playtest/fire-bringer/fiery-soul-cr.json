@@ -1,0 +1,151 @@
+{
+  "name": "Fiery Soul",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose @UUID[Compendium.ptu.abilities.Item.ZtDz88aFEkBCL83y]{Flash Fire} or @UUID[Compendium.ptu.abilities.Item.vF0vjHMDikFAthFY]{Flame Body}. You gain the chosen Ability.\nBonus: You gain the @UUID[Compendium.ptu.capabilities.Item.9DQsEtRIDXdw7ICw]{Heater} Capability, and are immune to the @UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burn} condition.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "fierysoul",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.fierysoul}.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ability1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.vF0vjHMDikFAthFY",
+            "label": "Flame Body",
+            "predicate": {
+              "not": "ability:flame-body"
+            }
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.ZtDz88aFEkBCL83y",
+            "label": "Flash Fire",
+            "predicate": {
+              "not": "ability:flash-fire"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ability1}"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.9DQsEtRIDXdw7ICw"
+      }
+    ],
+    "enabled": true,
+    "slug": "fiery-soul-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "fiery-soul",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack or Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Fire Bringer"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Fire Bringer",
+    "name": "Fiery Soul [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "FeVAuZAxeshdeg9p",
+  "_id": "Q1KxfCw4AdhMgpsS",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813057,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

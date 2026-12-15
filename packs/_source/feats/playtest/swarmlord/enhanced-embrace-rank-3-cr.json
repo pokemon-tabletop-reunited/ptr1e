@@ -1,0 +1,763 @@
+{
+  "name": "Enhanced Embrace Rank 3",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Learn three Moves from the list below at the Rank of Enhanced Embrace you are taking or lower. Moves marked with an Embrace require that Embrace to be chosen.\nRank 1: @UUID[Compendium.ptu.moves.Item.7hrNCJ06sxq0OB9q]{Defend Order} (None), @UUID[Compendium.ptu.moves.Item.RjTMjxxZSdIu2xZL]{Fell Stinger} (Arachnid’s Embrace), @UUID[Compendium.ptu.moves.Item.4W8tzNRKdmn0WRYd]{Fury Cutter} (None), @UUID[Compendium.ptu.moves.Item.fM5WQyilyABYub1f]{Rage Powder} (Monarch’s Embrace), @UUID[Compendium.ptu.moves.Item.8LmPzewqrpdkMjcr]{Rolling Fog} (None), @UUID[Compendium.ptu.moves.Item.Hm5nTF5Wh5UusvYM]{Struggle Bug} (Monarch’s Embrace), @UUID[Compendium.ptu.moves.Item.vOj9bt7G9I4GixBZ]{Sticky Web} (Arachnid’s Embrace)\nRank 2: @UUID[Compendium.ptu.moves.Item.Vw24aXumiUVNg0CF]{Attack Order} (Arachnid’s Embrace), @UUID[Compendium.ptu.moves.Item.KSxmShLI0Gh8slev]{Heal Order} (Monarch's Embrace), @UUID[Compendium.ptu.moves.Item.trOCAfV84TLLTKk0]{Infestation} (None), @UUID[Compendium.ptu.moves.Item.oY92cZyfclUEtNVa]{Powder} (Monarch’s Embrace), @UUID[Compendium.ptu.moves.Item.XkVx9ch1TmBWwuwP]{Signal Beam} (None), @UUID[Compendium.ptu.moves.Item.z3qJIXk0WLYv9NqA]{Steamroller} (None), @UUID[Compendium.ptu.moves.Item.cVvKcL3mPp6NRRPG]{Spider Web} (Arachnid’s Embrace)\nRank 3: @UUID[Compendium.ptu.moves.Item.e6iWUraE813j6eXu]{Bug Buzz} (None), @UUID[Compendium.ptu.moves.Item.IqR2d6OPYZMNbYYl]{Leech Life} (Arachnid’s Embrace), @UUID[Compendium.ptu.moves.Item.GVdOLqamIf4d7wJU]{Lunge} (None), @UUID[Compendium.ptu.moves.Item.StGpIzCBfyxbhlSv]{Megahorn} (None), @UUID[Compendium.ptu.moves.Item.GFnHPgKrM7fZd7LX]{Pollen Puff} (Monarch’s Embrace), @UUID[Compendium.ptu.moves.Item.pn6JmfHRLpLv3rMe]{Quiver Dance} (Monarch’s Embrace), @UUID[Compendium.ptu.moves.Item.xSWKEGt7GbGNhXw8]{Skitter Smack} (Arachnid’s Embrace)",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "and": [
+            "capability:arachnids-embrace-cr"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "and": [
+            "capability:monarchs-embrace-cr"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.7hrNCJ06sxq0OB9q",
+            "label": "Defend Order",
+            "predicate": [
+              {
+                "not": "move:defend-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.RjTMjxxZSdIu2xZL",
+            "label": "Fell Stinger",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:fell-stinger"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.4W8tzNRKdmn0WRYd",
+            "label": "Fury Cutter",
+            "predicate": [
+              {
+                "not": "move:fury-cutter"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fM5WQyilyABYub1f",
+            "label": "Rage Powder",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:rage-powder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8LmPzewqrpdkMjcr",
+            "label": "Rolling Fog",
+            "predicate": [
+              {
+                "not": "move:rolling-fog-wp"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Hm5nTF5Wh5UusvYM",
+            "label": "Struggle Bug",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:struggle-bug"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.vOj9bt7G9I4GixBZ",
+            "label": "Sticky Web",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:sticky-web"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Vw24aXumiUVNg0CF",
+            "label": "Attack Order",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:attack-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.KSxmShLI0Gh8slev",
+            "label": "Heal Order",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:heal-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.trOCAfV84TLLTKk0",
+            "label": "Infestation",
+            "predicate": [
+              {
+                "not": "move:infestation"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oY92cZyfclUEtNVa",
+            "label": "Powder",
+            "predicate": [
+              "capability:monarchs-embrace",
+              {
+                "not": "move:powder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XkVx9ch1TmBWwuwP",
+            "label": "Signal Beam",
+            "predicate": [
+              {
+                "not": "move:signal-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.z3qJIXk0WLYv9NqA",
+            "label": "Steamroller",
+            "predicate": [
+              {
+                "not": "move:steamroller"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cVvKcL3mPp6NRRPG",
+            "label": "Spider Web",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:spider-web"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.e6iWUraE813j6eXu",
+            "label": "Bug Buzz",
+            "predicate": [
+              {
+                "not": "move:bug-buzz"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Jx4TeOVUk1DX8R45",
+            "label": "Leech Seed",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:leech-seed"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GVdOLqamIf4d7wJU",
+            "label": "Lunge",
+            "predicate": [
+              {
+                "not": "move:lunge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.StGpIzCBfyxbhlSv",
+            "label": "Megahorn",
+            "predicate": [
+              {
+                "not": "move:megahorn"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GFnHPgKrM7fZd7LX",
+            "label": "Pollen Puff",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:pollen-puff"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pn6JmfHRLpLv3rMe",
+            "label": "Quiver Dance",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:quiver-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xSWKEGt7GbGNhXw8",
+            "label": "Skitter Smack",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:skitter-smack"
+              }
+            ]
+          }
+        ],
+        "flag": "enhanced-embrace3-1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.enhanced-embrace3-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "flag": "enhanced-embrace3-2",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.7hrNCJ06sxq0OB9q",
+            "label": "Defend Order",
+            "predicate": [
+              {
+                "not": "move:defend-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.RjTMjxxZSdIu2xZL",
+            "label": "Fell Stinger",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:fell-stinger"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.4W8tzNRKdmn0WRYd",
+            "label": "Fury Cutter",
+            "predicate": [
+              {
+                "not": "move:fury-cutter"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fM5WQyilyABYub1f",
+            "label": "Rage Powder",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:rage-powder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8LmPzewqrpdkMjcr",
+            "label": "Rolling Fog",
+            "predicate": [
+              {
+                "not": "move:rolling-fog-wp"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Hm5nTF5Wh5UusvYM",
+            "label": "Struggle Bug",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:struggle-bug"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.vOj9bt7G9I4GixBZ",
+            "label": "Sticky Web",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:sticky-web"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Vw24aXumiUVNg0CF",
+            "label": "Attack Order",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:attack-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.KSxmShLI0Gh8slev",
+            "label": "Heal Order",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:heal-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.trOCAfV84TLLTKk0",
+            "label": "Infestation",
+            "predicate": [
+              {
+                "not": "move:infestation"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oY92cZyfclUEtNVa",
+            "label": "Powder",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:powder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XkVx9ch1TmBWwuwP",
+            "label": "Signal Beam",
+            "predicate": [
+              {
+                "not": "move:signal-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.z3qJIXk0WLYv9NqA",
+            "label": "Steamroller",
+            "predicate": [
+              {
+                "not": "move:steamroller"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cVvKcL3mPp6NRRPG",
+            "label": "Spider Web",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:spider-web"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.e6iWUraE813j6eXu",
+            "label": "Bug Buzz",
+            "predicate": [
+              {
+                "not": "move:bug-buzz"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Jx4TeOVUk1DX8R45",
+            "label": "Leech Seed",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:leech-seed"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GVdOLqamIf4d7wJU",
+            "label": "Lunge",
+            "predicate": [
+              {
+                "not": "move:lunge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.StGpIzCBfyxbhlSv",
+            "label": "Megahorn",
+            "predicate": [
+              {
+                "not": "move:megahorn"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GFnHPgKrM7fZd7LX",
+            "label": "Pollen Puff",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:pollen-puff"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pn6JmfHRLpLv3rMe",
+            "label": "Quiver Dance",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:quiver-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xSWKEGt7GbGNhXw8",
+            "label": "Skitter Smack",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:skitter-smack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.enhanced-embrace3-2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "flag": "enhanced-embrace3-3",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.7hrNCJ06sxq0OB9q",
+            "label": "Defend Order",
+            "predicate": [
+              {
+                "not": "move:defend-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.RjTMjxxZSdIu2xZL",
+            "label": "Fell Stinger",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:fell-stinger"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.4W8tzNRKdmn0WRYd",
+            "label": "Fury Cutter",
+            "predicate": [
+              {
+                "not": "move:fury-cutter"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.fM5WQyilyABYub1f",
+            "label": "Rage Powder",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:rage-powder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.8LmPzewqrpdkMjcr",
+            "label": "Rolling Fog",
+            "predicate": [
+              {
+                "not": "move:rolling-fog-wp"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Hm5nTF5Wh5UusvYM",
+            "label": "Struggle Bug",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:struggle-bug"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.vOj9bt7G9I4GixBZ",
+            "label": "Sticky Web",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:sticky-web"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Vw24aXumiUVNg0CF",
+            "label": "Attack Order",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:attack-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.KSxmShLI0Gh8slev",
+            "label": "Heal Order",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:heal-order"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.trOCAfV84TLLTKk0",
+            "label": "Infestation",
+            "predicate": [
+              {
+                "not": "move:infestation"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.oY92cZyfclUEtNVa",
+            "label": "Powder",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:powder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.XkVx9ch1TmBWwuwP",
+            "label": "Signal Beam",
+            "predicate": [
+              {
+                "not": "move:signal-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.z3qJIXk0WLYv9NqA",
+            "label": "Steamroller",
+            "predicate": [
+              {
+                "not": "move:steamroller"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.cVvKcL3mPp6NRRPG",
+            "label": "Spider Web",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:spider-web"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.e6iWUraE813j6eXu",
+            "label": "Bug Buzz",
+            "predicate": [
+              {
+                "not": "move:bug-buzz"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Jx4TeOVUk1DX8R45",
+            "label": "Leech Seed",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:leech-seed"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GVdOLqamIf4d7wJU",
+            "label": "Lunge",
+            "predicate": [
+              {
+                "not": "move:lunge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.StGpIzCBfyxbhlSv",
+            "label": "Megahorn",
+            "predicate": [
+              {
+                "not": "move:megahorn"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.GFnHPgKrM7fZd7LX",
+            "label": "Pollen Puff",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:pollen-puff"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.pn6JmfHRLpLv3rMe",
+            "label": "Quiver Dance",
+            "predicate": [
+              "capability:monarchs-embrace-cr",
+              {
+                "not": "move:quiver-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xSWKEGt7GbGNhXw8",
+            "label": "Skitter Smack",
+            "predicate": [
+              "capability:arachnids-embrace-cr",
+              {
+                "not": "move:skitter-smack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.enhanced-embrace3-3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "enhanced-embrace-rank-3-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "enhanced-embrace-rank-3",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:25.994Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expert Command or Survival",
+      "Enhanced Embrace Rank 2"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Swarmlord",
+    "name": "Enhanced Embrace [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "2w8uOoFFqeqsSyHE",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210807502,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "0kIPcMEAwoN1wYkh"
+}

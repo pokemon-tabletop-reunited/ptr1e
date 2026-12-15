@@ -1,56 +1,62 @@
 {
   "id": "ptu",
   "title": "Pokemon Tabletop Reunited",
-  "description": "A re-imagining of the Pokemon Tabletop United TTRPG System now made with FoundryVTT as a central pilar.",
+  "description": "A re-imagining of the Pokemon Tabletop United TTRPG System now made with FoundryVTT as a central pillar.",
   "compatibility": {
-    "minimum": "13.345",
-    "verified": "13.350"
+    "minimum": "13",
+    "verified": "14.371"
   },
-  "version": "4.4.3",
+  "version": "4.5.0",
   "templateVersion": 2,
   "authors": [
     {
+      "name": "DylanIsSuperOk",
+      "url": "https://github.com/righthandofvecna"
+    },
+    {
       "name": "Ashe Eon",
       "email": "ptu@soaringnetwork.com",
-      "url": "https://github.com/dylanpiera/Foundry-Pokemon-Tabletop-United-System"
+      "url": "https://github.com/dylanpiera/Foundry-Pokemon-Tabletop-United-System",
+      "status": "retired"
     },
     {
-      "name": "Ellam Fox"
+      "name": "Muhsigbokz",
+      "status": "retired"
     },
     {
-      "name": "Muhsigbokz"
+      "name": "Ellam Fox",
+      "url": "https://startplaying.games/gm/fox-the-gm",
+      "status": "retired"
     },
     {
-      "name": "Silverfox3853",
-      "url": "https://startplaying.games/gm/fox-the-gm"
-    },
-    {
-      "name": "TitaniumDragoonNeo"
+      "name": "TitaniumDragoonNeo",
+      "status": "retired"
     },
     {
       "name": "Sajochi",
-      "url": "https://www.youtube.com/channel/UCiUTs4FV0HtdoziFogJAdEw"
+      "url": "https://www.youtube.com/channel/UCiUTs4FV0HtdoziFogJAdEw",
+      "status": "retired"
     },
     {
       "name": "UmcaraAí",
-      "url": "https://github.com/p-arth"
+      "url": "https://github.com/p-arth",
+      "status": "retired"
     }
   ],
   "esmodules": ["src/ptr.js"],
   "socket": true,
   "styles": [
-    "static/css/fonts.css",
-    "static/css/utils.css",
     "static/css/main.css",
     "static/css/tooltipster.css",
     "static/css/progress-bar.css",
     "static/css/tagify.css",
     "static/css/nouislider.css",
-    "static/css/slider.css"
+    "static/css/slider.css",
+    "static/css/github-sync.css"
   ],
   "scripts": [
     "static/js/tooltipster.js",
-    "static/js/tagify",
+    "static/js/tagify.min.js",
     "static/js/tagify.polyfills.min.js",
     "static/js/minisearch.index.min.js"
   ],
@@ -64,100 +70,105 @@
       "label": "PTR Abilities",
       "type": "Item",
       "name": "abilities",
-      "path": "packs/abilities.db",
+      "path": "packs/abilities",
       "system": "ptu"
     },
     {
       "label": "PTR Moves",
       "type": "Item",
       "name": "moves",
-      "path": "packs/moves.db",
+      "path": "packs/moves",
       "system": "ptu"
     },
     {
       "label": "PTR Feats",
       "type": "Item",
       "name": "feats",
-      "path": "packs/feats.db",
+      "path": "packs/feats",
       "system": "ptu"
     },
     {
       "label": "PTR Edges",
       "type": "Item",
       "name": "edges",
-      "path": "packs/edges.db",
+      "path": "packs/edges",
       "system": "ptu"
     },
     {
       "label": "PTR Items",
       "type": "Item",
       "name": "items",
-      "path": "packs/items.db",
+      "path": "packs/items",
       "system": "ptu"
     },
     {
       "label": "PTR Capabilities",
       "type": "Item",
       "name": "capabilities",
-      "path": "packs/capabilities.db",
+      "path": "packs/capabilities",
       "system": "ptu"
     },
     {
       "label": "PTR Poke Edges",
       "type": "Item",
       "name": "poke-edges",
-      "path": "packs/poke-edges.db",
+      "path": "packs/poke-edges",
       "system": "ptu"
     },
     {
       "label": "PTR Habitats",
       "type": "RollTable",
       "name": "habitats",
-      "path": "packs/habitats.db",
+      "path": "packs/habitats",
       "system": "ptu"
     },
     {
       "label": "PTR Rolltables",
       "type": "RollTable",
       "name": "rolltables",
+      "path": "packs/rolltables",
       "system": "ptu"
     },
     {
       "label": "PTR Effects",
       "type": "Item",
       "name": "effects",
-      "path": "packs/effects.db",
+      "path": "packs/effects",
       "system": "ptu"
     },
     {
       "label": "PTR Species",
       "type": "Item",
       "name": "species",
-      "path": "packs/species.db",
+      "path": "packs/species",
       "system": "ptu"
     }, 
     {
       "label": "PTR Macros",
       "type": "Macro",
       "name": "macros",
+      "path": "packs/macros",
       "system": "ptu"
     },
     {
       "label": "PTR References",
       "type": "Item",
       "name": "references",
+      "path": "packs/references",
       "system": "ptu"
     },
     {
       "label": "PTR Spirit Actions",
       "type": "Item",
       "name": "spirit-actions",
+      "path": "packs/spirit-actions",
       "system": "ptu"
     },
     {
       "label": "PTR Journals",
       "type": "JournalEntry",
       "name": "journals",
+      "path": "packs/journals",
       "system": "ptu"
     }
   ],
@@ -211,5 +222,5 @@
   "url": "https://github.com/pokemon-tabletop-reunited/ptr1e",  
   "manifest": "https://github.com/pokemon-tabletop-reunited/ptr1e/releases/latest/download/system.json",
   "changelog": "https://github.com/pokemon-tabletop-reunited/ptr1e/raw/master/changelog.md",
-  "download": "https://github.com/pokemon-tabletop-reunited/ptr1e/releases/latest/download/system.zip"
+  "download": "https://github.com/pokemon-tabletop-reunited/ptr1e/releases/download/4.5.0/system.zip"
 }

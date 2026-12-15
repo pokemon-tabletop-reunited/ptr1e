@@ -1,0 +1,95 @@
+{
+  "name": "Proper Care",
+  "system": {
+    "origin": "",
+    "effect": "You gain additional bonuses to using Restoratives and Features while in a @UUID[Compendium.ptu.edges.Item.j6KUhupcGmKRD1wr]{Field Clinic}, Poke Center, Hospital, or other dedicated healing space that lets you access supplies.\n»» When you trigger @UUID[Compendium.ptu.feats.Item.beL0mQ0ddaiE24tt]{First Aid Expertise} here, the injury that is Removed does not count towards the total number of Injuries that may be removed each day.\n»» When you trigger @UUID[Compendium.ptu.feats.Item.G3FxaPfnkNH88PiA]{Nurse} here, @UUID[Compendium.ptu.items.Item.kTXHG6L2b6NzrWQY]{Bandages} cure 1 Injury after three hours, in addition the injury healed after 6 hours.\n»» All Restoratives heal an additional 5 Hit Points. This stacks with the bonus granted by Field Clinic.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "proper-care",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.524Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "I'm a Doctor Rank 1",
+      "Field Clinic",
+      "Expert Medicine Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Medic",
+    "name": "Proper Care",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "I'm a Doctor Rank 1, Field Clinic, Expert Medicine Education",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079029,
+    "modifiedTime": 1797210815629,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 50200000,
+  "_id": "iqPfq91Cv45iNHqq",
+  "folder": null
+}

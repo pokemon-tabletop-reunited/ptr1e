@@ -55,6 +55,15 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		data['natures'] = CONFIG.PTU.data.natureData;
 
 		data["ballStyle"] = this.ballStyle;
+		data.hasTrainer = !!this.actor.trainer;
+
+		data["loafingWarning"] = ""
+		const trainerMinCommand = Math.clamp((this.actor.trainer?.system?.skills?.command?.value?.total ?? 0), 1, 6) + (this.actor.trainer?.system?.skills?.command?.modifier?.total ?? 0);
+		if (data.hasTrainer && this.actor.hasCondition("loafing")) {
+			data["loafingWarning"] = game.i18n.format("PTU.Action.Loafing");
+		} else if (data.hasTrainer && game.settings.get("ptu", "automation.commandChecks") && this.actor.system.commandDC > trainerMinCommand) {
+			data["loafingWarning"] = game.i18n.format("PTU.Loafing.Warning", {dc: this.actor.system.commandDC}); 
+		}
 
 		const IWR = this.actor.iwr;
 		data.effectiveness = {
@@ -159,24 +168,67 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		sheetData.effects = effects;
 		sheetData.conditions = conditions;
 		sheetData.contestmoves = contestmoves;
-		sheetData.spiritactions = spiritactions;
 		sheetData.items = items;
+
+		// Augment spirit actions with phantom entries from the compendium cache
+		// (those not yet owned by this actor).
+		if (game.settings.get("ptu", "variant.spiritPlaytest")) {
+			const cache = game.ptu?.spiritActionCache;
+			if (cache?.length) {
+				const ownedSlugs = new Set(spiritactions.map(sa => sa.system?.slug).filter(Boolean));
+				for (const sa of cache) {
+					if (ownedSlugs.has(sa.system?.slug)) continue;
+					// Reuse the phantom created during prepareRuleElements (which also registered its rules
+					// into actor.synthetics). Fall back to creating a new one if the cache wasn't ready yet.
+					const existing = this.actor._phantomItems.get(sa.id);
+					if (existing) {
+						spiritactions.push(existing);
+					} else {
+						const data = sa.toObject();
+						foundry.utils.setProperty(data, 'flags.ptu.phantom', true);
+						foundry.utils.setProperty(data, 'flags.ptu.sourceUuid', sa.uuid);
+						const phantomItem = new Item.implementation(data, { parent: this.actor, temporary: true });
+						spiritactions.push(phantomItem);
+						this.actor._phantomItems.set(data._id, phantomItem);
+					}
+				}
+			}
+		}
+
+		// Split and sort spirit actions into three categories.
+		// Sort order within each category: owned first, then by cost ascending, then by name.
+		const spiritActionSort = (a, b) => {
+			const aPhantom = a.flags?.ptu?.phantom ? 1 : 0;
+			const bPhantom = b.flags?.ptu?.phantom ? 1 : 0;
+			if (aPhantom !== bPhantom) return aPhantom - bPhantom;
+			const aCost = Number(a.system?.cost) || 0;
+			const bCost = Number(b.system?.cost) || 0;
+			if (aCost !== bCost) return aCost - bCost;
+			return (a.name ?? "").localeCompare(b.name ?? "");
+		};
+		sheetData.spiritactions = {
+			onTurn: spiritactions.filter(sa => !sa.system?.frequency?.modifiers?.reaction && !sa.system?.actionCost?.extended).sort(spiritActionSort),
+			reaction: spiritactions.filter(sa => sa.system?.frequency?.modifiers?.reaction).sort(spiritActionSort),
+			extended: spiritactions.filter(sa => sa.system?.actionCost?.extended).sort(spiritActionSort),
+		};
 
 		sheetData.actions = await (async () => {
 			const moves = [];
 			const struggles = [];
+			const maneuvers = [];
 			const effects = {};
 
-			for (const statistic of this.actor.attacks) {
-				if (statistic.item.system.isStruggle) struggles.push(statistic.item);
-				else moves.push(statistic.item);
+			for (const move of this.actor.attacks) {
+				if (move.system.isStruggle) struggles.push(move);
+				else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(move);
+				else moves.push(move);
 
-				const effect = statistic.item.system.effect + (statistic.item.effectReference ? "<br/></br>" + statistic.item.effectReference : "");
-				//effects[statistic.item.id] = await TextEditor.enrichHTML(effect, {async: true});
+				const effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
+				//effects[move.id] = await TextEditor.enrichHTML(effect, {async: true});
 			}
 
 			return {
-				moves: moves.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)), struggles, effects
+				moves: moves.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)), struggles, maneuvers, effects
 			}
 		})();
 
@@ -191,17 +243,17 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		this._itemSummaryRenderer.activateListeners(html);
 
 		$(html).find('nav .tooltip').tooltipster({
-			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+			theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 			position: 'right'
 		});
 
 		$(html).find('.tag.tooltip').tooltipster({
-			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+			theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 			position: 'top'
 		});
 
 		$(html).find('input[name="system.boss.bars"]').tooltipster({
-			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+			theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 			position: 'bottom',
 			content: game.i18n.localize("PTU.BossBarTooltip")
 		});
@@ -215,7 +267,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			const $children = $html.find('.mod-tooltip');
 			if ($children.length > 0) {
 				$html.tooltipster({
-					theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
+					theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
 					position: $children.data('position') || 'bottom',
 					content: `<div class="mod-tooltip">${$children.html()}</div>`,
 					contentAsHTML: true,
@@ -232,31 +284,69 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		}
 
 		// Everything below here is only needed if the sheet is editable
-		if (!this.options.editable) return;
+		if (!this.options.editable || !this.isEditable) return;
+
+		html.find('.apply-pending-xp').click(async (event) => {
+			event.preventDefault();
+			const { exp, pendingExp } = this.actor.system.level;
+			if (!pendingExp) return;
+
+			const capLevel = this.actor.attributes.level.cap.current;
+			const capExp = CONFIG.PTU.data.levelProgression[capLevel] ?? Infinity;
+			const maxApplicable = Math.max(0, capExp - exp);
+			const applyExp = Math.min(pendingExp, maxApplicable);
+			const remainingPending = pendingExp - applyExp;
+
+			if (applyExp == 0 && remainingPending > 0) {
+				new Promise((resolve, reject) => {
+					foundry.applications.api.DialogV2.confirm({
+						title: game.i18n.localize("PTU.LevelCapReached.Title"),
+						content: game.i18n.format("PTU.LevelCapReached.Content", { name: this.actor.name, levelCap: capLevel }),
+						yes: {
+							label: game.i18n.localize("PTU.LevelCapReached.Yes"),
+							callback: ()=> resolve()
+						},
+						no: {
+							label: game.i18n.localize("PTU.LevelCapReached.No"),
+							callback: ()=> reject()
+						}
+					})
+				}).then(()=>this.actor.update({
+					"system.level.exp": exp + pendingExp,
+					"system.level.pendingExp": 0,
+			  })).catch(()=>{});
+				return;
+			}
+
+			await this.actor.update({
+				"system.level.exp": exp + applyExp,
+				"system.level.pendingExp": remainingPending,
+			});
+		});
 
 		html.find('.rollable.skill').click(this._onSkillRoll.bind(this));
-		html.find('.rollable.move').click(async (event) => {
-			const attackId = $(event.currentTarget).closest("li.item").data("item-id");
-			const attack = this.actor.attacks.get(attackId);
-			if (!attack) return;
 
-			await attack.roll?.({
-				event, callback: async (rolls, targets, msg, event) => {
-					if (!game.settings.get("ptu", "autoRollDamage")) return;
-
-					const params = {
-						event,
-						options: msg.context.options ?? [],
-						actor: msg.actor,
-						targets: msg.targets,
-						rollResult: msg.context.rollResult ?? null,
-					}
-					const result = await attack.damage?.(params);
-					if (result === null) {
-						return await msg.update({ "flags.ptu.resolved": false })
-					}
-				}
+		// Level Up button (pokemonAdvancement LevelTied variant)
+		html.find('.ptu-level-up').click(async (event) => {
+			event.preventDefault();
+			if (game.settings.get("ptu", "variant.pokemonAdvancement") !== "level-tied") return;
+			const { softCap, current, exp } = this.actor.system.level;
+			if (current >= softCap) return;
+			const newExp = CONFIG.PTU.data.levelProgression[softCap] ?? exp;
+			if (newExp <= exp) return;
+			await this.actor.update({
+				"system.level.exp": newExp,
+				"system.level.pendingExp": 0,
 			});
+		});
+		// Generic use handler for all items (spirit actions, and future item types).
+		// Covers the .item-icon.rollable elements rendered by item-display-partial for non-move items.
+		// Phantom items are used directly (without materializing), matching phantom struggle behaviour.
+		html.find('.item .item-icon').click(async (event) => {
+			const itemId = $(event.currentTarget).closest("li.item").data("item-id");
+			const item = this._getOwnedItemByRealId(itemId) ?? this.actor.phantomItems?.get(itemId);
+			if (!item?.use) return;
+			await item.use({ event });
 		});
 		html.find('.rollable.save').click(this._onSaveRoll.bind(this));
 
@@ -272,14 +362,19 @@ export class PTUPokemonSheet extends PTUActorSheet {
 
 		html.find('.item-to-chat').click((ev) => {
 			const li = $(ev.currentTarget).parents('.item');
-			const item = this.actor.items.get(li.data('itemId'));
+			const itemId = li.data('itemId');
+			const item = this.actor.items.get(itemId)
+				?? this.actor.phantomItems?.get(itemId)
+				?? this.actor.attacks?.get(itemId);
 			return item?.sendToChat?.();
 		});
 
 		// Update Inventory Item
-		html.find('.item-edit').click((ev) => {
+		html.find('.item-edit').click(async (ev) => {
 			const li = $(ev.currentTarget).parents('.item');
-			const item = this.actor.items.get(li.data('itemId'));
+			const itemId = li.data('itemId');
+			const item = this._getOwnedItemByRealId(itemId) ?? await this._materializePhantomItem(itemId);
+			if (!item) return;
 			item.sheet.render(true);
 		});
 
@@ -301,36 +396,50 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		// Convert jQuery object to HTMLElement for v13 compatibility
 		const htmlElement = html instanceof jQuery ? html[0] : html;
 		
-		foundry.applications.ux.ContextMenu.implementation.create(this, htmlElement, ".move-item", [
+		foundry.applications.ux.ContextMenu.implementation.create(this, htmlElement, ".item", [
 			{
 				name: "Roll",
 				icon: '<i class="fas fa-dice"></i>',
+				condition: (el) => {
+					const item = this._getOwnedItemByRealId(el.dataset.itemId) ?? this.actor.attacks?.get(el.dataset.itemId);
+					return !!item?.rollable;
+				},
 				callback: this.#onMoveRoll.bind(this),
 			},
 			{
 				name: "Send to Chat",
 				icon: '<i class="fas fa-comment"></i>',
+				condition: (el) => {
+					const itemId = el.dataset.itemId;
+					return !!this._getOwnedItemByRealId(itemId) || !!this.actor.phantomItems?.get(itemId);
+				},
 				callback: (ev) => {
 					const li = ev.closest('.item');
 					const itemId = li.dataset.itemId;
-					const item = this.actor.items.get(itemId);
+					const item = this._getOwnedItemByRealId(itemId) ?? this.actor.phantomItems?.get(itemId);
 					return item?.sendToChat?.();
 				}
 			},
 			{
 				name: "Edit",
 				icon: '<i class="fas fa-edit"></i>',
-				callback: (ev) => {
+				callback: async (ev) => {
 					const li = ev.closest('.item');
 					const itemId = li.dataset.itemId;
-					const item = this.actor.items.get(itemId);
+					const item = this._getOwnedItemByRealId(itemId) ?? await this._materializePhantomItem(itemId);
+					if (!item) return;
 					item.sheet.render(true);
 				}
 			},
 			{
 				name: "Delete",
 				icon: '<i class="fas fa-trash"></i>',
-				callback: this._onItemDelete.bind(this),
+				condition: (el) => !!this._getOwnedItemByRealId(el.dataset.itemId),
+				callback: (el) => {
+					const item = this._getOwnedItemByRealId(el.dataset.itemId);
+					if (!item) return;
+					return item.delete();
+				},
 			},
 		], { jQuery: false })
 	}
@@ -375,7 +484,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 	_onItemDelete(event) {
 		const li = $(event.currentTarget).parents('.item');
 		const itemId = li.data('itemId');
-		const item = this.actor.items.get(itemId);
+		const item = this._getOwnedItemByRealId(itemId);
 		if (!item) throw new Error(`Item ${itemId} not found`);
 
 		const deleteItem = async () => {

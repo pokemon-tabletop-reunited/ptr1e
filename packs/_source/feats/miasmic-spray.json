@@ -1,0 +1,101 @@
+{
+  "name": "Miasmic Spray",
+  "system": {
+    "origin": "",
+    "effect": "Trigger - You hit with Acid, Clear Smog, Sludge Bomb, Sludge Wave, or Toxic; or use Acid Armor:  \nThe Effect of this feature depends on the triggering move.\nAcid:  Instead of its usual effect, Acid lowers the Special Defense of all targets hit by -2 Combat Stages.\nClear Smog:  Clear Smog’s target loses 5 HP for each combat stage lost.\nSludge Bomb:  The Target receives a -3 penalty to Accuracy Rolls until the end of your next turn.\nSludge Wave:  All targets in Sludge Wave's Burst are Slowed until the end of their next turn.\nToxic:  The target's Badly Poison Hit Point Loss begins at 10 instead of 5.\nAcid Armor:  You are not slowed while liquefied and resist all special damage one step.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1
+      }
+    ],
+    "enabled": true,
+    "slug": "miasmic-spray",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.742Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "2 AP - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Miasma’s Call",
+      "Master Stealth or Guile"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Miasmic",
+    "automation": [],
+    "name": "Miasmic Spray",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Miasma’s Call, Master Stealth or Guile"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078983,
+    "modifiedTime": 1797210815861,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 52300000,
+  "_id": "k86xaoIgUXrfaNkB"
+}

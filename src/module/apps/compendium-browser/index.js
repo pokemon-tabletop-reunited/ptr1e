@@ -1,5 +1,6 @@
 import { sluggify } from "../../../util/misc.js";
 import { Progress } from "../../../util/progress.js";
+import { getActiveContentSetKeys, buildHiddenSlugs, isHiddenByContentSet } from "../../../util/content-sets.js";
 import * as browserTabs from "./tabs/index.js";
 import noUiSlider from "../../../../static/js/nouislider.mjs"
 class PackLoader {
@@ -17,6 +18,10 @@ class PackLoader {
         Item: {}
     };
     loadedSources = [];
+    loadedIndeces = {
+        Actor: {},
+        Item: {}
+    };
 
     constructor() {
         this.sourcesSettings = game.settings.get("ptu", "compendiumBrowserSources");
@@ -29,12 +34,14 @@ class PackLoader {
      */
     async *loadPacks(documentType, packs, indexFields) {
         this.loadedPacks[documentType] ??= {};
+        this.loadedIndeces[documentType] ??= {};
         const sources = this.#getSources();
 
         const progress = new Progress({ steps: packs.length });
         for (const packId of packs) {
             let data = this.loadedPacks[documentType][packId];
-            if (data) {
+            let indeces = this.loadedIndeces[documentType][packId] ?? new Set();
+            if (data && indeces.intersection(new Set(indexFields)).size === indexFields.length) {
                 const { pack } = data;
                 progress.advance(game.i18n.format("PTU.CompendiumBrowser.ProgressBar.LoadingPack", { pack: pack?.metadata.label ?? "" }));
             }
@@ -47,12 +54,15 @@ class PackLoader {
                 progress.advance(game.i18n.format("PTU.CompendiumBrowser.ProgressBar.LoadingPack", { pack: pack.metadata.label }));
                 if (pack.documentName !== documentType) continue;
 
-                const index = await pack.getIndex({ fields: indexFields });
+                const combinedIndeces = [...indeces.union(new Set(indexFields))];
+
+                const index = await pack.getIndex({ fields: combinedIndeces });
                 const firstResult = index.contents.at(0) ?? {};
                 if (firstResult.system) {
                     const filteredIndex = this.#createFilteredIndex(index, sources);
                     data = { pack, index: filteredIndex };
                     this.loadedPacks[documentType][packId] = data;
+                    this.loadedIndeces[documentType][packId] = new Set(combinedIndeces);
                 }
                 else {
                     ui.notifications.warn(game.i18n.format("PTU.CompendiumBrowser.PackNotLoaded", { pack: pack.collection }));
@@ -81,6 +91,20 @@ class PackLoader {
     reset() {
         this.loadedPacks = { Actor: {}, Item: {} };
         this.loadedSources = [];
+    }
+
+    /**
+     * When content set filtering is active, removes lower-priority duplicates from the index data.
+     * Items whose slug is overridden by a higher-priority content set item are excluded.
+     * @template T
+     * @param {T[]} indexData  Array of index entries that each have `slug`, `contentSet`, and `replacesSlug` fields.
+     * @returns {T[]}
+     */
+    applyContentSetFilter(indexData) {
+        if (!game.settings.get("ptu", "contentSetsEnabled")) return indexData;
+        const activeSetKeys = getActiveContentSetKeys();
+        const hiddenSlugs = buildHiddenSlugs(activeSetKeys, indexData);
+        return indexData.filter(entry => !isHiddenByContentSet(entry.slug, entry.contentSet, hiddenSlugs, activeSetKeys));
     }
 
     /**
@@ -184,6 +208,10 @@ class PackLoader {
 }
 
 class CompendiumBrowser extends Application {
+    #renderInFlight = false;
+    #pendingReplace = false;
+    #searchDebounceTimer = null;
+
     constructor(options = {}) {
         super(options);
 
@@ -198,6 +226,7 @@ class CompendiumBrowser extends Application {
             items: new browserTabs.Items(this),
             moves: new browserTabs.Moves(this),
             pokeEdges: new browserTabs.PokeEdges(this),
+            capabilities: new browserTabs.Capabilities(this),
             species: new browserTabs.Species(this),
             effects: new browserTabs.Effects(this),
         }
@@ -216,7 +245,7 @@ class CompendiumBrowser extends Application {
             id: "compendium-browser",
             classes: [],
             template: "systems/ptu/static/templates/apps/compendium-browser/compendium-browser.hbs",
-            width: 800,
+            width: 900,
             height: 700,
             resizable: true,
             dragDrop: [{ dragSelector: "ul.item-list > li.item" }],
@@ -264,7 +293,7 @@ class CompendiumBrowser extends Application {
 
         const loadDefault = {
             "ptu.abilities": true,
-            "ptu.capabilities": false,
+            "ptu.capabilities": true,
             "ptu.edges": true,
             "ptu.effects": true,
             "ptu.feats": true,
@@ -345,6 +374,7 @@ class CompendiumBrowser extends Application {
 
         if (tabName === "settings") {
             await this.packLoader.updateSources(this.loadedPacksAll());
+            if (this.activeTab !== tabName) return;
             return await this.render(true);
         }
 
@@ -356,6 +386,7 @@ class CompendiumBrowser extends Application {
 
         if (!currentTab.isInitialized) {
             await currentTab.init();
+            if (this.activeTab !== tabName) return;
         }
 
         await this.render(true, { focus: true });
@@ -398,12 +429,35 @@ class CompendiumBrowser extends Application {
             if (form) {
                 html.querySelector(".compendium-browser-settings button.save-settings")?.addEventListener("click", async () => {
                     const formData = foundry.utils.flattenObject(new FormDataExtended(form).object);
+
+                    // Save compendium pack load settings
                     for (const [t, packs] of Object.entries(this.settings)) {
                         for (const [key, pack] of Object.entries(packs)) {
                             pack.load = formData[key] ?? pack.load;
                         }
                     }
                     await game.settings.set("ptu", "compendiumBrowserPacks", this.settings);
+
+                    // Save content set settings and reload if anything changed
+                    const prevEnabled = game.settings.get("ptu", "contentSetsEnabled");
+                    const newEnabled = !!(formData["content-sets-enabled"]);
+                    const prevSets = game.settings.get("ptu", "enabledContentSets");
+                    const newSets = {};
+                    for (const key of Object.keys(CONFIG.PTU.contentSets)) {
+                        newSets[key] = !!(formData[`content-set-${key}`]);
+                    }
+
+                    const contentSetsChanged =
+                        prevEnabled !== newEnabled ||
+                        Object.keys(newSets).some(k => !!prevSets[k] !== newSets[k]);
+
+                    await game.settings.set("ptu", "contentSetsEnabled", newEnabled);
+                    await game.settings.set("ptu", "enabledContentSets", newSets);
+
+                    if (contentSetsChanged) {
+                        ui.notifications.info("PTU.CompendiumBrowser.ContentSets.ReloadRequired", { permanent: true, localize: true });
+                        return;
+                    }
 
                     // for (const [key, source] of Object.entries(this.packLoader.sourcesSettings.sources)) {
                     //     if (!source || source.name === null || source.name === undefined || source.name.trim() === "") {
@@ -464,7 +518,10 @@ class CompendiumBrowser extends Application {
             search.addEventListener("input", () => {
                 currentTab.filterData.search.text = search.value;
                 this.#clearScrollLimit();
-                this.#renderResultList({ replace: true });
+                clearTimeout(this.#searchDebounceTimer);
+                this.#searchDebounceTimer = setTimeout(() => {
+                    this.#renderResultList({ replace: true });
+                }, 250);
             });
         }
 
@@ -510,6 +567,18 @@ class CompendiumBrowser extends Application {
                 currentTab.filterData.selects.category.selected = categorySelect.value;
                 this.#clearScrollLimit(true);
             });
+        }
+
+        // Generic handler for any select whose name matches a key in filterData.selects
+        if (currentTab.filterData.selects) {
+            for (const [selectName, selectData] of Object.entries(currentTab.filterData.selects)) {
+                const el = controlArea.querySelector(`select[name=${selectName}]`);
+                if (el) el.addEventListener("change", () => {
+                    if (!currentTab.filterData.selects?.[selectName]) return;
+                    currentTab.filterData.selects[selectName].selected = el.value;
+                    this.#clearScrollLimit(true);
+                });
+            }
         }
 
         // Clear all filters button
@@ -739,6 +808,11 @@ class CompendiumBrowser extends Application {
             }
         }
 
+        // Export to Rolltable button
+        controlArea.querySelector("button.export-to-rolltable")?.addEventListener("click", () => {
+            this.#exportToRolltable();
+        });
+
         const list = html.querySelector(".tab.active ul.item-list");
         if (!list) return;
         list.addEventListener("scroll", async () => {
@@ -756,31 +830,46 @@ class CompendiumBrowser extends Application {
     }
 
     async #renderResultList({ list, start = 0, replace = false } = {}) {
-        /** @type {import('./tabs/base.js').CompendiumBrowserTab} */
-        const currentTab = this.activeTab !== "settings" ? this.tabs[this.activeTab] : null;
-        const html = this.element[0]
-        if (!currentTab) return;
-
-        if (!list) {
-            const listElement = html.querySelector(".tab.active ul.item-list");
-            if (!listElement) return;
-            list = listElement;
+        // Guard against concurrent renders: skip scroll appends while one is in flight;
+        // for replace (search/filter), flag it so we re-run once the current render finishes.
+        if (this.#renderInFlight) {
+            if (replace) this.#pendingReplace = true;
+            return;
         }
+        this.#renderInFlight = true;
 
-        const newResults = await currentTab.renderResult(start);
-        this.#activateResultListeners(newResults);
+        try {
+            /** @type {import('./tabs/base.js').CompendiumBrowserTab} */
+            const currentTab = this.activeTab !== "settings" ? this.tabs[this.activeTab] : null;
+            const html = this.element[0];
+            if (!currentTab) return;
 
-        const fragment = document.createDocumentFragment();
-        fragment.append(...newResults);
-        if (replace) {
-            list.replaceChildren(fragment);
-        }
-        else {
-            list.append(fragment);
-        }
+            if (!list) {
+                const listElement = html.querySelector(".tab.active ul.item-list");
+                if (!listElement) return;
+                list = listElement;
+            }
 
-        for (const dragDropHandler of this._dragDrop) {
-            dragDropHandler.bind(html);
+            const newResults = await currentTab.renderResult(start);
+            this.#activateResultListeners(newResults);
+
+            const fragment = document.createDocumentFragment();
+            fragment.append(...newResults);
+            if (replace) {
+                list.replaceChildren(fragment);
+            } else {
+                list.append(fragment);
+            }
+
+            for (const dragDropHandler of this._dragDrop) {
+                dragDropHandler.bind(html);
+            }
+        } finally {
+            this.#renderInFlight = false;
+            if (this.#pendingReplace) {
+                this.#pendingReplace = false;
+                this.#renderResultList({ replace: true });
+            }
         }
     }
 
@@ -821,7 +910,17 @@ class CompendiumBrowser extends Application {
                 uuid: item.dataset.entryUuid,
             })
         );
-        item.addEventListener(
+        // Disable pointer events once the drag is in motion so drops can pass
+        // through the browser to the canvas or windows underneath it.
+        // Using the first window dragover means we wait until the drag is genuinely
+        // established rather than relying on timing.
+        window.addEventListener("dragover", () => {
+            this.element.css({ pointerEvents: "none" });
+        }, { once: true });
+
+        // Listen on window so dragend is always caught, even if the dragged element
+        // gets replaced by a re-render or the drag ends outside the browser.
+        window.addEventListener(
             "dragend",
             () => {
                 window.setTimeout(() => {
@@ -832,11 +931,6 @@ class CompendiumBrowser extends Application {
             },
             { once: true }
         );
-    }
-
-    _onDragOver(event) {
-        super._onDragOver(event);
-        this.element.css({ pointerEvents: "none" });
     }
 
     async #resetInitializedTabs() {
@@ -871,12 +965,26 @@ class CompendiumBrowser extends Application {
 
     getData() {
         const activeTab = this.activeTab;
-        if (activeTab === "settings") return {
-            tab: "settings",
-            user: game.user,
-            settings: {
-                settings: this.settings,
-                sources: this.packLoader.sourcesSettings,
+        if (activeTab === "settings") {
+            const contentSetsConfig = CONFIG.PTU.contentSets;
+            const enabledContentSets = game.settings.get("ptu", "enabledContentSets");
+            const contentSetsEnabled = game.settings.get("ptu", "contentSetsEnabled");
+            const sets = Object.fromEntries(
+                Object.entries(contentSetsConfig)
+                    .sort(([, a], [, b]) => a.priority - b.priority)
+                    .map(([key, cfg]) => [key, { label: cfg.label, enabled: !!enabledContentSets[key] }])
+            );
+            return {
+                tab: "settings",
+                user: game.user,
+                settings: {
+                    settings: this.settings,
+                    sources: this.packLoader.sourcesSettings,
+                    contentSets: {
+                        enabled: contentSetsEnabled,
+                        sets,
+                    }
+                },
             }
         }
 
@@ -892,6 +1000,140 @@ class CompendiumBrowser extends Application {
 
         return {
             user: game.user
+        }
+    }
+
+    async #exportToRolltable() {
+        const activeTab = this.activeTab;
+        if (activeTab === "settings" || !this.dataTabsList.includes(activeTab)) return;
+
+        const currentTab = this.tabs[activeTab];
+        if (!currentTab?.isInitialized) {
+            ui.notifications.warn("Tab not yet initialized.");
+            return;
+        }
+
+        const allData = currentTab.getAllFilteredData();
+        if (allData.length === 0) {
+            ui.notifications.warn("No items to export.");
+            return;
+        }
+
+        const tableOptions = game.tables.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+        const defaultName = `${activeTab.titleCase()} Results`;
+
+        const result = await foundry.applications.api.DialogV2.prompt({
+            window: { title: `Export ${allData.length} items to Rolltable` },
+            content: `
+                <form class="export-rolltable-dialog">
+                    <div class="form-group">
+                        <label>Mode</label>
+                        <div class="form-fields" style="flex-direction: column; gap: 0.5rem;">
+                            <label style="font-weight: normal;"><input type="radio" name="mode" value="create" checked> Create New Rolltable</label>
+                            <label style="font-weight: normal;"><input type="radio" name="mode" value="append"> Append to Existing</label>
+                            <label style="font-weight: normal;"><input type="radio" name="mode" value="overwrite"> Overwrite Existing</label>
+                        </div>
+                    </div>
+                    <div class="form-group create-section">
+                        <label>Table Name</label>
+                        <div class="form-fields">
+                            <input type="text" name="tableName" value="${defaultName}">
+                        </div>
+                    </div>
+                    <div class="form-group existing-section" style="display: none;">
+                        <label>Select Table</label>
+                        <div class="form-fields">
+                            <select name="tableId">
+                                ${tableOptions || '<option value="">No rolltables found</option>'}
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            `,
+            ok: {
+                label: "Export",
+                callback: (_event, button) => {
+                    const form = button.closest("form");
+                    const formData = new FormData(form);
+                    return {
+                        mode: formData.get("mode"),
+                        tableName: formData.get("tableName"),
+                        tableId: formData.get("tableId"),
+                    };
+                }
+            },
+            render: (_event, app) => {
+                const html = app.element;
+                const createSection = html.querySelector(".create-section");
+                const existingSection = html.querySelector(".existing-section");
+
+                html.querySelectorAll('input[name="mode"]').forEach(radio => {
+                    radio.addEventListener("change", () => {
+                        const mode = html.querySelector('input[name="mode"]:checked')?.value;
+                        createSection.style.display = mode === "create" ? "" : "none";
+                        existingSection.style.display = mode !== "create" ? "" : "none";
+                    });
+                });
+            }
+        });
+
+        if (!result) return;
+
+        // Build rolltable results from filtered data
+        const results = [];
+        for (const entry of allData) {
+            const { uuid } = entry;
+            const parts = uuid.split(".");
+            if (parts[0] !== "Compendium" || parts.length < 4) continue;
+
+            const documentCollection = `${parts[1]}.${parts[2]}`;
+            const documentId = parts[parts.length - 1];
+
+            results.push({
+                type: CONST.TABLE_RESULT_TYPES.COMPENDIUM,
+                documentCollection,
+                documentId,
+                weight: 1,
+                drawn: false,
+                range: [results.length + 1, results.length + 1],
+            });
+        }
+
+        if (results.length === 0) {
+            ui.notifications.warn("Could not build rolltable results from the current data.");
+            return;
+        }
+
+        if (result.mode === "create") {
+            const name = result.tableName?.trim() || defaultName;
+            await RollTable.create({
+                name,
+                formula: `1d${results.length}`,
+                results,
+            });
+            ui.notifications.info(`Created rolltable "${name}" with ${results.length} entries.`);
+        } else {
+            const table = game.tables.get(result.tableId);
+            if (!table) {
+                ui.notifications.error("Selected table not found.");
+                return;
+            }
+
+            if (result.mode === "overwrite") {
+                const existingIds = table.results.contents.map(r => r.id);
+                if (existingIds.length) await table.deleteEmbeddedDocuments("TableResult", existingIds);
+                await table.createEmbeddedDocuments("TableResult", results);
+                await table.update({ formula: `1d${results.length}` });
+                ui.notifications.info(`Overwrote "${table.name}" with ${results.length} entries.`);
+            } else {
+                const existingCount = table.results.size;
+                for (let i = 0; i < results.length; i++) {
+                    results[i].range = [existingCount + i + 1, existingCount + i + 1];
+                }
+                await table.createEmbeddedDocuments("TableResult", results);
+                await table.update({ formula: `1d${existingCount + results.length}` });
+                ui.notifications.info(`Appended ${results.length} entries to "${table.name}".`);
+            }
         }
     }
 

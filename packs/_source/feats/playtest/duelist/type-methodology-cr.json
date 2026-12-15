@@ -1,0 +1,95 @@
+{
+  "name": "Type Methodology",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: See Effect\nEffect: Effects depend on whether your Pokémon has the @UUID[Compendium.ptu.abilities.Item.7yg8Y7g7p8Uil1YT]{Tolerance} or @UUID[Compendium.ptu.abilities.Item.v7Kuq1b1d7bPqLcU]{Exploit} ability.\n- Whenever your Pokémon with Tolerance takes Super-Effective damage from a Tagged foe, your Pokémon may spend 2 Momentum to Resist that attack one step.\n- Whenever your Pokémon with Exploit deals Resisted damage to a Tagged foe, your Pokémon may spend 2 Momentum to increase the effectiveness of the attack one step.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "type-methodology-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "type-methodology",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.996Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "Scene x2 – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Effective Methods",
+      "Adept Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Duelist",
+    "name": "Type Methodology [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "6BFkQUukKEiABV4G",
+  "_id": "MRcJfnZvDM62Pn1V",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210812236,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

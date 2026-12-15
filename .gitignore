@@ -1,6 +1,7 @@
 # IDE
 .idea/
 .vs/
+.directory
 
 # Node Modules
 node_modules/
@@ -9,11 +10,14 @@ foundry.js
 
 # Release
 system.zip
-foundry-0.8.3.js
+foundry-*.js
+
+# Compiled CSS
+/static/css/main.css
+/css
+/images
 
 # FoundryVTT Packs - ignore database files but keep source
-/packs/**/_source/*
-/packs/*.json
 /packs/.gitignore
 /packs/README.md
 
@@ -31,3 +35,9 @@ foundry-0.8.3.js
 app/
 client
 common
+__pycache__
+scripts/*/
+
+import
+Makefile
+ptu.lock

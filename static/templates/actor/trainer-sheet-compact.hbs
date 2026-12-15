@@ -1,22 +1,23 @@
 <form class="{{cssClass}} container-fluid" autocomplete="off">
 
-    <div class="ball-themes element background {{ballStyle}}"></div>
-    <div class="ball-themes element gradient {{ballStyle}}"></div>
+    <div class="element background ball-themes ball-theme-{{ballStyle}}"></div>
+    <div class="element gradient ball-themes ball-theme-{{ballStyle}}"></div>
     <!-- Highlight Shape JS insert -->
-    <div class="ball-themes element light-color {{ballStyle}}"></div>
-    <div class="ball-themes element band {{ballStyle}}"></div>
+    <div class="element light-color ball-themes ball-theme-{{ballStyle}}"></div>
+    <div class="element band ball-themes ball-theme-{{ballStyle}}"></div>
 
-    <header class="sheet-header sheet-tabs ball-themes background {{ballStyle}}" data-group="primary">
+    <header class="sheet-header sheet-tabs background ball-themes ball-theme-{{ballStyle}}" data-group="primary">
         <nav class="tabs" data-group="primary">
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Stats" data-tab="stats"><i class="fas fa-bars-progress"></i></a>
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Inventory" data-tab="inventory"><i class="fas fa-backpack"></i></a>
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Features" data-tab="features"><i class="fas fa-crown"></i></a>
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Combat" data-tab="combat"><i class="fas fa-hand-fist"></i></a>
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Moves" data-tab="moves"><i class="fas fa-burst"></i></a>
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Contests" data-tab="contests"><i class="fas fa-award"></i></a>
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Extra" data-tab="extra"><i class="fas fa-gear"></i></a>
-            {{!-- <a class="item tooltip ball-themes {{ballStyle}}" title="Dex" data-tab="dex"><i class="fas fa-tablet-alt"></i></a> --}}
-            <a class="item tooltip ball-themes {{ballStyle}}" title="Effects" data-tab="effects"><i class="fas fa-stars"></i></a>
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Stats" data-tab="stats"><i class="fas fa-bars-progress"></i></a>
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Inventory" data-tab="inventory"><i class="fas fa-backpack"></i></a>
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Features" data-tab="features"><i class="fas fa-crown"></i></a>
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Combat" data-tab="combat"><i class="fas fa-hand-fist"></i></a>
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Moves" data-tab="moves"><i class="fas fa-burst"></i></a>
+            {{#if (getGameSetting "variant.useContestRules")}}<a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Contests" data-tab="contests"><i class="fas fa-award"></i></a>{{/if}}
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Extra" data-tab="extra"><i class="fas fa-gear"></i></a>
+            {{!-- <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Dex" data-tab="dex"><i class="fas fa-tablet-alt"></i></a> --}}
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Crafting" data-tab="crafting"><i class="fas fa-flask"></i></a>
+            <a class="item tooltip ball-themes ball-theme-{{ballStyle}}" title="Effects" data-tab="effects"><i class="fas fa-stars"></i></a>
         </nav>
     </header>
     <main class="sheet-body h-100">
@@ -27,7 +28,7 @@
                 <div class="d-flex skills">
                     <!-- Skills -->
                     <div class="swsh-box w-100 mb-2" style="height: fit-content;">
-                        <div class="swsh-header d-flex flex-row center-text ball-themes {{ballStyle}} highlight" style="padding:unset;">
+                        <div class="swsh-header d-flex flex-row center-text ball-themes ball-theme-{{ballStyle}} highlight" style="padding:unset;">
                             <div class="fb-30 mt-2 mb-2"><b>{{localize "PTU.SkillLabel"}}</b></div>
                             <div class="fb-15 mt-2 mb-2"><b>{{localize "PTU.SkillValue"}}</b></div>
                             <div class="fb-20 mt-2 mb-2"><b>{{localize "PTU.SkillRank"}}</b></div>
@@ -91,10 +92,10 @@
                     <div class="d-flex align-items-center flex-column h-100">
                         
                         <div class="swsh-box mb-2">
-                            <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row" style="justify-content: center;">
+                            <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 d-flex flex-row" style="justify-content: center;">
                                 <input class="fb-85" name="name" type="text" value="{{actor.name}}" placeholder="Name" style="border: unset;" />
                             </div>
-                            <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row center-text justify-content-between">
+                            <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 d-flex flex-row center-text justify-content-between">
                                 <div class="fb-25">
                                     <b>Temp HP</b>
                                 </div>
@@ -127,17 +128,13 @@
                         <!-- Action Points -->
                         <div class="w-100 level-box mt-1 mb-1">
                             <div class="swsh-box center-text" style="word-break: keep-all;">
-                                <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2">
                                     <h3 class="m-auto">{{localize "PTU.ActionPoints"}}</h3>
                                 </div>
                                 <div class="swsh-body justify-content-center">
-                                    <div class="w-100">
-                                        <input type="range" class="w-75 ap-range" 
-                                            value="{{actor.system.ap.value}}" data-dtype="Integer" min="0" max="{{actor.system.ap.max}}" step="1" />
-                                    </div>
                                     <div class="resource-content hp-info flexrow flex-group-right hp-info pt-1 pb-1">
                                         <div class="fb-30">
-                                            <input type="number" name="system.ap.value input" value="{{actor.system.ap.value}}"/>
+                                            <input type="number" name="system.ap.value" value="{{actor.system.ap.value}}"/>
                                         </div>
                                         <span>/</span>
                                         <div class="fb-30">
@@ -155,10 +152,32 @@
                             </div>
                         </div>
 
+                        {{#if ppVariant}}
+                        <!-- PP Pool -->
+                        <div class="w-100 mt-1">
+                            <div class="swsh-box">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2">
+                                    <h3 class="m-auto">PP</h3>
+                                </div>
+                                <div class="swsh-body justify-content-center">
+                                    <div class="resource-content hp-info flexrow flex-group-right hp-info pt-1 pb-1">
+                                        <div class="fb-30">
+                                            <input type="number" name="system.pp.value" value="{{actor.system.pp.value}}" min="0"/>
+                                        </div>
+                                        <span>/</span>
+                                        <div class="fb-30">
+                                            <input type="number" value="{{actor.system.pp.max}}" disabled/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{/if}}
+
                         <!-- Experience + Level -->
                         <div class="w-100 level-box mt-1 mb-1">
                             <div class="swsh-box" style="text-align: center; word-break: keep-all;">
-                                <div class="swsh-header ball-themes {{ballStyle}} highlight p-1">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight p-1">
                                     <div class="d-flex w-100 align-items-center justify-content-center" style="gap: 8px;">
                                         <div class="fb-10">
                                             <label for="system.level.current">{{localize "PTU.Level"}}:</label>
@@ -167,9 +186,19 @@
                                             <input class="p-0" type="text" name="system.level.current"
                                                 value="{{actor.system.level.current}}" data-dtype="Number" disabled />
                                         </div>
+                                        <div class="fb-30">
+                                            <label title="{{localize "PTU.LevelMaxControl"}}">{{localize "PTU.LevelMaxControl"}}</label>
+                                        </div>
+                                        <div class="fb-20 flexrow">
+                                            <input class="p-0" type="text" name="system.level.minControlLevel"
+                                                value="{{actor.system.level.minControlLevel}}" data-dtype="Number" disabled />
+                                            <span>–</span>
+                                            <input class="p-0" type="text" name="system.level.maxControlLevel"
+                                                value="{{actor.system.level.maxControlLevel}}" data-dtype="Number" disabled />
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="swsh-header ball-themes {{ballStyle}} highlight">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight">
                                     <div class="d-flex w-100 mt-2 mb-2 align-items-center justify-content-between ">
                                         {{#if (is true (getGameSetting "variant.useDexExp"))}}
                                         <div class="fb-30">
@@ -226,6 +255,30 @@
                                 </div>
                             </div>
                         </div>
+
+                        {{#if actor.isOwner}}
+                        <div class="w-100 mt-1 mb-1">
+                            <button type="button" class="open-trainer-level-up">
+                                <i class="fas fa-arrow-up"></i> Level Up
+                            </button>
+                        </div>
+                        {{/if}}
+
+                        {{#if (and (getGameSetting "automation.xpToTrainerPool") (gt actor.system.level.xpPool 0))}}
+                        <div class="w-100 level-box mt-1 mb-1">
+                            <div class="swsh-box" style="text-align: center; word-break: keep-all;">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight p-1">
+                                    <h3 class="m-auto">{{localize "PTU.XPPool"}}</h3>
+                                </div>
+                                <div class="swsh-body">
+                                    <div class="d-flex align-items-center justify-content-between pt-1 pb-1">
+                                        <span>{{localize "PTU.XPPool"}}: <strong>{{actor.system.level.xpPool}}</strong> XP</span>
+                                        <button type="button" class="open-xp-pool">{{localize "PTU.AllocateXPPool"}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{/if}}
                     </div>
                 </div>
             </div>
@@ -240,7 +293,7 @@
                         <div class="swsh-body w-100 p-0" style="display: block;">
                             {{#each columns.one as | category|}}
                                 {{#if (is category "Money")}}
-                                    <div class="swsh-header d-flex flex-row justify-content-between ball-themes {{../ballStyle}} highlight pt-2 pb-2">
+                                    <div class="swsh-header d-flex flex-row justify-content-between ball-themes ball-theme-{{../ballStyle}} highlight pt-2 pb-2">
                                         <div class="fb-48 center-self center-text">
                                             <b for="system.money" class="mb-0">{{localize "PTU.Money"}}</b>
                                         </div>
@@ -272,7 +325,7 @@
                         <div class="swsh-body w-100 p-0" style="display: block;">
                             {{#each columns.two as | category|}}
                                 {{#if (is category "Money")}}
-                                    <div class="swsh-header d-flex flex-row justify-content-between ball-themes {{../ballStyle}} highlight pt-2 pb-2">
+                                    <div class="swsh-header d-flex flex-row justify-content-between ball-themes ball-theme-{{../ballStyle}} highlight pt-2 pb-2">
                                         <div class="fb-48 center-self center-text">
                                             <b for="system.money" class="mb-0">{{localize "PTU.Money"}}</b>
                                         </div>
@@ -333,7 +386,7 @@
                     <div class="d-flex flex-column h-100">
                         <!-- Stats -->
                         <div class="w-100 stats swsh-box mb-2">
-                            <div class="d-flex flex-row swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
+                            <div class="d-flex flex-row swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2">
                                 <div class="fb-20 pt-2 pb-2 key stat-header">{{localize "PTU.StatsLabel"}}</div>
                                 <div class="fb-15 mt-2 mb-2">{{localize "PTU.StatsBase"}}</div>
                                 <div class="fb-20 mt-2 mb-2">{{localize "PTU.StatsLevelup"}}</div>
@@ -416,7 +469,7 @@
                         {{#if (or (gt effectiveness.weaknesses.length 0) (or (gt effectiveness.resistances.length 0) (gt effectiveness.immunities.length 0)))}}
                         <div class="swsh-box effectiveness mb-2 w-100">
                             <div
-                                class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                                class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                                 <b>{{localize "PTU.Typing"}}</b>
                             </div>
                             <div
@@ -425,7 +478,7 @@
                             </div>
                             {{#if (gt effectiveness.weaknesses.length 0) }}
                             <div
-                                class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                                class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                                 <b>{{localize "PTU.TypingWeaknesses"}}</b>
                             </div>
                             <div
@@ -443,7 +496,7 @@
                             <!-- Hide regular effective moves -->
                             {{!-- {{#if (gt actor.system.effectiveness.Normal.length 0) }}
                             <div
-                                class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                                class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                                 <b>{{localize "PTU.TypingNormal"}}</b>
                             </div>
                             <div class="swsh-body flexrow g-5 w-100 align-items-center">
@@ -459,7 +512,7 @@
                             {{/if}} --}}
                             {{#if (gt effectiveness.resistances.length 0) }}
                             <div
-                                class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                                class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                                 <b>{{localize "PTU.TypingResistances"}}</b>
                             </div>
                             <div
@@ -476,7 +529,7 @@
                             {{/if}}
                             {{#if (gt effectiveness.immunities.length 0) }}
                             <div
-                                class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                                class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                                 <b>{{localize "PTU.TypingImmunities"}}</b>
                             </div>
                             <div
@@ -496,7 +549,7 @@
 
                         <!-- Capabilities -->
                         <div class="swsh-box mb-2 w-100">
-                            <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                            <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                                 <b>{{localize "ITEM.TypeCapabilityPlural"}}</b>
                             </div>
                             <div class="swsh-body flex-row w-100 align-items-center" style="white-space: nowrap;">
@@ -529,7 +582,7 @@
                         <!-- Health -->
                         <div class="swsh-box mb-2 w-100 center-text" style="word-break: keep-all;">
                             <!-- Injuries -->
-                            <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
+                            <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2">
                                 <div class="d-flex flex-row w-100 mt-1 mb-1 justify-content-between align-items-center">
                                     <div class="fb-48">
                                         <label for="system.health.injuriesfeatsd">{{localize "PTU.Injuries"}}</label>
@@ -584,10 +637,10 @@
                             </div>
                         
                             <!-- Tick/HP Guidelines -->
-                            <div class="swsh-header justify-content-center center-text ball-themes {{ballStyle}} highlight pt-2">
+                            <div class="swsh-header justify-content-center center-text ball-themes ball-theme-{{ballStyle}} highlight pt-2">
                                 <b>HP Guidelines</b>
                             </div>
-                            <div class="swsh-header ball-themes {{ballStyle}} highlight pb-2">
+                            <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pb-2">
                                 <div class="d-flex flex-row w-100 hp-guidelines center-text justify-content-between align-items-center">
                                     <div class="fb-15">
                                         <label for="1/16th">1/16th</label>
@@ -641,7 +694,7 @@
 
                         <!-- Evasion -->
                         <div class="swsh-box mb-2 w-100" style="text-align: center; word-break: keep-all;">
-                            <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
+                            <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2">
                                 <div class="d-flex w-100 align-items-center justify-content-between">
                                     <div class="fb-33">
                                         <label for="system.evasion.physical">{{{localize "PTU.EvasionPhysical"}}}</label>
@@ -695,7 +748,7 @@
 
                         <!-- Save Checks -->
                             <div class="swsh-box mb-2">
-                                <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 justify-content-center">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 justify-content-center">
                                     <b>{{localize "PTU.SaveCheckLabel"}}</b>
                                 </div>
                                 <div class="swsh-body justify-content-between align-items-center">
@@ -709,7 +762,7 @@
                                             modOrigins=(getProperty actor.origins "system.modifiers.saveChecks.mod")}}
                                     </div>
                                     <div class="fb-48">
-                                        <button class="btn rollable save">{{localize "PTU.SaveCheckAction"}}</button>
+                                        <button class="btn rollable save" type="button">{{localize "PTU.SaveCheckAction"}}</button>
                                     </div>
                                 </div>
                             </div>
@@ -745,6 +798,13 @@
                             "ITEM.TypeStrugglePlural") type="move" items=actions.struggles ballStyle=ballStyle no-add=true}}
                         </div>
                     </div>
+
+                    <div class="swsh-box w-100 mt-2">
+                        <div class="swsh-body w-100" style="display: block;">
+                            {{> "systems/ptu/static/templates/partials/item-display-partial.hbs" title=(localize
+                            "ITEM.TypeManeuverPlural") type="move" items=actions.maneuvers ballStyle=ballStyle no-add=true}}
+                        </div>
+                    </div>
                 </div>
                 <div class="fb-0">
                     
@@ -752,6 +812,7 @@
             </div>
         </div>
 
+        {{#if (getGameSetting "variant.useContestRules")}}
         <!-- Contests Tab -->
         <div class="tab details contests h-100" data-group="primary" data-tab="contests">
             <!-- Moves -->
@@ -767,15 +828,15 @@
                 </div>
                 <div class="fb-48">
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <b>{{localize "PTU.Contests.Dice"}}</b>
                         </div>
                         <div class="swsh-body contest-dice-grid">
-                            <div class="header-item item ball-themes {{ballStyle}} highlight">{{localize "PTU.Contests.Type"}}</div>
-                            <div class="header-item item ball-themes {{ballStyle}} highlight">{{localize "PTU.Contests.Stats"}}</div>
-                            <div class="header-item item ball-themes {{ballStyle}} highlight">{{localize "PTU.Contests.Reserve"}}</div>
+                            <div class="header-item item ball-themes ball-theme-{{ballStyle}} highlight">{{localize "PTU.Contests.Type"}}</div>
+                            <div class="header-item item ball-themes ball-theme-{{ballStyle}} highlight">{{localize "PTU.Contests.Stats"}}</div>
+                            <div class="header-item item ball-themes ball-theme-{{ballStyle}} highlight">{{localize "PTU.Contests.Reserve"}}</div>
                             {{#each actor.system.contests.stats as |stat key|}}
-                                <div class="header-item item ball-themes {{../ballStyle}} highlight">{{capitalize key}}</div>
+                                <div class="header-item item ball-themes ball-theme-{{../ballStyle}} highlight">{{capitalize key}}</div>
                                 <div class="item">
                                     {{> "systems/ptu/static/templates/partials/mod-field.hbs"
                                     path=(concat "system.contests.stats." key ".stats.value")
@@ -794,7 +855,7 @@
                     </div>
                     <div class="swsh-box mb-2 w-100">
                         <div class="d-flex flexrow align-items-center">
-                            <b class="ball-themes {{ballStyle}} highlight pt-3 pb-3 fb-48 center-text">{{localize "PTU.Contests.Type"}}</b>
+                            <b class="ball-themes ball-theme-{{ballStyle}} highlight pt-3 pb-3 fb-48 center-text">{{localize "PTU.Contests.Type"}}</b>
                             <select name="system.contests.type" class="ml-2 mr-2 fb-40">
                                 {{selectOptions config.contestTypes selected=actor.system.contests.type localize=true}}
                             </select>
@@ -803,7 +864,7 @@
                     <div class="swsh-box mb-2 w-100">
                         <div class="d-flex flexrow">
                             <div class="fb-48 d-flex flexcol">
-                                <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center" style="flex: 0 0 33px;">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center" style="flex: 0 0 33px;">
                                     <b>{{localize "PTU.Contests.Voltage"}}</b>
                                 </div>
                                 <div class="w-100 d-flex justify-content-center">
@@ -817,7 +878,7 @@
                                 </div>
                             </div>
                             <div class="fb-48 d-flex flexcol">
-                                <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center" style="flex: 0 0 33px;">
+                                <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center" style="flex: 0 0 33px;">
                                     <b>{{localize "PTU.Contests.DiceTotal"}}</b>
                                 </div>
                                 <div class="w-100 d-flex justify-content-evenly pt-1 pb-1 center-text">
@@ -827,7 +888,7 @@
                         </div>
                     </div>
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center" style="flex: 0 0 33px;">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center" style="flex: 0 0 33px;">
                             <b>{{localize "PTU.Contests.Appeal"}}</b>
                         </div>
                         <div class="swsh-body d-flex align-items-center justify-content-center pt-1 pb-1">
@@ -844,6 +905,7 @@
                 </div>
             </div>
         </div>
+        {{/if}}
 
         <!-- Extra Tab -->
         <div class="tab details extra" data-group="primary" data-tab="extra">
@@ -851,10 +913,10 @@
                 <div class="fb-48">
                     <!-- Modifiers -->
                     <div class="swsh-box w-100 mb-2">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 center-text justify-content-center">
                             <b>{{localize "PTU.Modifiers.Label"}}</b>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pb-2 center-text justify-content-between">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pb-2 center-text justify-content-between">
                             <div class="fb-48">
                                 <label for="system.modifiers.initiative.value"><b>{{localize "PTU.Initiative"}} {{localize "PTU.Bonus"}}</b></label>
                             </div>
@@ -882,7 +944,7 @@
                                     modOrigins=(getProperty actor.origins "system.modifiers.statPoints.mod")}}
                             </div>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
                             <div class="fb-48">
                                 <label for="system.modifiers.acBonus"><b>{{localize "PTU.Accuracy"}} {{localize "PTU.Bonus"}}</b></label>
                             </div>
@@ -910,7 +972,7 @@
                                     modOrigins=(getProperty actor.origins "system.modifiers.critRange.mod")}}
                             </div>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
                             <div class="fb-48 center-text pl-2 pr-2">
                                 <label for="system.modifiers.effectRange.value"><b>{{localize "PTU.EffectRange"}} {{localize "PTU.Bonus"}}</b></label>
                             </div>
@@ -938,10 +1000,10 @@
                                     modOrigins=(getProperty actor.origins "system.modifiers.skillBonus.mod")}}
                             </div>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pt-2 center-text justify-content-center">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pt-2 center-text justify-content-center">
                             <label for="system.modifiers.damageReduction"><b>{{localize "PTU.DamageReduction"}}</b></label>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pb-2 center-text justify-content-between">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pb-2 center-text justify-content-between">
                             <div class="fb-48">
                                 <label for="system.modifiers.damageReduction.physical.value"><b>{{localize "PTU.Physical"}}</b></label>
                             </div>
@@ -969,7 +1031,7 @@
                                     modOrigins=(getProperty actor.origins "system.modifiers.damageReduction.special.mod")}}
                             </div>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
                             <div class="fb-33">
                                 <label for="system.modifiers.evasion.physical.value">
                                     <b>{{localize "PTU.EvasionPhysicalShort"}} {{localize "PTU.EvasionShort"}} {{localize "PTU.Bonus"}}</b>
@@ -1015,10 +1077,10 @@
                                     modOrigins=(getProperty actor.origins "system.modifiers.evasion.speed.mod")}}
                             </div>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pt-2 center-text justify-content-center">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pt-2 center-text justify-content-center">
                             <b>{{localize "PTU.BaseStatModifiers"}}</b>
                         </div>
-                        <div class="swsh-header d-flex flex-row ball-themes {{ballStyle}} highlight pb-2 center-text justify-content-between">
+                        <div class="swsh-header d-flex flex-row ball-themes ball-theme-{{ballStyle}} highlight pb-2 center-text justify-content-between">
                             <div class="fb-20 key stat-header"><b>{{localize "PTU.StatsLabel"}}</b></div>
                             <div class="fb-20"><b>{{localize "PTU.StatsBase"}}</b></div>
                             <div class="fb-20"><b>{{localize "PTU.StatsBaseMod"}}</b></div>
@@ -1058,7 +1120,7 @@
                     <!-- Boss Settings -->
                     <div class="swsh-box mb-2 w-100">
                         <div
-                            class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-evenly align-items-center">
+                            class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-evenly align-items-center">
                             <div class="fb-33">
                                 <label for="system.boss.is"><b>{{localize "PTU.BossIs"}}</b></label>
                             </div>
@@ -1087,10 +1149,10 @@
 
                     <!-- Skill Background -->
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 center-text justify-content-center">
                             <b>{{localize "PTU.SkillBackground"}}</b>
                         </div>
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pb-2 center-text justify-content-between">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pb-2 center-text justify-content-between">
                             <div class="fb-33">
                                 <label for="system.background.pathetic.one"><b>{{localize "PTU.SkillPathetic"}} 1</b></label>
                             </div>
@@ -1121,7 +1183,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
                             <div class="fb-50">
                                 <label for="system.background.novice"><b>{{localize "PTU.SkillNovice"}} {{localize "PTU.Skill"}}</b></label>
                             </div>
@@ -1148,7 +1210,7 @@
                 <div class="fb-48">
                     <!-- Bio -->
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-between">
                             <div class="fb-25 center-text">
                                 <label for="system.age"><b>{{localize "PTU.Age"}}</b></label>
                             </div>
@@ -1180,7 +1242,7 @@
 
                     <!-- Bio Boxes -->
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <label for="system.biography.physicalDescription"><b>{{localize "PTU.PhysicalDescription"}}</b></label>
                         </div>
                         <div class="swsh-body bio mt-1 mb-1">
@@ -1188,7 +1250,7 @@
                         </div>
                     </div>
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <label for="system.biography.background"><b>{{localize "PTU.Background"}}</b></label>
                         </div>
                         <div class="swsh-body bio mt-1 mb-1">
@@ -1196,7 +1258,7 @@
                         </div>
                     </div>
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <label for="system.biography.personality"><b>{{localize "PTU.Personality"}}</b></label>
                         </div>
                         <div class="swsh-body bio mt-1 mb-1">
@@ -1204,7 +1266,7 @@
                         </div>
                     </div>
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <label for="system.biography.goals"><b>{{localize "PTU.Goals"}}</b></label>
                         </div>
                         <div class="swsh-body bio mt-1 mb-1">
@@ -1212,7 +1274,7 @@
                         </div>
                     </div>
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <label for="system.biography.dreams"><b>{{localize "PTU.Dreams"}}</b></label>
                         </div>
                         <div class="swsh-body bio mt-1 mb-1">
@@ -1220,7 +1282,7 @@
                         </div>
                     </div>
                     <div class="swsh-box mb-2 w-100">
-                        <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <div class="swsh-header ball-themes ball-theme-{{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <label for="system.biography.obsessions"><b>{{localize "PTU.Obsessions"}}</b></label>
                         </div>
                         <div class="swsh-body bio mt-1 mb-1">
@@ -1271,6 +1333,21 @@
         </div> --}}
 
         <!-- Effects Tab -->
+        <!-- Crafting Tab -->
+        <div class="tab details crafting" data-group="primary" data-tab="crafting">
+            <div class="d-flex flex-row justify-content-between h-100 w-100">
+                <div class="w-100">
+                    <div class="swsh-box w-100">
+                        <div class="swsh-body w-100" style="display: block;">
+                            {{> "systems/ptu/static/templates/partials/item-display-partial.hbs" title=(localize
+                            "TYPES.Item.recipePlural") type="recipe" items=recipes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Effects & Conditions Tab -->
         <div class="tab details effects" data-group="primary" data-tab="effects">
             <div class="d-flex flex-row justify-content-between h-100 w-100">
                 <div class="fb-75">

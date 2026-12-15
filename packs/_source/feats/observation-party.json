@@ -1,0 +1,94 @@
+{
+  "name": "Observation Party",
+  "system": {
+    "origin": "",
+    "effect": "While they are in a Location in your Travel Archive, your Pokémon have the Ability you chose when gaining Travel Archive (@UUID[Compendium.ptu.abilities.Item.WZYBAssGyy370eLf]{Keen Eye} or @UUID[Compendium.ptu.abilities.Item.npbIziNlGUgPqn5M]{Perception}) and gain a +2 bonus to Perception Checks to notice the environment.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "observation-party",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.491Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Travel Archive",
+      "Adept Perception"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Chronicler",
+    "name": "Observation Party",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Travel Archive, Adept Perception",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079148,
+    "modifiedTime": 1797210811770,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 20100000,
+  "_id": "JVFZ0LNt8LX7PJ4k",
+  "folder": null
+}

@@ -4,9 +4,11 @@ import { registerSettings } from "../../module/system/index.js"
 import { registerHandlebarsHelpers } from "../handlebars.js"
 import { registerSheets } from "../sheets.js"
 import { registerTemplates } from "../templates.js"
-import { insurgenceData, sageData, uraniumData } from "../config/data/fangame-species-data.js"
 import { measureDistances } from "../../module/canvas/helpers.js"
-
+import { registerGithubSync, ptr1eGH } from "../../module/apps/github-sync/index.js"
+import TokenRulerPTU from '../../module/canvas/ruler.js'
+import { ContentSetRedirects } from "./content-set-redirects.js"
+import { buildActorPrereqContext, checkSinglePrereq } from "../../util/prereq-checker.js"
 
 export const Init = {
     listen() {
@@ -38,6 +40,12 @@ export const Init = {
             CONFIG.Actor.documentClass = PTUCONFIG.Actor.proxy;
             CONFIG.Item.documentClass = PTUCONFIG.Item.proxy;
 
+            // Register typed JournalEntryPage document classes
+            CONFIG.JournalEntryPage.documentClasses ??= {};
+            for (const [type, cls] of Object.entries(PTUCONFIG.JournalEntryPage.documentClasses)) {
+                CONFIG.JournalEntryPage.documentClasses[type] = cls;
+            }
+
             // Disable Active Effects
             CONFIG.ActiveEffect.documentClass = PTUCONFIG.ActiveEffect.documentClass
 
@@ -47,6 +55,9 @@ export const Init = {
             // Define Custom Token Object Class
             CONFIG.Token.objectClass = PTUCONFIG.Token.objectClass;
             CONFIG.Token.documentClass = PTUCONFIG.Token.documentClass;
+
+            // Use a custom TokenRuler for color-coded movement
+            CONFIG.Token.rulerClass = TokenRulerPTU;
 
             // Define Custom Roll classes
             CONFIG.Dice.rolls ??= []
@@ -59,13 +70,16 @@ export const Init = {
             // Define other custom UI classes
             CONFIG.ui.hotbar = PTUCONFIG.ui.hotbar.documentClass;
 
+            CONFIG.checkSinglePrereq = checkSinglePrereq;
+            CONFIG.buildActorPrereqContext = buildActorPrereqContext;
+
             // Insert templates into DOM tree so Applications can render into
-            if (document.querySelector("#ui-right") !== null) {
+            if (document.querySelector("body") !== null) {
                 // Template element for effects-panel
-                const uiRight = document.querySelector("#ui-right");
+                const body = document.querySelector("body");
                 const template = document.createElement("template");
                 template.setAttribute("id", "ptu-token-panel");
-                uiRight?.insertAdjacentElement("afterbegin", template);
+                body?.appendChild(template);
             }
 
             // Register stuff with the Foundry client
@@ -75,6 +89,32 @@ export const Init = {
             // registerKeybindings();
             registerSettings();
             registerTemplates();
+
+            // GitHub Sync — in-app commit/PR workflow for content contributors
+            registerGithubSync({
+                systemId: "ptu",
+                apiUrl: "https://vecna.ddns.net/ptr1e-github-foundry-sync",
+                documentTypes: {
+                    move:         "ptu.moves",
+                    ability:      "ptu.abilities",
+                    feat:         "ptu.feats",
+                    edge:         "ptu.edges",
+                    effect:       "ptu.effects",
+                    condition:    "ptu.effects",
+                    species:      "ptu.species",
+                    item:         "ptu.items",
+                    recipe:       "ptu.items",
+                    capability:   "ptu.capabilities",
+                    pokeedge:     "ptu.poke-edges",
+                    reference:    "ptu.references",
+                    spiritaction: "ptu.spirit-actions",
+                    journal:      "ptu.journals",
+                },
+                // Reuse PTU's existing devMode setting rather than registering a new one
+                devModeSettingKey: "devMode",
+                getReferencedDocuments: ptr1eGH.getReferencedDocuments,
+                transform: ptr1eGH.transform,
+            });
 
             if(game.settings.get("ptu", "devMode")) CONFIG.ui.items.prototype._onDragStart = _onDragStart;
 
@@ -89,6 +129,9 @@ export const Init = {
             // Create and populate initial game.ptu interface
             GamePTU.onInit();
         })
+
+        // Register UUID redirects for active content sets (must run before ready)
+        ContentSetRedirects.listen();
         Hooks.on("canvasInit", function () {
             // Extend Diagonal Measurement
             foundry.grid.SquareGrid.prototype.measureDistances = measureDistances;

@@ -1,0 +1,93 @@
+{
+  "name": "Guidance",
+  "system": {
+    "origin": "",
+    "effect": "Your Pokémon’s base Move List limit is increased by +1.\n<blockquote>Reminder: The default Move List Limit is 6.</blockquote>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "guidance",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.502Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Mentor"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Mentor",
+    "name": "Guidance",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Mentor",
+      "automationStatus": "no-automation-needed",
+      "devNote": "Unless Move List Limit is enforced by future functions, this feature needs no automation",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081686,
+    "modifiedTime": 1797210812741,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 26300000,
+  "_id": "OQv1XsuHhMWe96lf",
+  "folder": null
+}

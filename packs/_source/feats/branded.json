@@ -1,0 +1,137 @@
+{
+  "name": "Branded",
+  "system": {
+    "origin": "",
+    "effect": "You have made a contract with a deity or other supernatural being and have been Branded for it. This Brand may or may not be of your choosing. The other party will uphold their side of the deal and expects you to do the same. Other Legendaries may be wary to grant you Gifts in the future based on the contents of this contract. Your Patron Stat for this feature is that of the being you made your contract with. If this being was not a typical Legendary, its Patron Stat is its highest base stat.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "def",
+            "label": "Defense"
+          },
+          {
+            "value": "spatk",
+            "label": "Sp. Attack"
+          },
+          {
+            "value": "spdef",
+            "label": "Sp. Defense"
+          },
+          {
+            "value": "spd",
+            "label": "Speed"
+          }
+        ],
+        "prompt": "Patron Stat?",
+        "flag": "branded"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.branded}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "branded",
+    "contentSet": "blessed-and-damned",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.519Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Patron Stat",
+      "General"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "GM Permission"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Branded",
+    "name": "Branded",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "GM Permission",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079207,
+    "modifiedTime": 1797210808841,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 7100000,
+  "_id": "6DYDUGOCvhy09xs5",
+  "folder": null
+}

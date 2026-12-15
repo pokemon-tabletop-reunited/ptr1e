@@ -1,0 +1,189 @@
+{
+  "name": "Elemental Connection (Obsolete)",
+  "system": {
+    "origin": "",
+    "effect": "Choose an Elemental Type. You gain a +2 bonus to Charm, Command, Guile, Intimidate, and Intuition Checks targeting Pokémon of that Type. You may not take Elemental Connection if you have the Mystic Senses Edge, and you may not take Mystic Senses if you have Elemental Connection.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "elementalConnection",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "Bug",
+            "value": "target:types:bug"
+          },
+          {
+            "label": "Dark",
+            "value": "target:types:dark"
+          },
+          {
+            "label": "Dragon",
+            "value": "target:types:dragon"
+          },
+          {
+            "label": "Electric",
+            "value": "target:types:electric"
+          },
+          {
+            "label": "Fairy",
+            "value": "target:types:fairy"
+          },
+          {
+            "label": "Fighting",
+            "value": "target:types:fighting"
+          },
+          {
+            "label": "Fire",
+            "value": "target:types:fire"
+          },
+          {
+            "label": "Flying",
+            "value": "target:types:flying"
+          },
+          {
+            "label": "Ghost",
+            "value": "target:types:ghost"
+          },
+          {
+            "label": "Grass",
+            "value": "target:types:grass"
+          },
+          {
+            "label": "Ground",
+            "value": "target:types:ground"
+          },
+          {
+            "label": "Ice",
+            "value": "target:types:ice"
+          },
+          {
+            "label": "Normal",
+            "value": "target:types:normal"
+          },
+          {
+            "label": "Poison",
+            "value": "target:types:poison"
+          },
+          {
+            "label": "Psychic",
+            "value": "target:types:psychic"
+          },
+          {
+            "label": "Rock",
+            "value": "target:types:rock"
+          },
+          {
+            "label": "Steel",
+            "value": "target:types:steel"
+          },
+          {
+            "label": "Water",
+            "value": "target:types:water"
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": {
+          "and": [
+            "{item|flags.ptu.rulesSelections.elementalConnection}",
+            {
+              "or": [
+                "skill:charm",
+                "skill:command",
+                "skill:guile",
+                "skill:intimidate",
+                "skill:intuition"
+              ]
+            }
+          ]
+        },
+        "hideIfDisabled": false,
+        "selectors": "skill-check",
+        "value": 2,
+        "label": "Elemental Connection"
+      }
+    ],
+    "enabled": true,
+    "slug": "elemental-connection-obsolete",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.178Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Obsolete"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "name": "Elemental Connection",
+    "useCount": 0
+  },
+  "type": "edge",
+  "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "-"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683367953808,
+    "modifiedTime": 1797210807518,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "_id": "XxZi60wKIfEl35W9"
+}

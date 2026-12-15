@@ -1,0 +1,98 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "Gift of Gab",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Effect: Until the end of the scene, you and your Pokémon can speak to each other fluently, as if you shared a language. Others cannot understand this language; to them, it sounds like a meaningless series of sounds unless they have other ways of understanding you or your Pokémon.\n\nBonus: You gain a +1d6 to Guile, Charm, and Intimidate checks against Pokémon who have a member of their evolutionary family in your Pokedex. If you have the @UUID[Compendium.ptu.edges.Item.qvIqXtN2QM5dIwgX]{Mystic Senses} Edge, you gain a 1d6 bonus to using it replace a Guile, Charm, or Intimidate check against those Pokémon.\n\nNote: If your game doesn't use or heavily feature Pokédexes, any Pokémon that the trainer has seen before qualifies.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "gift-of-gab",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.726Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "custom",
+      "max": null,
+      "custom": "Drain 1 AP – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Mystic",
+      "Expert Pokémon Education or Expert Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Mystic"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Mystic, Expert Pokémon Education or Expert Intuition",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694149275274,
+    "modifiedTime": 1797210816857,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "uTFGgG03oKc7R5pp",
+  "sort": 4900000,
+  "ownership": {
+    "default": 0
+  }
+}

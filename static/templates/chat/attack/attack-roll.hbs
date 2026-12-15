@@ -33,37 +33,37 @@
                         {{#if @root/outcome}}
                             {{#switch (lookup @root/outcome target._id)}}
                                 {{#case "hit"}}
-                                    <img src="/systems/ptu/images/icons/HitIcon.png">
+                                    <img src="/systems/ptu/static/images/icons/HitIcon.png">
                                 {{/case}}
                                 {{#case "crit-hit"}}
-                                    <img src="/systems/ptu/images/icons/CriticalHit.png">
+                                    <img src="/systems/ptu/static/images/icons/CriticalHit.png">
                                 {{/case}}
                                 {{#case "blocked-crit"}}
-                                    <img class="blocked tooltip" title="{{localize "PTU.CriticalImmunityLabel"}}" src="/systems/ptu/images/icons/HitIcon.png">
+                                    <img class="blocked tooltip" title="{{localize "PTU.CriticalImmunityLabel"}}" src="/systems/ptu/static/images/icons/HitIcon.png">
                                 {{/case}}
                                 {{#case "crit-miss"}}
-                                    <img src="/systems/ptu/images/icons/CriticalMiss.png">
+                                    <img src="/systems/ptu/static/images/icons/CriticalMiss.png">
                                 {{/case}}
                                 {{#case "miss"}}
-                                    <img src="/systems/ptu/images/icons/MissIcon.png">
+                                    <img src="/systems/ptu/static/images/icons/MissIcon.png">
                                 {{/case}}
                             {{/switch}}
                         {{else}}
-                            {{#switch (lookup @root/outcomes target.uuid)}}
+                            {{#switch (lookup @root/outcomes target.token)}}
                                 {{#case "hit"}}
-                                    <img src="/systems/ptu/images/icons/HitIcon.png">
+                                    <img src="/systems/ptu/static/images/icons/HitIcon.png">
                                 {{/case}}
                                 {{#case "crit-hit"}}
-                                    <img src="/systems/ptu/images/icons/CriticalHit.png">
+                                    <img src="/systems/ptu/static/images/icons/CriticalHit.png">
                                 {{/case}}
                                 {{#case "blocked-crit"}}
-                                    <img class="blocked tooltip" title="{{localize "PTU.CriticalImmunityLabel"}}" src="/systems/ptu/images/icons/HitIcon.png">
+                                    <img class="blocked tooltip" title="{{localize "PTU.CriticalImmunityLabel"}}" src="/systems/ptu/static/images/icons/HitIcon.png">
                                 {{/case}}
                                 {{#case "crit-miss"}}
-                                    <img src="/systems/ptu/images/icons/CriticalMiss.png">
+                                    <img src="/systems/ptu/static/images/icons/CriticalMiss.png">
                                 {{/case}}
                                 {{#case "miss"}}
-                                    <img src="/systems/ptu/images/icons/MissIcon.png">
+                                    <img src="/systems/ptu/static/images/icons/MissIcon.png">
                                 {{/case}}
                             {{/switch}}
                         {{/if}}
@@ -89,26 +89,26 @@
                     {{#if (is tag.slug "range")}}
                         {{#each (split tag.value ",") as | range |}}
                             {{#if (helpText range)}}
-                                <div class="tag tooltip ball-themes gradient default range" title="{{helpText range}}">
+                                <div class="tag tooltip ball-themes ball-theme-default gradient range" title="{{helpText range}}">
                                     <span>{{#if (isNumber range)}}Range {{/if}}{{range}}</span>
                                 </div>
                             {{else}}
-                                <div class="tag ball-themes gradient default range">
+                                <div class="tag ball-themes ball-theme-default gradient range">
                                     <span>{{range}}</span>
                                 </div>
                             {{/if}}
                         {{/each}}
                     {{else}}
                         {{#if (helpText tag.value)}}
-                            <div class="tag tooltip ball-themes gradient default {{tag.slug}}" title="{{helpText tag.value}}"><span>{{#if (is tag.slug "frequency")}}{{tag.value}}{{else}}{{tag.label}}{{/if}}</span></div>
+                            <div class="tag tooltip ball-themes ball-theme-default gradient {{tag.slug}}" title="{{helpText tag.value}}"><span>{{#if (is tag.slug "frequency")}}{{tag.value}}{{else}}{{tag.label}}{{/if}}</span></div>
                         {{else}}
-                            <div class="tag {{#if (is tag.slug "effect")}}tooltip{{/if}} ball-themes gradient default {{tag.slug}}" {{#if (is tag.slug "effect")}}title="{{tag.value}}"{{/if}}><span>{{#if (is tag.slug "frequency")}}{{tag.value}}{{else}}{{tag.label}}{{/if}}</span></div>
+                            <div class="tag {{#if (is tag.slug "effect")}}tooltip{{/if}} ball-themes ball-theme-default gradient {{tag.slug}}" {{#if (is tag.slug "effect")}}title="{{tag.value}}"{{/if}}><span>{{#if (is tag.slug "frequency")}}{{tag.value}}{{else}}{{tag.label}}{{/if}}</span></div>
                         {{/if}}
                     {{/if}}
                     {{/unless}}
                 {{/each}}
                 {{#each item.system.keywords as |keyword|}}
-                    <div class="tag ball-themes gradient default effect">
+                    <div class="tag ball-themes ball-theme-default gradient effect">
                         <span>{{keyword}}</span>
                     </div>
                 {{/each}}

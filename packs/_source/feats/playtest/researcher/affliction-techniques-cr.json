@@ -1,0 +1,94 @@
+{
+  "name": "Affliction Techniques",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You use an @UUID[Compendium.ptu.items.Item.HzoRdjFC7xbRj460]{Antidote}, @UUID[Compendium.ptu.items.Item.WgG0d3bNUMElJxk5]{Burn Heal}, @UUID[Compendium.ptu.items.Item.7he7IuXJJDfvWhyC]{Ice Heal}, or @UUID[Compendium.ptu.items.Item.qlgi2CMVsHbNLJqI]{Paralyze Heal}\nEffect: If the target successfully cures the target of its linked Status Affliction, the item has additional effects.\n- Antidote: The target gains +1 Special Defense Combat Stage\n- Burn Heal: The target gains +1 Defense Combat Stage.\n- Ice Heal: The target gains +1 Attack or Special Attack Combat Stage.\n- Paralyze Heal: The target gains +1 Speed Combat Stage.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "affliction-techniques-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "affliction-techniques",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Patch Cure",
+      "Expert Medicine Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Apothecary)",
+    "name": "Affliction Techniques [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "RBaVHkJHrVEPRAgF",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813061,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

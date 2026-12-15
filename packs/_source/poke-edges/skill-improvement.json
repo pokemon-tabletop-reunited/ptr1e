@@ -1,0 +1,172 @@
+{
+  "name": "Skill Improvement",
+  "system": {
+    "origin": "",
+    "effect": "Rank up one skill that is currently at or below its default level for the species. This Edge may be taken multiple times, each time selecting a different skill.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "improvement",
+        "choices": [
+          {
+            "value": "system.skills.acrobatics.value.mod",
+            "label": "acrobatics"
+          },
+          {
+            "value": "system.skills.athletics.value.mod",
+            "label": "athletics"
+          },
+          {
+            "value": "system.skills.charm.value.mod",
+            "label": "charm"
+          },
+          {
+            "value": "system.skills.combat.value.mod",
+            "label": "combat"
+          },
+          {
+            "value": "system.skills.command.value.mod",
+            "label": "command"
+          },
+          {
+            "value": "system.skills.generalEd.value.mod",
+            "label": "generalEd"
+          },
+          {
+            "value": "system.skills.medicineEd.value.mod",
+            "label": "medicineEd"
+          },
+          {
+            "value": "system.skills.occultEd.value.mod",
+            "label": "occultEd"
+          },
+          {
+            "value": "system.skills.pokemonEd.value.mod",
+            "label": "pokemonEd"
+          },
+          {
+            "value": "system.skills.techEd.value.mod",
+            "label": "techEd"
+          },
+          {
+            "value": "system.skills.focus.value.mod",
+            "label": "focus"
+          },
+          {
+            "value": "system.skills.guile.value.mod",
+            "label": "guile"
+          },
+          {
+            "value": "system.skills.intimidate.value.mod",
+            "label": "intimidate"
+          },
+          {
+            "value": "system.skills.intuition.value.mod",
+            "label": "intuition"
+          },
+          {
+            "value": "system.skills.perception.value.mod",
+            "label": "perception"
+          },
+          {
+            "value": "system.skills.stealth.value.mod",
+            "label": "stealth"
+          },
+          {
+            "value": "system.skills.survival.value.mod",
+            "label": "survival"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "{item|flags.ptu.rulesSelections.improvement}",
+        "value": 1,
+        "priority": 10,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "skill-improvement",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.322Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [],
+    "cost": "1 TP",
+    "tutorSlotCost": 0,
+    "name": "Skill Improvement",
+    "useCount": 0
+  },
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/poke_edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683369202715,
+    "modifiedTime": 1797210805252,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "DnYmGXzYAu5ErvbS",
+  "sort": 1000000,
+  "folder": null
+}

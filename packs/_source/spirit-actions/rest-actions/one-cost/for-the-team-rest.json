@@ -1,0 +1,84 @@
+{
+  "name": "For the Team! (Rest)",
+  "type": "spiritaction",
+  "img": "/systems/ptu/static/css/images/icons/spiritaction_icon.png",
+  "folder": "UFjPuvatVit2KuC0",
+  "system": {
+    "origin": "",
+    "effect": "When intercepting, take damage as if one step less effective.\n\nYou can only gain this effect during an Extended Rest, and the effect ends when you take your next Extended Rest.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "for-the-team-rest",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.548Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "cost": "1",
+    "trigger": "Extended Rest",
+    "active": false
+  },
+  "_id": "w7Bxc132TxRpzg4X",
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694341543679,
+    "modifiedTime": 1797210805304,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "name": "Scoundrel's Strike",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: You hit with a Rogue Move\nEffect: The target loses Hit Points equal to your highest Rogue Skill Rank doubled, and an additional effect based on whether you have the @UUID[Compendium.ptu.abilities.Item.rlnJ3Qo2U9bHJWnW]{Ambush} or @UUID[Compendium.ptu.abilities.Item.6XpwCLUT2uMAN0aM]{Cruelty} Ability. You may use Scoundrel’s Strike only once per Scene per target.\n»» Ambush: For 1 Full Round, the target is @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}, cannot make @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attacks of Opportunity}, and takes a -2 penalty to all rolls.\n»» Cruelty: For 1 Full Round, the target loses 5 Hit Points upon being hit by any damaging attack.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "scoundrels-strike",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.012Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 3,
+      "custom": "Daily x3 - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Underhanded Tactics",
+      "Street Fighter"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Rogue",
+    "automation": [],
+    "name": "Scoundrel's Strike",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Underhanded Tactics, Street Fighter",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079210,
+    "modifiedTime": 1797210817126,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 64600000,
+  "_id": "wIMbwIaZKgfSowSm",
+  "folder": null
+}

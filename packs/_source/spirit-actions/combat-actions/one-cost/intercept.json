@@ -1,0 +1,84 @@
+{
+  "name": "Intercept",
+  "type": "spiritaction",
+  "img": "/systems/ptu/static/css/images/icons/spiritaction_icon.png",
+  "folder": "MPmNhQgk1qkWiHhV",
+  "system": {
+    "origin": "",
+    "effect": "You intercept an attack within your Movement Capabilities at the cost of your next turns Shift Action. The attack is made against you and cannot miss. (Note: This can be used at 0 Spirit)",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "intercept",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.548Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": true
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "cost": "1",
+    "trigger": "At-Will",
+    "active": true
+  },
+  "_id": "E48L5So0QCNB2H65",
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "requires-system-changes",
+      "devNote": "The \"this can be used at 0 spirit\" thing needs system changes. The \"at the cost of your next turn's Shift Action\" also requires system changes. That's true of all interrupts/Priority moves, actually. Honestly, this should be marked as an interrupt. -Dylan"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694340625974,
+    "modifiedTime": 1797210805303,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

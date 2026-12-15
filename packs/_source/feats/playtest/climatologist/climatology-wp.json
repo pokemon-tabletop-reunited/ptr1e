@@ -1,0 +1,93 @@
+{
+  "name": "Climatology",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may craft one of the @CompSearch[items keywords=Weather Clay]{Weather Clays}, for $1000, or one of the following combos of Shards:\n- @UUID[Compendium.ptu.items.Item.MBlRfGOfQCxz14K7]{Parched Clay}: 2 Red, 2 Green\n- @UUID[Compendium.ptu.items.Item.p7fKMecIcZFjCDXB]{Moist Clay}: 3 Blue, 1 Yellow\n- @UUID[Compendium.ptu.items.Item.6o04VMGiV9tVBW47]{Frigid Clay}: 2 Blue, 2 Orange\n- @UUID[Compendium.ptu.items.Item.6Fr2tS7xPu5alnl7]{Rough Clay}: 3 Yellow, 1 Orange\n- @UUID[Compendium.ptu.items.Item.KxYsDovxRTmvFsh2]{Powdery Clay}: 2 Green, 2 Red\n- @UUID[Compendium.ptu.items.Item.norsWoYmSPBUAmLk]{Porous Clay}: 4 Blue\n- @UUID[Compendium.ptu.items.Item.beUnwCWWRd8J9ZIh]{Chalky Clay}: 2 Violet, 2 Red\n- @UUID[Compendium.ptu.items.Item.itMUJKNzKCqOeTjf]{Acidic Clay}: 4 Violet\n- @UUID[Compendium.ptu.items.Item.4xcn2bo7lUC9IjXg]{Pitch Clay}: any 6 Shards\n- @UUID[Compendium.ptu.items.Item.dXSbLpw3fLsIehsd]{Iridescent Clay}: any 5 Shards\n\nBonus: You are immune to negative effects of Weathers created by you or your allies.\n",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "climatology-wp",
+    "contentSet": "weather-playtest",
+    "replacesSlug": "climatology",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.129Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Weather"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Climatology)",
+    "name": "Climatology [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "Ow5iSsvFs5T6mK95",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1707854206084,
+    "modifiedTime": 1797210809415,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "7y3zsiqC7CzK3G5s",
+  "sort": 0
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Commander",
+  "type": "ability",
+  "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: When the Pokémon enters the battlefield or an allied Dondozo is on the field at the beginning of its turn.\n\nThis Pokémon goes inside the mouth of Dondozo, issuing commands from there. This Pokémon is considered untargetable by all effects and abilities except recalling, and all non-AOE attacks. This Pokémon may attack as usual from within Dondozo, but may not activate its own abilities until it leaves Dondozos mouth as a standard action.\n\nAs long as this Pokemon is in Dondozo's mouth, Dondozo cannot switch out, and Dondozo gain's +2 CS in all stats.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "commander",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.911Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "Compendium.ptu.effects.Item.9SvqiJfdzypiiSPT",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Signature"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "At Will - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "tier": "",
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1692968394056,
+    "modifiedTime": 1797210810022,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "r3aLXr4Va7uu9B3M",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

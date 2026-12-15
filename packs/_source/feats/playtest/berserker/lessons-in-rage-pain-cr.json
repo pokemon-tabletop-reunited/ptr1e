@@ -1,0 +1,131 @@
+{
+  "folder": "MSOd61MfWpXDlAfE",
+  "name": "Lessons In Rage & Pain",
+  "type": "feat",
+  "_id": "mQq0ZI8ce6gaahWV",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect:  You gain the move @UUID[Compendium.ptu.moves.Item.eWzbtm5EjwcP1GoO]{Revenge} and can use it as a Weapon Move.\nWhile you have at least 1 Injury, add +X to your Damage Rolls with @UUID[Compendium.ptu.moves.Item.K3PXmG9E0s7QEUQ2]{Rage}, @UUID[Compendium.ptu.moves.Item.IWQXKwgnyM2CvDLV]{Flail}, @UUID[Compendium.ptu.moves.Item.7Gi57ZcOWjyjhU0A]{Double Edge}, @UUID[Compendium.ptu.moves.Item.czDZWjn9TbP9ON4q]{Thrash}, and Weapon Attacks. X is equal to your Intimidate Rank plus the number of Injuries you have. You do not lose Hit Points from being Heavily Injured, and Injuries beyond the 5th do not lower your Maximum Hit Points.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.eWzbtm5EjwcP1GoO",
+        "flag": "revenge"
+      },
+      {
+        "key": "FlatModifier",
+        "hideIfDisabled": false,
+        "selectors": [
+          "flail-damage",
+          "double-edge-damage",
+          "rage-damage",
+          "thrash-damage"
+        ],
+        "value": "@actor.system.skills.intimidate.value.total + @actor.system.health.injuries",
+        "predicate": []
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": [
+          "move:weapon"
+        ],
+        "hideIfDisabled": false,
+        "selectors": "damage-roll",
+        "value": "@actor.system.skills.intimidate.value.total + @actor.system.health.injuries"
+      }
+    ],
+    "enabled": true,
+    "slug": "lessons-in-rage-pain-cr",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.987Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP",
+      "Playtest",
+      "Class Rework",
+      "Weapon"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Berserker",
+    "name": "Lessons In Rage & Pain [CR]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210788188,
+    "modifiedTime": 1797210816096,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

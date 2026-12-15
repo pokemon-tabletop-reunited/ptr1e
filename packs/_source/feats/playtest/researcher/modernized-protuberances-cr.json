@@ -1,0 +1,94 @@
+{
+  "name": "Modernized Protuberances",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: The remains of a Fossil you revived\nEffect: You produce a \"Primal\" Item from the remnants of the Fossil. The effect of a Primal Item is based on the highest Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base Stats. If there is a tie, the GM decides which Base Stat is used. A Fossil Pokémon may hold a single Primal Item without taking up their Held Item slot, but cannot hold two of same Primal Item this way.\n- HP – @UUID[Compendium.ptu.items.Item.t0OFOwgFZcnfoJU6]{Primal Crest}: The holder gains a +3 Bonus to all Save Checks.\n- Attack – @UUID[Compendium.ptu.items.Item.MpeKji9hcvUc69DG]{Primal Razors}: The holder’s Critical Hit Range is extended by +1.\n- Defense – @UUID[Compendium.ptu.items.Item.A2nUUIUYWMYl3KVb]{Primal Spines}: When the holder is hit with a damaging Melee Attack, the attacker loses a Tick of Hit Points.\n- Special Attack – @UUID[Compendium.ptu.items.Item.3YYFz3isON9SGjMf]{Primal Proboscis}: The holder’s Effect Range is extended by +1.\n- Special Defense – @UUID[Compendium.ptu.items.Item.YO250Ydez3GKHNVV]{Primal Shell}: The holder gains 10 Damage Reduction against Ranged Attacks.\n- Speed – @UUID[Compendium.ptu.items.Item.0al0aKGsQ6TG8dhC]{Primal Fins}: The holder gains +2 Evasion against Status Moves.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "modernized-protuberances-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "modernized-protuberances",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.040Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Fossil Restoration",
+      "Expert Pokémon Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Paleontology)",
+    "name": "Modernized Protuberances [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "H0UJjBhW67EfW0Mt",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210811264,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

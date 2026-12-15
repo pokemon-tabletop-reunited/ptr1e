@@ -1,0 +1,124 @@
+{
+  "folder": "VXd9n6naiPNthfVe",
+  "name": "Effect: Deluge",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<span>@Embed[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.P9g71CQGub5KzQHo caption=false]</span>\n<blockquote>Due to the nature of global effects, setting expiration on them will not do anything, so please manually track expiration.</blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "hideIfDisabled": false,
+        "selectors": [
+          "fire-damage-base",
+          "fire-damage"
+        ],
+        "value": -999,
+        "label": "Can't Activate Fire Moves!"
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "hideIfDisabled": false,
+        "selectors": "water-damage-base",
+        "value": 3
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "upgrade",
+        "path": "system.modifiers.capabilities.overland",
+        "phase": "afterDerived",
+        "value": "@actor.system.capabilities.swim - @actor.system.capabilities.overland",
+        "priority": null
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": [
+          "move:category:physical",
+          "target:distance:4+"
+        ],
+        "hideIfDisabled": false,
+        "selectors": "ranged-attack",
+        "value": -3,
+        "label": "+4 Distance to Target (Rain)"
+      },
+      {
+        "key": "FlatModifier",
+        "predicate": {
+          "not": "ability:damp"
+        },
+        "hideIfDisabled": false,
+        "selectors": "water-damage-dice",
+        "value": "1d10",
+        "label": "Damp (Deluge)"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-deluge",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.090Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Weather",
+      "Playtest"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1708178841231,
+    "modifiedTime": 1797210810226,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "ZlTAJ7wtshgov2B4"
+}

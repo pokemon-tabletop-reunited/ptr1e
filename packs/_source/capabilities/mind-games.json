@@ -1,0 +1,85 @@
+{
+  "folder": null,
+  "name": "Mind Games",
+  "type": "capability",
+  "_id": "gl9T1fD5x6daeTaW",
+  "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Scene x2 - Free Action\nTrigger: Your Pokémon hits a foe with a Move with the @CompSearch[Moves keywords=Social]{Social} keyword\nEffect: The foe becomes @UUID[Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI]{Vulnerable} for one full round. If the foe is afflicted with @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Rage}, @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppression}, @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuation}, or @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confusion} you may change one of the listed Volatile Status to another listed Volatile Status. Mind Games may only be activated once per Scene per foe. When inflicting Infatuation this way, the object of Infatuation is your Pokémon, regardless of gender.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "mind-games",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.821Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Trickster Technique"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 2,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true,
+      "used": null
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781669,
+    "modifiedTime": 1797210807922,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

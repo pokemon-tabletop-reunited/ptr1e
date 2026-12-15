@@ -1,0 +1,77 @@
+{
+  "name": "Confused",
+  "type": "condition",
+  "img": "systems/ptu/static/images/conditions/Confused.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "Confused targets cannot take Attacks of Opportunity. If a Confused target makes and Attack (even attacks without rolls), roll 1d2. On a 1, after the attack is resolved, the Confused Pokémon loses Hit Points equal to half their Attack Stat if the Move was Physical, half their Special Attack Stat if the move was Special, or two Ticks of Hit Points if the Move was a Status Move. The target is cured of Confusion with a Save of 16+ made at end of turn.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "confused",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.114Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": ""
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "",
+      "type": "save",
+      "dc": 16,
+      "decrease": false,
+      "saveEnds": true
+    },
+    "name": "",
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "rPNjp26cMp3XQ6aC",
+  "_id": "pLKjxFPUOZQHAcXH",
+  "effects": [],
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797210811250,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

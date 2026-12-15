@@ -1,0 +1,448 @@
+{
+  "name": "Skill Enhancement",
+  "system": {
+    "origin": "",
+    "effect": "Choose two different Skills. You gain a +2 bonus to each of those skills. Skill Enhancement may be taken multiple times, but the bonus may be applied only once to a particular skill.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "skillEnhancement1",
+        "rollOption": "skill-enhancement",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": [
+              {
+                "not": "skill-enhancement:acrobatics"
+              }
+            ]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": [
+              {
+                "not": "skill-enhancement:athletics"
+              }
+            ]
+          },
+          {
+            "value": "charm",
+            "label": "Charm",
+            "predicate": [
+              {
+                "not": "skill-enhancement:charm"
+              }
+            ]
+          },
+          {
+            "value": "combat",
+            "label": "Combat",
+            "predicate": [
+              {
+                "not": "skill-enhancement:combat"
+              }
+            ]
+          },
+          {
+            "value": "command",
+            "label": "Command",
+            "predicate": [
+              {
+                "not": "skill-enhancement:command"
+              }
+            ]
+          },
+          {
+            "value": "generalEd",
+            "label": "General Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:generalEd"
+              }
+            ]
+          },
+          {
+            "value": "medicineEd",
+            "label": "Medicine Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:medicinEed"
+              }
+            ]
+          },
+          {
+            "value": "occultEd",
+            "label": "Occult Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:occultEd"
+              }
+            ]
+          },
+          {
+            "value": "pokemonEd",
+            "label": "Pokemon Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:pokemonEd"
+              }
+            ]
+          },
+          {
+            "value": "techEd",
+            "label": "Tech Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:techEd"
+              }
+            ]
+          },
+          {
+            "value": "focus",
+            "label": "Focus",
+            "predicate": [
+              {
+                "not": "skill-enhancement:focus"
+              }
+            ]
+          },
+          {
+            "value": "guile",
+            "label": "Guile",
+            "predicate": [
+              {
+                "not": "skill-enhancement:guile"
+              }
+            ]
+          },
+          {
+            "value": "intimidate",
+            "label": "Intimidate",
+            "predicate": [
+              {
+                "not": "skill-enhancement:intimidate"
+              }
+            ]
+          },
+          {
+            "value": "intuition",
+            "label": "Intuition",
+            "predicate": [
+              {
+                "not": "skill-enhancement:intuition"
+              }
+            ]
+          },
+          {
+            "value": "perception",
+            "label": "Perception",
+            "predicate": [
+              {
+                "not": "skill-enhancement:perception"
+              }
+            ]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": [
+              {
+                "not": "skill-enhancement:stealth"
+              }
+            ]
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": [
+              {
+                "not": "skill-enhancement:survival"
+              }
+            ]
+          },
+          {
+            "value": "fossils",
+            "label": "Fossils",
+            "predicate": [
+              {
+                "not": "skill-enhancement:fossils"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "skillEnhancement2",
+        "rollOption": "skill-enhancement",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": [
+              {
+                "not": "skill-enhancement:acrobatics"
+              }
+            ]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": [
+              {
+                "not": "skill-enhancement:athletics"
+              }
+            ]
+          },
+          {
+            "value": "charm",
+            "label": "Charm",
+            "predicate": [
+              {
+                "not": "skill-enhancement:charm"
+              }
+            ]
+          },
+          {
+            "value": "combat",
+            "label": "Combat",
+            "predicate": [
+              {
+                "not": "skill-enhancement:combat"
+              }
+            ]
+          },
+          {
+            "value": "command",
+            "label": "Command",
+            "predicate": [
+              {
+                "not": "skill-enhancement:command"
+              }
+            ]
+          },
+          {
+            "value": "generalEd",
+            "label": "General Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:generalEd"
+              }
+            ]
+          },
+          {
+            "value": "medicineEd",
+            "label": "Medicine Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:medicinEed"
+              }
+            ]
+          },
+          {
+            "value": "occultEd",
+            "label": "Occult Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:occultEd"
+              }
+            ]
+          },
+          {
+            "value": "pokemonEd",
+            "label": "Pokemon Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:pokemonEd"
+              }
+            ]
+          },
+          {
+            "value": "techEd",
+            "label": "Tech Education",
+            "predicate": [
+              {
+                "not": "skill-enhancement:techEd"
+              }
+            ]
+          },
+          {
+            "value": "focus",
+            "label": "Focus",
+            "predicate": [
+              {
+                "not": "skill-enhancement:focus"
+              }
+            ]
+          },
+          {
+            "value": "guile",
+            "label": "Guile",
+            "predicate": [
+              {
+                "not": "skill-enhancement:guile"
+              }
+            ]
+          },
+          {
+            "value": "intimidate",
+            "label": "Intimidate",
+            "predicate": [
+              {
+                "not": "skill-enhancement:intimidate"
+              }
+            ]
+          },
+          {
+            "value": "intuition",
+            "label": "Intuition",
+            "predicate": [
+              {
+                "not": "skill-enhancement:intuition"
+              }
+            ]
+          },
+          {
+            "value": "perception",
+            "label": "Perception",
+            "predicate": [
+              {
+                "not": "skill-enhancement:perception"
+              }
+            ]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": [
+              {
+                "not": "skill-enhancement:stealth"
+              }
+            ]
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": [
+              {
+                "not": "skill-enhancement:survival"
+              }
+            ]
+          },
+          {
+            "value": "fossils",
+            "label": "Fossils",
+            "predicate": [
+              {
+                "not": "skill-enhancement:fossils"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 2,
+        "path": "system.skills.{item|flags.ptu.rulesSelections.skillEnhancement1}.modifier.mod",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 2,
+        "path": "system.skills.{item|flags.ptu.rulesSelections.skillEnhancement2}.modifier.mod",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "skill-enhancement",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.307Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Skill"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "name": "Skill Enhancement",
+    "useCount": 0
+  },
+  "type": "edge",
+  "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "-",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683367953767,
+    "modifiedTime": 1797210805257,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "_id": "EQgpwUEg5apFH5rE",
+  "folder": null
+}

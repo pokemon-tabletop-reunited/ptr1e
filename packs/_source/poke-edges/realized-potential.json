@@ -1,0 +1,104 @@
+{
+  "name": "Realized Potential",
+  "system": {
+    "origin": "",
+    "effect": "Subtract the user’s Species Base Stat Total from 45. The user gains Bonus Stat Points equal to the remainder. If the user evolves to a species with a Base Stat Total 45 or higher, Realized Potential is removed and the Tutor Slot is refunded.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [
+          "capability:underdog",
+          "self:level:30+"
+        ],
+        "mode": "add",
+        "path": "system.modifiers.statPoints.mod",
+        "phase": "applyAEs",
+        "value": "45 - @actor.system.stats.atk.base - @actor.system.stats.spatk.base - @actor.system.stats.hp.base - @actor.system.stats.def.base - @actor.system.stats.spdef.base - @actor.system.stats.spd.base",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "realized-potential",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Level 30",
+      "User is an Underdog Pokémon"
+    ],
+    "cost": "2 TP",
+    "tutorSlotCost": 0,
+    "name": "Realized Potential",
+    "useCount": 0
+  },
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/poke_edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Level 30, User is an Underdog Pokémon",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683369202690,
+    "modifiedTime": 1797210805253,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 3000000,
+  "_id": "xIRaO706mDCXDG1t",
+  "folder": null
+}

@@ -1,0 +1,100 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "Gamble on it",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Target: Your Pokémon within 5m.\nEffect: For each of your Skills (Athletics, Acrobatics and Combat) Adept and above, you and your Pokémon gain the following (Choose one when activating, of applicable Skills):\nAthletics – All movement capabilities are doubled for this round and halved for the next. (at Master Athletics, ignore halving movement)\nAcrobatics – Your Pokémon gains evasion equal to its Weary and you gain half that (Rounded Down) until the end of your respective turns. (at Master Acrobatics, you double all evasion gains from this feature.)\nCombat – All Physical moves (For you and your active Pokémon) @UUID[Compendium.ptu.effects.Item.4lqKV4CxikZxxNWJ]{Trip} on a 18+ for the remainder of the Scene. Tripped Pokémon that would be Tripped again, lose a Tick of Hit Points instead. (at Master Combat, Trip becomes 16+)\nEach of these effects can only be used once per scene.\nFor all Effects, your Pokémon loses 1 Spirit, if they become Weary, they gain +1 CS of your choice.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "gamble-on-it",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.213Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP or Attack"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 3,
+      "custom": "1 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": null,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Hustler",
+      "Adept Athletics or Acrobatics or Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hustler"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Hustler, Adept Athletics, Acrobatics or Combat",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694147249059,
+    "modifiedTime": 1797210815363,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "fosdBvJVvR4qBDdm",
+  "sort": 3600000,
+  "ownership": {
+    "default": 0
+  }
+}

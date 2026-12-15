@@ -1,0 +1,131 @@
+{
+  "folder": "S8f1tL26M52IDjLP",
+  "name": "Water's Shroud",
+  "type": "feat",
+  "_id": "6e0q3LEA1JbNMRyp",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Choose @UUID[Compendium.ptu.abilities.Item.xSdfPpetsaum7unj]{Wash Away} or @UUID[Compendium.ptu.abilities.Item.gPFOWD8FeI5TQrum]{Storm Drain}. You gain the Chosen Ability.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "WaterShroud",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "Wash Away",
+            "value": "Compendium.ptu.abilities.Item.xSdfPpetsaum7unj",
+            "predicate": {
+              "not": "ability:wash-away"
+            }
+          },
+          {
+            "label": "Storm Drain",
+            "value": "Compendium.ptu.abilities.Item.gPFOWD8FeI5TQrum",
+            "predicate": {
+              "not": "ability:storm-drain"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.WaterShroud}"
+      }
+    ],
+    "enabled": true,
+    "slug": "waters-shroud-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.520Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Call The Current Rank 2"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Maelstrom",
+    "name": "Water’s Shroud [CR]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210782319,
+    "modifiedTime": 1797210808842,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

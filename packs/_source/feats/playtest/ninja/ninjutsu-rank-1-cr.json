@@ -1,0 +1,216 @@
+{
+  "name": "Ninjutsu Rank 1",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You learn two of the following Moves:\n@UUID[Compendium.ptu.moves.Item.TFFIb8CygY9dB625]{Poison Jab}, @UUID[Compendium.ptu.moves.Item.md1c7GNgdwPlyKQL]{Cross Poison}, @UUID[Compendium.ptu.moves.Item.DKcoWwUTCJWg58nw]{Venoshock}, @UUID[Compendium.ptu.moves.Item.7ljNeJrRpucuLTSr]{Baneful Bunker}, @UUID[Compendium.ptu.moves.Item.ImFfaRbYkW1fzPPL]{Smart Strike}, @UUID[Compendium.ptu.moves.Item.xBfoYzf7sJYoVu2Z]{Corrosive Gas}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.TFFIb8CygY9dB625",
+            "label": "Poison Jab",
+            "predicate": {
+              "not": "move:poison-jab"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.md1c7GNgdwPlyKQL",
+            "label": "Cross Poison",
+            "predicate": {
+              "not": "move:cross-poison"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.DKcoWwUTCJWg58nw",
+            "label": "Venoshock",
+            "predicate": {
+              "not": "move:venoshock"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7ljNeJrRpucuLTSr",
+            "label": "Baneful Bunker",
+            "predicate": {
+              "not": "move:baneful-bunker"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ImFfaRbYkW1fzPPL",
+            "label": "Smart Strike",
+            "predicate": {
+              "not": "move:smart-strike"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xBfoYzf7sJYoVu2Z",
+            "label": "Corrosive Gas",
+            "predicate": {
+              "not": "move:corrosive-gas"
+            }
+          }
+        ],
+        "flag": "ninjutsu1-1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ninjutsu1-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.TFFIb8CygY9dB625",
+            "label": "Poison Jab",
+            "predicate": {
+              "not": "move:poison-jab"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.md1c7GNgdwPlyKQL",
+            "label": "Cross Poison",
+            "predicate": {
+              "not": "move:cross-poison"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.DKcoWwUTCJWg58nw",
+            "label": "Venoshock",
+            "predicate": {
+              "not": "move:venoshock"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.7ljNeJrRpucuLTSr",
+            "label": "Baneful Bunker",
+            "predicate": {
+              "not": "move:baneful-bunker"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ImFfaRbYkW1fzPPL",
+            "label": "Smart Strike",
+            "predicate": {
+              "not": "move:smart-strike"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xBfoYzf7sJYoVu2Z",
+            "label": "Corrosive Gas",
+            "predicate": {
+              "not": "move:corrosive-gas"
+            }
+          }
+        ],
+        "flag": "ninjutsu1-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.ninjutsu1-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "ninjutsu-rank-1-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "ninjutsu-rank-1",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.524Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Ranked 2",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Poison Weapons",
+      "Master Stealth"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Ninja",
+    "name": "Ninjutsu [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "Oh9iNhjBAL6rHEpw",
+  "_id": "hnBnXmVbQ8ZBJ0BO",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210815626,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

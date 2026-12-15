@@ -1,0 +1,126 @@
+{
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "name": "Avenged Sevenfold",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Choose @UUID[Compendium.ptu.moves.Item.ZfiKeomwzV8LtjDx]{Return+} or @UUID[Compendium.ptu.moves.Item.tkATQl42vxqWDfjd]{Frustration+}. You gain the chosen Move.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.ZfiKeomwzV8LtjDx",
+            "label": "Return+",
+            "predicate": {
+              "not": "move:return+"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.tkATQl42vxqWDfjd",
+            "label": "Frustration+",
+            "predicate": {
+              "not": "move:frustration+"
+            }
+          }
+        ],
+        "flag": "sevenfold1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.sevenfold1}"
+      }
+    ],
+    "enabled": true,
+    "slug": "avenged-sevenfold",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.995Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP or Attack"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Weakness is Power"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hustler"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Weakness is Power",
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694147249059,
+    "modifiedTime": 1797210812236,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "_id": "MEYltAMieYX6NeEQ",
+  "sort": 1900000,
+  "ownership": {
+    "default": 0
+  }
+}

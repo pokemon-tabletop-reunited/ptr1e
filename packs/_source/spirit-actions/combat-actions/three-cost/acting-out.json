@@ -1,0 +1,84 @@
+{
+  "name": "Acting Out",
+  "type": "spiritaction",
+  "img": "/systems/ptu/static/css/images/icons/spiritaction_icon.png",
+  "folder": "GMyI7OixtKHhmZkK",
+  "system": {
+    "origin": "",
+    "effect": "At the end of the current turn, you immediately take an additional At-Will Standard Action or Shift Action. This does not use up your turn for the round, cannot be used while Exhausted, and still incurs all penalties for taking a standard action (such as Poison).",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "acting-out",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.548Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "cost": "3",
+    "trigger": "End of Turn",
+    "active": true
+  },
+  "_id": "RV7lDcq6aptrotLM",
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "requires-system-changes",
+      "devNote": "This is a very weird one. This might be doable with a macro, or it could require system changes. -Dylan"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694339291185,
+    "modifiedTime": 1797210805303,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

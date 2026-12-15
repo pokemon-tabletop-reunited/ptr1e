@@ -25,8 +25,10 @@ export function sluggify(text, { camel } = { camel: null }) {
     // A hyphen by its lonesome would be wiped: return it as-is
     if (text === "-") return text;
 
+    const startsNegativeNumber = text.trim().match(/^-\d/) !== null;
+
     if (camel === null)
-        return text
+        return (startsNegativeNumber ? "-" : "") + text
             .replace(lowerCaseThenUpperCaseRE, "$1-$2")
             .toLowerCase()
             .replace(/['’]/g, "")
@@ -40,7 +42,7 @@ export function sluggify(text, { camel } = { camel: null }) {
     }
 
     if (camel === "dromedary")
-        return text
+        return (startsNegativeNumber ? "-" : "") + text
             .replace(nonWordCharacterHyphenOrSpaceRE, "")
             .replace(/[-_]+/g, " ")
             .replace(upperOrWordBoundariedLowerRE, (part, index) =>
@@ -153,6 +155,80 @@ export function sortStringRecord(record) {
  * @param type The type of the item required for name search
  * @param item Original item to derrive search params from
  */
+/**
+ * Extract the minimum level requirement from an evolution predicate array.
+ * Looks for a predicate string of the form "self:level:N+" and returns N.
+ * Do it as a breadth-first search through the predicate array.
+ * Returns 1 if no level predicate is found.
+ * @param {Array} predicate
+ * @returns {number}
+ */
+export function getMinLevelFromPredicate(predicate = []) {
+    if (!Array.isArray(predicate)) {
+        predicate = [predicate];
+    }
+    const subpredicates = [...predicate];
+    while (subpredicates.length > 0) {
+        const p = subpredicates.shift();
+        if (typeof p === "string") {
+            const m = p.match(/^self:level:(\d+)\+$/);
+            if (m) return parseInt(m[1]);
+        }
+        if (typeof p === "object" && p !== null) {
+            for (const key in p) {
+                if (Array.isArray(p[key])) {
+                    subpredicates.push(...p[key]);
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+/**
+ * Makes a best-effort human-readable description of evolution requirements
+ * from a predicate array. Only handles simple string-predicate arrays;
+ * complex object predicates are left as an empty string.
+ *
+ * Examples:
+ *   ["self:level:5+", "item:water-stone"]  → "Level 5 with Water Stone"
+ *   ["self:level:25+", "self:gender:male"] → "Level 25 (Male)"
+ *   ["self:level:30+"]                     → "Level 30"
+ *   []                                     → ""
+ *
+ * @param {Array|Object} predicate
+ * @returns {string}
+ */
+export function inferRequirementsFromPredicate(predicate = []) {
+    if (!predicate || (Array.isArray(predicate) && predicate.length === 0)) return "";
+    if (!Array.isArray(predicate)) return "";
+
+    let level = null;
+    let gender = null;
+    let species = null;
+    const items = [];
+
+    for (const p of predicate) {
+        if (typeof p !== "string") continue;
+        const levelMatch = p.match(/^self:level:(\d+)\+$/);
+        if (levelMatch) { level = parseInt(levelMatch[1]); continue; }
+        const genderMatch = p.match(/^self:gender:(male|female)$/i);
+        if (genderMatch) { gender = genderMatch[1]; continue; }
+        const itemMatch = p.match(/^item:(.+)$/);
+        if (itemMatch) { items.push(formatSlug(itemMatch[1])); continue; }
+        const speciesMatch = p.match(/^species:(.+)$/);
+        if (speciesMatch) { species = formatSlug(speciesMatch[1]); continue; }
+    }
+
+    const segments = [];
+    if (level !== null) segments.push(`Level ${level}`);
+    if (species !== null) segments.push(`${species}`);
+    for (const item of items) segments.push(`with ${item}`);
+    if (gender) segments.push(`(${capitalize(gender)})`);
+
+    return segments.join(" ");
+}
+
 export async function getItemFromCompendium({ uuid, name, type, item }) {
     let found = null;
     if (uuid) {

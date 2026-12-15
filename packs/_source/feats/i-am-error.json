@@ -1,0 +1,105 @@
+{
+  "name": "I Am Error",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: You gain a Status Affliction:  \nRoll 1d10 and change which Status Affliction is gained: \n1-@UUID[Compendium.ptu.effects.Item.RekZDOcIsADhrfH3]{Sleep}, 2-@UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burn}, 3-@UUID[Compendium.ptu.effects.Item.7F4dkJoDuD7wNcEK]{Frozen}, 4-@UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuation} (Chosen Randomly among foes), 5-@UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poison}, 6-@UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confused}, 7-@UUID[Compendium.ptu.effects.Item.bzZaLfYxVyKbJOCo]{Paralysis}, 8-@UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Enraged}, 9-@UUID[Compendium.ptu.effects.Item.GUKAMwsFi0EJ56WD]{Disabled} (chosen at random from Known Moves), 10-@UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}. \nIf you already have that Status Affliction, roll again.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spdef.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "i-am-error",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.163Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Special Defense"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "2 AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Glitch Bender"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Glitch Bender",
+    "automation": [],
+    "name": "I Am Error",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Glitch Bender",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078825,
+    "modifiedTime": 1797210814337,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 40400000,
+  "_id": "aetIM2w7iHxoeUi9",
+  "folder": null
+}

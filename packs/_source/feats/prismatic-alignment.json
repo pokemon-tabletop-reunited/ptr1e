@@ -1,0 +1,101 @@
+{
+  "name": "Prismatic Alignment",
+  "system": {
+    "origin": "",
+    "effect": "Trigger - You use a Prism Move\nEffect: The effect of this Feature depends on the Triggering Move. You may only use Prismatic Alignment with each Move once per Scene.\n\n»» Flash: Flash also Blinds all targets it hits until the end of their next turn.\n»» Swift: Swift instead has a range of 8, 3 Targets.\n»» Tri Attack: Roll twice for Tri Attack’s Accuracy Roll and take the better result. If you trigger its Effect Range, you may choose the effect instead of rolling for it.\n»» Weather Ball: You use Weather Ball as if you were in the Weather of your choice.\n»» Hyper Beam: Hyper Beam instead has a Range of Burst 2, Smite or 10, Ranged Blast 3, Smite.\n»» Morning Sun: You use Morning Sun as if you were in Sunny Weather, and you may cure yourself of one Status Affliction.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1
+      }
+    ],
+    "enabled": true,
+    "slug": "prismatic-alignment",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.502Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Special Attack",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "2 AP - Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 2,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "4 Prism Features",
+      "Master Charm or General Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Prism",
+    "automation": [],
+    "name": "Prismatic Alignment",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "4 Prism Features, Master Charm or General Education"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079318,
+    "modifiedTime": 1797210812741,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 26700000,
+  "_id": "OgMbScUX6iFtKH9U"
+}

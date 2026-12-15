@@ -1,0 +1,206 @@
+{
+  "name": "Martial Artist",
+  "system": {
+    "origin": "",
+    "effect": "Choose one of the following abilities: @UUID[Compendium.ptu.abilities.Item.MmN3OuS0wuIjvAWR]{Guts} [+HP], @UUID[Compendium.ptu.abilities.Item.uM561WHxXwcdrMWl]{Inner Focus} [+Speed], @UUID[Compendium.ptu.abilities.Item.Ro8jM65y4N3lP1tq]{Iron Fist} [+Defense], @UUID[Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw]{Limber} [+Speed], @UUID[Compendium.ptu.abilities.Item.rCJBNK2adHEKBYfG]{Reckless} [+Attack], @UUID[Compendium.ptu.abilities.Item.mfD1Ga7xMCBqOk5H]{Technician} [+Speed]. You gain the chosen Ability and its associated tag. Whenever you gain any Martial Artist Feature, you also gain the associated tag.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "martialartist",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.MmN3OuS0wuIjvAWR",
+            "label": "Guts: [+HP]"
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.uM561WHxXwcdrMWl",
+            "label": "Inner Focus: [+Speed]"
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.Ro8jM65y4N3lP1tq",
+            "label": "Iron Fist: [+Defense]"
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw",
+            "label": "Limber: [+Speed]"
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.rCJBNK2adHEKBYfG",
+            "label": "Reckless: [+Attack]"
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.mfD1Ga7xMCBqOk5H",
+            "label": "Technician: [+Speed]"
+          }
+        ],
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.martialartist}"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.MmN3OuS0wuIjvAWR"
+          ]
+        },
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "or": [
+            {
+              "eq": [
+                "{item|flags.ptu.rulesSelections.martialartist}",
+                "Compendium.ptu.abilities.Item.uM561WHxXwcdrMWl"
+              ]
+            },
+            {
+              "eq": [
+                "{item|flags.ptu.rulesSelections.martialartist}",
+                "Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw"
+              ]
+            },
+            {
+              "eq": [
+                "{item|flags.ptu.rulesSelections.martialartist}",
+                "Compendium.ptu.abilities.Item.mfD1Ga7xMCBqOk5H"
+              ]
+            }
+          ]
+        },
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.def.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.Ro8jM65y4N3lP1tq"
+          ]
+        },
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "mode": "add",
+        "value": 1,
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.rCJBNK2adHEKBYfG"
+          ]
+        },
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "martial-artist",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Basic Martial Arts",
+      "Novice Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "name": "Martial Artist",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Basic Martial Arts, Novice Combat",
+      "automationStatus": "completed",
+      "devNote": "Checks for initial style selection work for this feature, but need to wait for flags to be readable beyond the local item to apply to subsequent features"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078919,
+    "modifiedTime": 1797210813061,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 29600000,
+  "_id": "RRgxTLIcGFVgDmCt",
+  "folder": null
+}

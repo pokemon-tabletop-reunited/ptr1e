@@ -11,7 +11,7 @@ const AutomationSettingsConfig = {
         name: "PTU.Settings.Automation.RemoveExpiredEffects.Name",
         hint: "PTU.Settings.Automation.RemoveExpiredEffects.Hint",
         type: Boolean,
-        default: false
+        default: true
     },
     "autoExpireEffects": {
         name: "PTU.Settings.Automation.AutoExpireEffects.Name",
@@ -72,6 +72,35 @@ const AutomationSettingsConfig = {
         config: true,
         default: 50,
         type: Number,
+    },
+    "xpToTrainerPool": {
+        name: "PTU.Settings.Automation.XpToTrainerPool.Name",
+        hint: "PTU.Settings.Automation.XpToTrainerPool.Hint",
+        type: Boolean,
+        default: true,
+    },
+    "dexOnScan": {
+        name: "PTU.Settings.Automation.DexOnScan.Name",
+        hint: "PTU.Settings.Automation.DexOnScan.Hint",
+        type: Boolean,
+        default: true,
+    },
+    "autoRecovery": {
+        name: "PTU.Settings.Automation.AutoRecovery.Name",
+        hint: "PTU.Settings.Automation.AutoRecovery.Hint",
+        type: String,
+        choices: {
+            "none": "PTU.Settings.Automation.AutoRecovery.Choices.None",
+            "prompt": "PTU.Settings.Automation.AutoRecovery.Choices.Prompt",
+            "auto": "PTU.Settings.Automation.AutoRecovery.Choices.Auto"
+        },
+        default: "prompt"
+    },
+    "commandChecks": {
+        name: "PTU.Settings.Automation.CommandChecks.Name",
+        hint: "PTU.Settings.Automation.CommandChecks.Hint",
+        type: Boolean,
+        default: false
     }
 }
 

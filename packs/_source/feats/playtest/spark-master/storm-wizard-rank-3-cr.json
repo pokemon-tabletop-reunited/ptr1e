@@ -1,0 +1,546 @@
+{
+  "name": "Storm Wizard Rank 3",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may learn three Moves from the list below, marked with the Storm Wizard Rank you are gaining or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU]{Charge}, @UUID[Compendium.ptu.moves.Item.Z38TtI0Rkj5fIHLD]{Charge Beam}, @UUID[Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ]{Eerie Impulse}, @UUID[Compendium.ptu.moves.Item.i3pBrEvJz6tycWOT]{Shock Wave}, @UUID[Compendium.ptu.moves.Item.2Bldc8dEEOuOSx39]{Spark}\nRank 2: @UUID[Compendium.ptu.moves.Item.0OG6qacE7JQqxM5a]{Electro Ball}, @UUID[Compendium.ptu.moves.Item.0gi5EtY9Gq2yZ4eY]{Thunder Punch}, @UUID[Compendium.ptu.moves.Item.wxMkDV7tasspdddy]{Thunder Wave}, @UUID[Compendium.ptu.moves.Item.y9WyqqBWO4tAaX8G]{Thunderbolt}, @UUID[Compendium.ptu.moves.Item.idhhi7YJRDHnUUMR]{Wild Charge}\nRank 3: @UUID[Compendium.ptu.moves.Item.0KazDGc9T8CETH5f]{Discharge}, @UUID[Compendium.ptu.moves.Item.gBjvziKyEyb7Jsnd]{Rising Voltage}, @UUID[Compendium.ptu.moves.Item.w5E02WXdvxiY8n0Z]{Thunder}, @UUID[Compendium.ptu.moves.Item.l7sqm6Fyaz6kQL9A]{Volt Tackle}, @UUID[Compendium.ptu.moves.Item.xkb0LIHiVO23Vo1a]{Zap Cannon}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU",
+            "label": "Charge",
+            "predicate": [
+              {
+                "not": "move:charge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Z38TtI0Rkj5fIHLD",
+            "label": "Charge Beam",
+            "predicate": [
+              {
+                "not": "move:charge-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ",
+            "label": "Eerie Impulse",
+            "predicate": [
+              {
+                "not": "move:eerie-impulse"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.i3pBrEvJz6tycWOT",
+            "label": "Shock Wave",
+            "predicate": [
+              {
+                "not": "move:shock-wave"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2Bldc8dEEOuOSx39",
+            "label": "Spark",
+            "predicate": [
+              {
+                "not": "move:spark"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0OG6qacE7JQqxM5a",
+            "label": "Electro Ball",
+            "predicate": [
+              {
+                "not": "move:electro-ball"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0gi5EtY9Gq2yZ4eY",
+            "label": "Thunder Punch",
+            "predicate": [
+              {
+                "not": "move:thunder-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wxMkDV7tasspdddy",
+            "label": "Thunder Wave",
+            "predicate": [
+              {
+                "not": "move:thunder-wave"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.y9WyqqBWO4tAaX8G",
+            "label": "Thunderbolt",
+            "predicate": [
+              {
+                "not": "move:thunderbolt"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.idhhi7YJRDHnUUMR",
+            "label": "Wild Charge",
+            "predicate": [
+              {
+                "not": "move:wild-charge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0KazDGc9T8CETH5f",
+            "label": "Discharge",
+            "predicate": [
+              {
+                "not": "move:discharge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.gBjvziKyEyb7Jsnd",
+            "label": "Rising Voltage",
+            "predicate": [
+              {
+                "not": "move:rising-voltage"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.w5E02WXdvxiY8n0Z",
+            "label": "Thunder",
+            "predicate": [
+              {
+                "not": "move:thunder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.l7sqm6Fyaz6kQL9A",
+            "label": "Volt Tackle",
+            "predicate": [
+              {
+                "not": "move:volt-tackle"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xkb0LIHiVO23Vo1a",
+            "label": "Zap Cannon",
+            "predicate": [
+              {
+                "not": "move:zap-cannon"
+              }
+            ]
+          }
+        ],
+        "flag": "storm3-1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.storm3-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU",
+            "label": "Charge",
+            "predicate": [
+              {
+                "not": "move:charge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Z38TtI0Rkj5fIHLD",
+            "label": "Charge Beam",
+            "predicate": [
+              {
+                "not": "move:charge-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ",
+            "label": "Eerie Impulse",
+            "predicate": [
+              {
+                "not": "move:eerie-impulse"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.i3pBrEvJz6tycWOT",
+            "label": "Shock Wave",
+            "predicate": [
+              {
+                "not": "move:shock-wave"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2Bldc8dEEOuOSx39",
+            "label": "Spark",
+            "predicate": [
+              {
+                "not": "move:spark"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0OG6qacE7JQqxM5a",
+            "label": "Electro Ball",
+            "predicate": [
+              {
+                "not": "move:electro-ball"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0gi5EtY9Gq2yZ4eY",
+            "label": "Thunder Punch",
+            "predicate": [
+              {
+                "not": "move:thunder-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wxMkDV7tasspdddy",
+            "label": "Thunder Wave",
+            "predicate": [
+              {
+                "not": "move:thunder-wave"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.y9WyqqBWO4tAaX8G",
+            "label": "Thunderbolt",
+            "predicate": [
+              {
+                "not": "move:thunderbolt"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.idhhi7YJRDHnUUMR",
+            "label": "Wild Charge",
+            "predicate": [
+              {
+                "not": "move:wild-charge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0KazDGc9T8CETH5f",
+            "label": "Discharge",
+            "predicate": [
+              {
+                "not": "move:discharge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.gBjvziKyEyb7Jsnd",
+            "label": "Rising Voltage",
+            "predicate": [
+              {
+                "not": "move:rising-voltage"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.w5E02WXdvxiY8n0Z",
+            "label": "Thunder",
+            "predicate": [
+              {
+                "not": "move:thunder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.l7sqm6Fyaz6kQL9A",
+            "label": "Volt Tackle",
+            "predicate": [
+              {
+                "not": "move:volt-tackle"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xkb0LIHiVO23Vo1a",
+            "label": "Zap Cannon",
+            "predicate": [
+              {
+                "not": "move:zap-cannon"
+              }
+            ]
+          }
+        ],
+        "flag": "storm3-2"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.storm3-2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU",
+            "label": "Charge",
+            "predicate": [
+              {
+                "not": "move:charge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Z38TtI0Rkj5fIHLD",
+            "label": "Charge Beam",
+            "predicate": [
+              {
+                "not": "move:charge-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ",
+            "label": "Eerie Impulse",
+            "predicate": [
+              {
+                "not": "move:eerie-impulse"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.i3pBrEvJz6tycWOT",
+            "label": "Shock Wave",
+            "predicate": [
+              {
+                "not": "move:shock-wave"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.2Bldc8dEEOuOSx39",
+            "label": "Spark",
+            "predicate": [
+              {
+                "not": "move:spark"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0OG6qacE7JQqxM5a",
+            "label": "Electro Ball",
+            "predicate": [
+              {
+                "not": "move:electro-ball"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0gi5EtY9Gq2yZ4eY",
+            "label": "Thunder Punch",
+            "predicate": [
+              {
+                "not": "move:thunder-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wxMkDV7tasspdddy",
+            "label": "Thunder Wave",
+            "predicate": [
+              {
+                "not": "move:thunder-wave"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.y9WyqqBWO4tAaX8G",
+            "label": "Thunderbolt",
+            "predicate": [
+              {
+                "not": "move:thunderbolt"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.idhhi7YJRDHnUUMR",
+            "label": "Wild Charge",
+            "predicate": [
+              {
+                "not": "move:wild-charge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0KazDGc9T8CETH5f",
+            "label": "Discharge",
+            "predicate": [
+              {
+                "not": "move:discharge"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.gBjvziKyEyb7Jsnd",
+            "label": "Rising Voltage",
+            "predicate": [
+              {
+                "not": "move:rising-voltage"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.w5E02WXdvxiY8n0Z",
+            "label": "Thunder",
+            "predicate": [
+              {
+                "not": "move:thunder"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.l7sqm6Fyaz6kQL9A",
+            "label": "Volt Tackle",
+            "predicate": [
+              {
+                "not": "move:volt-tackle"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xkb0LIHiVO23Vo1a",
+            "label": "Zap Cannon",
+            "predicate": [
+              {
+                "not": "move:zap-cannon"
+              }
+            ]
+          }
+        ],
+        "flag": "storm3-3"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.storm3-3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "storm-wizard-rank-3-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "storm-wizard-rank-3",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.940Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 3",
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Master Acrobatics or Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Spark Master",
+    "name": "Storm Wizard [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "3iyoTE9LsCFKK2kz",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813060,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "R6KlghgK6CGGSsOz"
+}

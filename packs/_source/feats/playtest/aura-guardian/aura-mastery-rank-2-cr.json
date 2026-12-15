@@ -1,0 +1,305 @@
+{
+  "folder": "p9yRJ8QVFrEtl0mK",
+  "name": "Aura Mastery Rank 2",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Learn three moves from the following list: @UUID[Compendium.ptu.moves.Item.gYkmoTL90zOWT5lv]{Aura Sphere}, @UUID[Compendium.ptu.moves.Item.HU7NSy5rYDet6DbI]{Focus Blast}, @UUID[Compendium.ptu.moves.Item.Dr7Eh1TGQHwQcreV]{Drain Punch}, @UUID[Compendium.ptu.moves.Item.JwDy34HQ8GT4v6Jv]{Focus Punch}, @UUID[Compendium.ptu.moves.Item.qOem2TUbrvmdG1Fu]{Dragon Pulse}, @UUID[Compendium.ptu.moves.Item.M9VSBteeyEya9Qcf]{Dark Pulse}, @UUID[Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4]{Water Pulse}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "auraguardian",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.auraguardian}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.gYkmoTL90zOWT5lv",
+            "label": "Aura Sphere",
+            "predicate": {
+              "not": "move:aura-sphere"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.HU7NSy5rYDet6DbI",
+            "label": "Focus Blast",
+            "predicate": {
+              "not": "move:focus-blast"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Dr7Eh1TGQHwQcreV",
+            "label": "Drain Punch",
+            "predicate": {
+              "not": "move:drain-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.JwDy34HQ8GT4v6Jv",
+            "label": "Focus Punch",
+            "predicate": {
+              "not": "move:focus-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qOem2TUbrvmdG1Fu",
+            "label": "Dragon Pulse",
+            "predicate": {
+              "not": "move:dragon-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.M9VSBteeyEya9Qcf",
+            "label": "Dark Pulse",
+            "predicate": {
+              "not": "move:dark-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4",
+            "label": "Water Pulse",
+            "predicate": {
+              "not": "move:water-pulse"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.gYkmoTL90zOWT5lv",
+            "label": "Aura Sphere",
+            "predicate": {
+              "not": "move:aura-sphere"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.HU7NSy5rYDet6DbI",
+            "label": "Focus Blast",
+            "predicate": {
+              "not": "move:focus-blast"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Dr7Eh1TGQHwQcreV",
+            "label": "Drain Punch",
+            "predicate": {
+              "not": "move:drain-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.JwDy34HQ8GT4v6Jv",
+            "label": "Focus Punch",
+            "predicate": {
+              "not": "move:focus-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qOem2TUbrvmdG1Fu",
+            "label": "Dragon Pulse",
+            "predicate": {
+              "not": "move:dragon-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.M9VSBteeyEya9Qcf",
+            "label": "Dark Pulse",
+            "predicate": {
+              "not": "move:dark-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4",
+            "label": "Water Pulse",
+            "predicate": {
+              "not": "move:water-pulse"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move3",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.gYkmoTL90zOWT5lv",
+            "label": "Aura Sphere",
+            "predicate": {
+              "not": "move:aura-sphere"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.HU7NSy5rYDet6DbI",
+            "label": "Focus Blast",
+            "predicate": {
+              "not": "move:focus-blast"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.Dr7Eh1TGQHwQcreV",
+            "label": "Drain Punch",
+            "predicate": {
+              "not": "move:drain-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.JwDy34HQ8GT4v6Jv",
+            "label": "Focus Punch",
+            "predicate": {
+              "not": "move:focus-punch"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.qOem2TUbrvmdG1Fu",
+            "label": "Dragon Pulse",
+            "predicate": {
+              "not": "move:dragon-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.M9VSBteeyEya9Qcf",
+            "label": "Dark Pulse",
+            "predicate": {
+              "not": "move:dark-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4",
+            "label": "Water Pulse",
+            "predicate": {
+              "not": "move:water-pulse"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "aura-mastery-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "aura-mastery-rank-2",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.988Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack or Special Attack",
+      "Ranked 2",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Aura Guardian",
+      "Expert Intuition"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Aura Guardian"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1700000012643,
+    "modifiedTime": 1797210816097,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "mrslY2TrePjBrojJ"
+}

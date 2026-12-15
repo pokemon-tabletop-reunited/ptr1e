@@ -1,0 +1,162 @@
+{
+  "name": "Water Spout",
+  "type": "move",
+  "img": "/systems/ptu/static/css/images/types2/WaterIC_Icon.png",
+  "folder": null,
+  "system": {
+    "origin": "",
+    "effect": "For each 10% of HP the user is missing, Water Spout's Damage Base is reduced by 1. Water Spout creates a 1 meter burst, but also affects an area 10 meters tall straight up.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "hideIfDisabled": false,
+        "selectors": "water-spout-damage-base",
+        "value": {
+          "brackets": [
+            {
+              "start": 81,
+              "end": 90,
+              "value": -1
+            },
+            {
+              "start": 71,
+              "end": 80,
+              "value": -2
+            },
+            {
+              "start": 61,
+              "end": 70,
+              "value": -3
+            },
+            {
+              "start": 51,
+              "end": 60,
+              "value": -4
+            },
+            {
+              "start": 41,
+              "end": 50,
+              "value": -5
+            },
+            {
+              "start": 31,
+              "end": 40,
+              "value": -6
+            },
+            {
+              "start": 21,
+              "end": 30,
+              "value": -7
+            },
+            {
+              "start": 11,
+              "end": 20,
+              "value": -8
+            },
+            {
+              "start": 1,
+              "end": 10,
+              "value": -9
+            },
+            {
+              "start": -100,
+              "end": 0,
+              "value": -10
+            }
+          ],
+          "field": "actor|system.health.percent"
+        }
+      }
+    ],
+    "enabled": true,
+    "slug": "water-spout",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.656Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "daily",
+      "max": 1,
+      "custom": "Daily",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Water",
+    "category": "Special",
+    "damageBase": "15",
+    "ac": "4",
+    "range": "Burst 1",
+    "contestType": "Beauty - Seen Nothing Yet",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "_id": "Nwh51csVMKXOHWDp",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "used": 0
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210784247,
+    "modifiedTime": 1797210810758,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

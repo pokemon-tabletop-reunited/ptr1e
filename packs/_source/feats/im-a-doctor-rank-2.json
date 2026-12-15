@@ -1,0 +1,151 @@
+{
+  "name": "I'm A Doctor Rank 2",
+  "system": {
+    "origin": "",
+    "effect": "Each Rank, you gain one of @UUID[Compendium.ptu.edges.Item.j6KUhupcGmKRD1wr]{Field Clinic} or @UUID[Compendium.ptu.edges.Item.EN9bBp3zK0OVe7Yp]{Medic Training} and one of @UUID[Compendium.ptu.feats.Item.G3FxaPfnkNH88PiA]{Nurse} or @UUID[Compendium.ptu.feats.Item.beL0mQ0ddaiE24tt]{First Aid Expertise}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.edges.Item.j6KUhupcGmKRD1wr",
+            "label": "Field Clinic",
+            "predicate": {
+              "not": "edge:field-clinic"
+            }
+          },
+          {
+            "value": "Compendium.ptu.edges.Item.EN9bBp3zK0OVe7Yp",
+            "label": "Medic Training",
+            "predicate": {
+              "not": "edge:medic-training"
+            }
+          }
+        ],
+        "flag": "doctor2-1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.doctor2-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.feats.Item.G3FxaPfnkNH88PiA",
+            "label": "Nurse",
+            "predicate": {
+              "not": "feat:nurse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.beL0mQ0ddaiE24tt",
+            "label": "First Aid Expertise",
+            "predicate": {
+              "not": "feat:first-aid-expertise"
+            }
+          }
+        ],
+        "flag": "doctor2-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.doctor2-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "im-a-doctor-rank-2",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.831Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Medic",
+      "Adept Medicine Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Medic",
+    "name": "I'm A Doctor Rank 2",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Medic, Adept Medicine Education",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081787,
+    "modifiedTime": 1797210813994,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 37500000,
+  "_id": "YDfiIOSn2VuMH3va",
+  "folder": null
+}

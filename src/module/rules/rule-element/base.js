@@ -102,6 +102,14 @@ class RuleElementPTU extends foundry.abstract.DataModel {
         return this.label.includes(":") ? this.label.replace(/^[^:]+:\s*|\s*\([^)]+\)$/g, "") : this.label;
     }
 
+    /**
+     * The description of this type of rule element, which should be a very brief description of what the rule does.
+     * @returns Promise<String>
+     */
+    static async description(source) {
+        return source?.label ?? "";
+    }
+
     /* Abstract Members */
 
     /**
@@ -180,6 +188,52 @@ class RuleElementPTU extends foundry.abstract.DataModel {
     onTurnStart(actorUpdates) {};
 
     /**
+     * Run at the end of the actor's turn.
+     * @param actorUpdates A record containing update data for the actor
+     */
+    onTurnEnd(actorUpdates) {};
+
+    /**
+     * Run when a combat encounter begins (round 1 start).
+     * @param actorUpdates A record containing update data for the actor
+     */
+    onCombatStart(actorUpdates) {};
+
+    /**
+     * Run when a combat encounter ends.
+     * @param actorUpdates A record containing update data for the actor
+     */
+    onCombatEnd(actorUpdates) {};
+
+    /**
+     * Run at the start of each round.
+     * @param actorUpdates A record containing update data for the actor
+     */
+    onRoundStart(actorUpdates) {};
+
+    /**
+     * Run at the end of each round.
+     * @param actorUpdates A record containing update data for the actor
+     */
+    onRoundEnd(actorUpdates) {};
+
+    /**
+     * Run at the end of each scene.
+     * @param actorUpdates A record containing update data for the actor
+     * @param itemUpdates A record containing update data for the item
+     * @param ruleUpdates A record containing update data for the rule
+     */
+    onSceneEnd(actorUpdates, itemUpdates, ruleUpdates) {};
+
+    /**
+     * Run at the end of each day.
+     * @param actorUpdates A record containing update data for the actor
+     * @param itemUpdates A record containing update data for the item
+     * @param ruleUpdates A record containing update data for the rule
+     */
+    onDayEnd(actorUpdates, itemUpdates, ruleUpdates) {};
+
+    /**
      * Runs after an item holding this rule is removed from an actor. This method is used for cleaning up any values
      * on the actorData or token objects (e.g., removing temp HP).
      *
@@ -241,9 +295,15 @@ class RuleElementPTU extends foundry.abstract.DataModel {
 
         // If the source is a string, parse it for injected properties
         if(typeof source === "string") {
-            const regex = /{(actor|item|rule)\|(.*)}/g;
+            const regex = /{(actor|item|trainer|rule)\|([^\{\}]*)}/g;
             function replaceFunc(_match, key, prop) {
-                const data = key === "rule" ? this.data : key === "actor" ? actor : key === "item" ? item : this.item;
+                const data = (()=>{
+                    if (key === "rule") return this.data;
+                    if (key === "actor") return actor;
+                    if (key === "trainer") return actor.trainer;
+                    if (key === "item") return item;
+                    return this.item;
+                })();
 
                 const property = prop.replace(regex, replaceFunc.bind(this));
 
@@ -254,7 +314,14 @@ class RuleElementPTU extends foundry.abstract.DataModel {
                 return String(value);
             }
 
-            return source.replace(regex, replaceFunc.bind(this));
+            // keep replacing until no more changes occur
+            let oldSource = "";
+            while (oldSource != source) {
+                oldSource = source;
+                source = source.replace(regex, replaceFunc.bind(this));
+            }
+
+            return source;
         }
 
         return source;
@@ -283,7 +350,9 @@ class RuleElementPTU extends foundry.abstract.DataModel {
         }
         if(typeof value === "string") {
             value = value.trim();
-            if(value.indexOf("{") === 0 && value.lastIndexOf("}") === value.length - 1) return this.resolveInjectedProperties(value, injectables);
+            if (value.toLowerCase() === "inf" || value.toLowerCase() === "infinity") return Infinity;
+            if (value.toLowerCase() === "-inf" || value.toLowerCase() === "-infinity") return -Infinity;
+            if (value.indexOf("{") === 0 && value.lastIndexOf("}") === value.length - 1 && value.substring(1, value.length - 1).lastIndexOf("{") === -1) return this.resolveInjectedProperties(value, injectables);
             value = this.resolveInjectedProperties(value, injectables);
         }
 
@@ -335,11 +404,13 @@ class RuleElementPTU extends foundry.abstract.DataModel {
             }
         };
 
-        return value instanceof Object && defaultValue instanceof Object 
-            ? foundry.utils.mergeObject(defaultValue, value, {inplace: false})
-            : typeof value === "string" && evaluate
-            ? saferEval(Roll.replaceFormulaData(value, {actor: this.actor, item: this.item, ...injectables}))
-            : value;
+        if (value instanceof Object && defaultValue instanceof Object) {
+            return foundry.utils.mergeObject(defaultValue, value, {inplace: false});
+        }
+        if (typeof value === "string" && evaluate) {
+            return saferEval(Roll.replaceFormulaData(value, {actor: this.actor, item: this.item, ...injectables}));
+        }
+        return value;
     }
 
     failValidation(...message) {

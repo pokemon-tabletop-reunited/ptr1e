@@ -1,0 +1,94 @@
+{
+  "name": "Caustic Chemistry",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You hit with a @UUID[Compendium.ptu.items.Item.1e63A4th1XwoZ3Xf]{Pester Ball} or apply a @UUID[Compendium.ptu.items.Item.vo6LUh99xOWwgAZP]{Repel} to a Pokémon\nEffect: Make a Technology Education Roll. All targets affected by this Feature’s trigger lose Hit Points equal to your roll. This may only affect a target once per Scene.\n\n@UUID[Compendium.ptu.references.Item.mU2KYq8NHPCkTQaO]{Pester Balls: Shut Down}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "caustic-chemistry-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "caustic-chemistry",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.129Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Chemist",
+      "Expert Technology Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Chemistry)",
+    "name": "Caustic Chemistry [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "7fh6FJETMVY5AM3u",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210809415,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

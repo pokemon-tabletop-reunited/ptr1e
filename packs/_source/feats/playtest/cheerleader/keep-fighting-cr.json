@@ -1,0 +1,88 @@
+{
+  "name": "Keep Fighting!",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: Your Pokémon or an Ally Trainer with over 1 Hit Point is reduced to 0 Hit Points or lower and faints\nEffect: Choose one ally, they recover 3 ticks of Hit Points, remove all Status Conditions and gain a +1 CS in 2 Stats of their choice. Keep Fighting! may target a Pokémon in a Poké Ball.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "keep-fighting-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "keep-fighting",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.510Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "daily",
+      "max": 2,
+      "custom": "Daily x2 – Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "5 Cheerleader Features",
+      "Master Charm"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Cheerleader",
+    "name": "Keep Fighting! [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "gFSt4QEIkRBOMEOK",
+  "_id": "bxPL4hcIOblxplrW",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210814657,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

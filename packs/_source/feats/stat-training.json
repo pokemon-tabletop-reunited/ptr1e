@@ -1,0 +1,96 @@
+{
+  "name": "Stat Training",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Point\nEffect: Your Pokémon loses 1 Tutor Point, and learns a Move based on your Chosen Stat, even if your Pokémon cannot normally learn this Move:\n»» Attack: @UUID[Compendium.ptu.moves.Item.z5hgetbLhLvsd800]{Swords Dance} or @UUID[Compendium.ptu.moves.Item.K3PXmG9E0s7QEUQ2]{Rage}\n»» Defense: @UUID[Compendium.ptu.moves.Item.K7oM1QaqyugwZzbF]{Iron Defense} or @UUID[Compendium.ptu.moves.Item.eDFWwKCjaJ7vNNbJ]{Reflect}\n»» Special Attack: @UUID[Compendium.ptu.moves.Item.z0iMHqLi2ctCy2nb]{Nasty Plot} or @UUID[Compendium.ptu.moves.Item.QyDgi8hL1jQLLhld]{Hidden Power}\n»» Special Defense: @UUID[Compendium.ptu.moves.Item.0JDFAZ8Q0rDKNodB]{Amnesia} or @UUID[Compendium.ptu.moves.Item.weEc5wlOZ5H7Tguh]{Light Screen}\n»» Speed: @UUID[Compendium.ptu.moves.Item.aS33KlxhRCP0s5Zd]{Agility} or @UUID[Compendium.ptu.moves.Item.x8xJKEwM5Zp3jqGw]{After You}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "stat-training",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:34.511Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Branch",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Stat Ace"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stat Ace",
+    "name": "Stat Training",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Stat Ace",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084441,
+    "modifiedTime": 1797210814659,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 43500000,
+  "_id": "d1fyUXfBZaKeuLZ8",
+  "folder": null
+}

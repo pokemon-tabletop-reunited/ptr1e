@@ -1,0 +1,15 @@
+<div class="form-group">
+    <label class="short">Drained AP</label>
+    <div class="attached-input">
+        <input type="number" min="0" name="system.rules.{{index}}.drainedValue" value="{{rule.drainedValue}}" placeholder="0"/>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="short">Bound AP</label>
+    <div class="attached-input">
+        <input type="number" min="0" name="system.rules.{{index}}.boundValue" value="{{rule.boundValue}}" placeholder="0"/>
+    </div>
+</div>
+
+<p class="hint">Drained AP is restored only on an Extended Rest. Bound AP is immediately restored when the item is deleted.</p>

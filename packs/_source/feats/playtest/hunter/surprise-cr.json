@@ -1,0 +1,105 @@
+{
+  "name": "Surprise!",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Trigger: You make an attack against a foe while @UUID[Compendium.ptu.effects.Item.wKlB25Mu17lmwpKB]{Hidden}, or is adjacent to your Pokémon with @UUID[Compendium.ptu.abilities.Item.YTY79dfwdUWYjXl4]{Pack Hunt} or @UUID[Compendium.ptu.abilities.Item.cERfnFsIgZ0D6NUL]{Teamwork}\nEffect: Make two attack rolls for the triggering action, and use the better result to finalize the attack. If both attacks would hit, the target is @UUID[Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA]{Flinched}. Surprise! may be used only once per Scene per target. If the triggering attack was a Poké Ball, @UUID[Compendium.ptu.items.Item.GJ4dp8n9Mqy64tqz]{Hand Net}, Weighted Net, @UUID[Compendium.ptu.items.Item.3qtWGQbViSwE7yuC]{Glue Cannon}, or Struggle Attack, Surprise! costs 1 AP to activate; otherwise, it costs 2 AP.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      }
+    ],
+    "enabled": true,
+    "slug": "surprise-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "surprise",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:33.831Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "custom",
+      "max": 0,
+      "custom": "X AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Hunter",
+      "Adept Stealth or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Hunter",
+    "name": "Surprise! [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "P0AeQaWQCaUDnVuY",
+  "_id": "YegKOBMHuxDERn6E",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210813995,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

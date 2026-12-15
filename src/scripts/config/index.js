@@ -1,10 +1,10 @@
 import { automation } from './automation.js';
 import { PTUActor, PTUTrainerActor, PTUPokemonActor, PTUCharacterSheet, PTUPokemonSheet } from '../../module/actor/index.js';
-import { PTUItemProxy, PTUItem, PTUEffect, PTUEdge, PTUFeat, PTUMove, PTUSpecies, PTUSpeciesSheet, PTUItemItem, PTUCondition } from '../../module/item/index.js';
-import { PTUItemSheet, PTUEffectSheet, PTUEdgeSheet, PTUFeatSheet, PTUMoveSheet } from '../../module/item/index.js';
+import { PTUItemProxy, PTUItem, PTUEffect, PTUEdge, PTUFeat, PTUMove, PTUPokeEdge, PTUSpecies, PTUSpeciesSheet, PTUItemItem, PTUCondition, PTUSpiritAction, PTURecipe, PTURecipeSheet } from '../../module/item/index.js';
+import { PTUItemSheet, PTUEffectSheet, PTUEdgeSheet, PTUFeatSheet, PTUMoveSheet, PTUPokeEdgeSheet } from '../../module/item/index.js';
 import { PTUSkills } from '../../module/actor/index.js';
 import { PTUCombat } from '../../module/combat/document.js';
-import { levelProgression, typeEffectiveness, natureData, pokemonData, dbData, helpText } from './data/index.js';
+import { levelProgression, trainerProgressions, typeEffectiveness, natureData, dbData, helpText, defaultHeldItemChances } from './data/index.js';
 import { pokeballStyles, pokeballShapes } from './data/pokeball-themes.js';
 import { RuleElements } from '../../module/rules/index.js';
 import { PTUPredicate } from '../../module/system/predication.js';
@@ -21,6 +21,7 @@ import { PTUToken } from '../../module/canvas/token/index.js';
 import { PTUSpeciesDragOptionsPrompt } from '../../module/apps/species-drag-in/sheet.js';
 import { PTUSpeciesMassGenerator } from '../../module/apps/species-mass-generator/sheet.js';
 import { PTUNpcQuickBuild } from '../../module/apps/npc-quick-build/sheet.js';
+import { PTUTrainerLevelUpSheet } from '../../module/apps/trainer-level-up/sheet.js';
 import { LevelUpForm } from '../../module/apps/level-up-form/sheet.js';
 import { LevelUpData } from '../../module/apps/level-up-form/document.js';
 import { AttackRoll } from '../../module/system/check/rolls/attack-roll.js';
@@ -42,8 +43,10 @@ import { PTUContestMove } from '../../module/item/contestmove/document.js';
 import { PTUContestMoveSheet } from '../../module/item/contestmove/sheet.js';
 import { PTUHotBar } from '../../module/apps/hotbar.js';
 import { PTUTokenConfig } from '../../module/canvas/token/sheet.js';
+import { CombatXPDialog } from "../../module/apps/combat-xp-dialog/sheet.js";
 import { PackLoader } from '../../module/apps/compendium-browser/index.js';
 import PTURuleBookJournal from '../../module/apps/rulebook-journal.js';
+import { PTUKeywordJournalPage } from '../../module/journal/keyword-page.js';
 import { BaseEffectPTU } from '../../module/item/effect-types/base.js';
 
 const data = {
@@ -79,6 +82,7 @@ const data = {
     ],
   },
   levelProgression,
+  trainerProgressions,
   typeEffectiveness,
   natureData,
   sheetThemes: {
@@ -89,6 +93,7 @@ const data = {
   dbData,
   helpText,
   tmData,
+  defaultHeldItemChances,
   alliances: ["party", "opposition", "neutral"],
   capture: {
     locationOptions: {
@@ -112,8 +117,10 @@ const data = {
     },
     durationUnitOptions: {
       "unlimited": "ITEM.Duration.Unit.Unlimited",
+      "days": "ITEM.Duration.Unit.Days",
       "encounter": "ITEM.Duration.Unit.Encounter",
       "rounds": "ITEM.Duration.Unit.Rounds",
+      "turns": "ITEM.Duration.Unit.Turns",
     }
   },
   moves: {
@@ -121,7 +128,83 @@ const data = {
       "Status": "PTU.Move.Category.Status",
       "Physical": "PTU.Move.Category.Physical",
       "Special": "PTU.Move.Category.Special",
+    },
+    learnedFrom: {
+      "level": "PTU.Move.LearnedFrom.Level.Label",
+      "tm": "PTU.Move.LearnedFrom.TM.Label",
+      "egg": "PTU.Move.LearnedFrom.Egg.Label",
+      "tutor": "PTU.Move.LearnedFrom.Tutor.Label",
+      "grant": "PTU.Move.LearnedFrom.Grant.Label",
+      "alpha": "PTU.Move.LearnedFrom.Alpha.Label",
+      "unknown": "PTU.Move.LearnedFrom.Unknown.Label"
     }
+  },
+  frequencies: {
+    "at-will": {
+      label: "PTU.Frequency.AtWill.label",
+      short: "PTU.Frequency.AtWill.short",
+      eot: false,
+      limited: false,
+    },
+    "eot": {
+      label: "PTU.Frequency.EOT.label",
+      short: "PTU.Frequency.EOT.short",
+      eot: true,
+      limited: false,
+    },
+    "scene": {
+      label: "PTU.Frequency.Scene.label",
+      short: "PTU.Frequency.Scene.short",
+      eot: true,
+      limited: true,
+    },
+    "daily": {
+      label: "PTU.Frequency.Daily.label",
+      short: "PTU.Frequency.Daily.short",
+      eot: true,
+      limited: true,
+    },
+    "static": {
+      label: "PTU.Frequency.Static.label",
+      short: "PTU.Frequency.Static.short",
+      eot: false,
+      limited: false,
+    },
+    "custom": {
+      label: "PTU.Frequency.Custom.label",
+      short: "PTU.Frequency.Custom.short",
+      eot: false,
+      limited: true,
+    }
+  },
+  actionCosts: {
+    "standard": {
+      label: "PTU.ActionCost.Standard.label",
+      short: "PTU.ActionCost.Standard.short"
+    },
+    "rapid": {
+      label: "PTU.ActionCost.Rapid.label",
+      short: "PTU.ActionCost.Rapid.short"
+    },
+    "shift": {
+      label: "PTU.ActionCost.Shift.label",
+      short: "PTU.ActionCost.Shift.short"
+    },
+    "free": {
+      label: "PTU.ActionCost.Free.label",
+      short: "PTU.ActionCost.Free.short"
+    },
+    "extended": {
+      label: "PTU.ActionCost.Extended.label",
+      short: "PTU.ActionCost.Extended.short"
+    },
+  },
+  frequencyModifiers: {
+    "priorityLimited": "PTU.FrequencyModifier.PriorityLimited",
+    "priorityAdvanced": "PTU.FrequencyModifier.PriorityAdvanced",
+    "priority": "PTU.FrequencyModifier.Priority",
+    "reaction": "PTU.FrequencyModifier.Reaction",
+    "interrupt": "PTU.FrequencyModifier.Interrupt"
   },
   weather: {
     modeOptions: {
@@ -191,6 +274,9 @@ const ui = {
   npcQuickBuild: {
     sheetClass: PTUNpcQuickBuild
   },
+  trainerLevelUp: {
+    sheetClass: PTUTrainerLevelUpSheet
+  },
   levelUpForm: {
     sheetClass: LevelUpForm,
     documentClass: LevelUpData
@@ -200,6 +286,9 @@ const ui = {
   },
   hotbar: {
     documentClass: PTUHotBar
+  },
+  combatXPDialog: {
+    sheetClass: CombatXPDialog
   }
 }
 
@@ -265,6 +354,18 @@ export const PTUCONFIG = {
     documentClass: PTUTokenDocument,
     sheetClass: PTUTokenConfig
   },
+  tokenRulerColors: {
+    normal: 0x4CAF50,
+    double: 0xFFC107,
+    triple: 0xF44336
+  },
+  tokenMovementCapabilityMap: {
+    overland: "walk",
+    swim: "swim",
+    sky: "fly",
+    levitate: "fly",
+    longJump: "jump"
+  },
   combat,
   combatant: {
     documentClass: PTUCombatant
@@ -282,28 +383,37 @@ export const PTUCONFIG = {
       item: PTUItemItem,
       pokeball: PokeballItem,
       capability: PTUItem,
-      pokeedge: PTUItem,
+      pokeedge: PTUPokeEdge,
       dexentry: PTUItem,
       effect: PTUEffect,
       species: PTUSpecies,
       condition: PTUCondition,
       reference: PTUItem,
-      spiritaction: PTUItem,
+      spiritaction: PTUSpiritAction,
+      recipe: PTURecipe,
     },
     sheetClasses: {
       item: PTUItemSheet,
+      pokeball: PTUItemSheet,
       edge: PTUEdgeSheet,
       feat: PTUFeatSheet,
       move: PTUMoveSheet,
+      pokeedge: PTUPokeEdgeSheet,
       contestmove: PTUContestMoveSheet,
       effect: PTUEffectSheet,
       species: PTUSpeciesSheet,
+      recipe: PTURecipeSheet,
     },
     baseEffect: BaseEffectPTU
   },
   Journal: {
     Rulebook: {
       journalClass: PTURuleBookJournal
+    }
+  },
+  JournalEntryPage: {
+    documentClasses: {
+      keyword: PTUKeywordJournalPage
     }
   },
   rule: {
@@ -344,5 +454,61 @@ export const PTUCONFIG = {
   Capabilities: {
     numericNonMovement: ["highJump", "longJump", "power", "weightClass", "throwingRange"],
     stringArray: ["naturewalk", "other"],
+  },
+  /**
+   * Content sets that can override base PTU content.
+   * Priority order: higher number = higher priority, wins over lower-priority versions.
+   * "PTU" is the implicit base (contentSet = "") and is not listed here.
+   */
+  contentSets: {
+    "blessed-and-damned": {
+      label: "PTU.ContentSet.BlessedAndDamned.label",
+      short: "PTU.ContentSet.BlessedAndDamned.short",
+      priority: 2,
+      suffix: "-bd",
+      removals: []
+    },
+    "do-porygon-dream-of-mareep": {
+      label: "PTU.ContentSet.DoPorygonDreamOfMareep.label",
+      short: "PTU.ContentSet.DoPorygonDreamOfMareep.short",
+      priority: 3,
+      suffix: "-dpdm",
+      removals: []
+    },
+    "game-of-throhs": {
+      label: "PTU.ContentSet.GameOfThrohs.label",
+      short: "PTU.ContentSet.GameOfThrohs.short",
+      priority: 4,
+      suffix: "-got",
+      removals: []
+    },
+    "class-rework": {
+      label: "PTU.ContentSet.ClassRework.label",
+      short: "PTU.ContentSet.ClassRework.short",
+      priority: 5,
+      suffix: "-cr",
+      removals: []
+    },
+    "weather-playtest": {
+      label: "PTU.ContentSet.WeatherPlaytest.label",
+      short: "PTU.ContentSet.WeatherPlaytest.short",
+      priority: 6,
+      suffix: "-wp",
+      removals: []
+    },
+    "friendship-spirit": {
+      label: "PTU.ContentSet.FriendshipSpirit.label",
+      short: "PTU.ContentSet.FriendshipSpirit.short",
+      priority: 7,
+      suffix: "-fs",
+      removals: []
+    },
+    "homebrew": {
+      label: "PTU.ContentSet.Homebrew.label",
+      short: "PTU.ContentSet.Homebrew.short",
+      priority: 100,
+      suffix: "-hb",
+      removals: []
+    }
   }
 }

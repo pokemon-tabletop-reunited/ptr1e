@@ -1,0 +1,28 @@
+<form class="{{cssClass}} flexcol" autocomplete="off">
+    {{> journalEntryPageHeader}}
+    {{editor editor.content target="text.content" class="journal-page-content" button=false editable=true engine=editor.engine collaborate=editor.collaborate}}
+    <div class="rules-section">
+        {{#if rules.cards.length}}
+        <div class="rules-list">
+            {{#each rules.cards}}
+            <div class="rule-card">
+                <div class="rule-card-info">
+                    <span class="rule-type">{{label}}</span>
+                    {{#if sublabel}}<span class="rule-name">— {{sublabel}}</span>{{/if}}
+                </div>
+                <div class="rule-controls">
+                    <a class="edit-rule-element" data-rule-index="{{index}}" title="Edit Rule"><i class="fas fa-edit"></i></a>
+                    <a class="remove-rule-element" data-rule-index="{{index}}" title="Remove Rule"><i class="fas fa-trash"></i></a>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{/if}}
+        <div class="create-rule-element">
+            <select data-action="select-rule-element">
+                {{selectOptions rules.selection.types selected=rules.selection.selected localize=true}}
+            </select>
+            <a class="add-rule-element"><i class="fas fa-plus"></i> {{localize "ITEM.AddRulesButton"}}</a>
+        </div>
+    </div>
+</form>

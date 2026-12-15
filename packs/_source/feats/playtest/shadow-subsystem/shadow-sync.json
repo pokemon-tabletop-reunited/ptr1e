@@ -1,0 +1,92 @@
+{
+  "folder": "TajSsOGM13zplgIH",
+  "name": "Shadow Sync",
+  "type": "feat",
+  "_id": "5wzCxnLJ3aC0FKx7",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "Shadow Subsytem",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot\nEffect: The target loses 1 Tutor Slot. Select 1 Move the Pokémon knows and change its Type to Shadow. A Pokémon may have only one Shadow-Synced Move in their Move List at a time; to Sync a new Move, the old Move must be forgotten.\n\nNote: Shadow Sync, and all other Malfeasance Research Field Features, may be used on Shadow Pokémon, in spite of the restrictions normally in place for Shadow Pokémon.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "shadow-sync",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.519Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Malfeasance Research Field",
+      "Branch"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": null,
+      "custom": "At Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Technology Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Malfeasance)"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1697668211147,
+    "modifiedTime": 1797210808840,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

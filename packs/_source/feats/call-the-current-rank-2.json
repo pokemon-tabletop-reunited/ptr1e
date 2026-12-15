@@ -1,0 +1,263 @@
+{
+  "name": "Call the Current Rank 2",
+  "system": {
+    "origin": "",
+    "effect": "You learn 2 Moves chosen from the list below, marked with the Rank of this Feature you are gaining or lower.\nRank 2 Moves: Bubble Beam, Waterfall, Whirlpool",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "rank2move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.Htb3LXoNd24yFNEG",
+            "predicate": {
+              "not": "move:aqua-jet"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ywYeIhxlrHb9gOP1",
+            "predicate": {
+              "not": "move:aqua-ring"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4",
+            "predicate": {
+              "not": "move:water-pulse"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0O3ntZlEtOYU7vqT",
+            "predicate": {
+              "not": "move:bubble-beam"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.DUWjQv05jUb2p6gj",
+            "predicate": {
+              "not": "move:whirlpool"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.72Gli6hv7dk4QRdN",
+            "predicate": {
+              "not": "move:waterfall"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.rank2move1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "rank2move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.Htb3LXoNd24yFNEG",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.rank2move1}",
+                    "Compendium.ptu.moves.Item.Htb3LXoNd24yFNEG"
+                  ]
+                }
+              },
+              {
+                "not": "move:aqua-jet"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ywYeIhxlrHb9gOP1",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.rank2move1}",
+                    "Compendium.ptu.moves.Item.ywYeIhxlrHb9gOP1"
+                  ]
+                }
+              },
+              {
+                "not": "move:aqua-ring"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.rank2move1}",
+                    "Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4"
+                  ]
+                }
+              },
+              {
+                "not": "move:water-pulse"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0O3ntZlEtOYU7vqT",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.rank2move1}",
+                    "Compendium.ptu.moves.Item.0O3ntZlEtOYU7vqT"
+                  ]
+                }
+              },
+              {
+                "not": "move:bubble-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.DUWjQv05jUb2p6gj",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.rank2move1}",
+                    "Compendium.ptu.moves.Item.DUWjQv05jUb2p6gj"
+                  ]
+                }
+              },
+              {
+                "not": "move:whirlpool"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.72Gli6hv7dk4QRdN",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.rank2move1}",
+                    "Compendium.ptu.moves.Item.72Gli6hv7dk4QRdN"
+                  ]
+                }
+              },
+              {
+                "not": "move:waterfall"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.rank2move2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "call-the-current-rank-2",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.986Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 3",
+      "+Speed",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Adept Athletics or Acrobatics"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Maelstrom",
+    "automation": [],
+    "name": "Call the Current Rank 2",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Adept Athletics or Acrobatics",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081713,
+    "modifiedTime": 1797210816093,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 53700000,
+  "_id": "lS9yQxgkQETHZKaz"
+}

@@ -1,0 +1,144 @@
+{
+  "name": "Hustler",
+  "system": {
+    "origin": "[F&S Playtest]",
+    "effect": "Trigger: You train one of your Pokémon with Friendship 4 or greater\nEffect: Your Pokémon can receive up to 4 different concurrent [Training] effects. For each [Training] effect beyond the first, your Pokémon loses one Spirit.\nBonus: You gain one additional [Training] Feature when taking this class, ignoring prerequisites.\nBonus: Whenever your Pokémon use Spirit, they can always spend Spirit to -3.\n<blockquote>Note: To clarify, while at 0 Spirit or above, Hustlers can spend Spirit down to -3. Non-Hustlers can only spend down to 0 (or to -1 when Intercepting).</blockquote",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.feats.Item.TQ6scoBM3iZKMuZT",
+            "label": "Agility Training",
+            "predicate": {
+              "not": "feat:agility-training"
+            }
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.MolTHMn3UrNiIZ3h",
+            "label": "Brutal Training",
+            "predicate": {
+              "not": "feat:brutal-training"
+            }
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.FLSt79Zix8j69T07",
+            "label": "Focused Training",
+            "predicate": {
+              "not": "feat:focused-training"
+            }
+          },
+          {
+            "value": "Compendium.ptu.feats.Item.WfLcIrUmRwblAaYr",
+            "label": "Inspired Training",
+            "predicate": {
+              "not": "feat:inspired-training"
+            }
+          }
+        ],
+        "flag": "hustler1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.hustler1}"
+      }
+    ],
+    "enabled": true,
+    "slug": "hustler",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:25.994Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP or Attack",
+      "Class"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Athletics or Acrobatics or Combat"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "name": "Enduring Soul",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "prereqBackup": "Novice Athletics or Acrobatics or Combat",
+      "automationStatus": "needs-automation",
+      "devNote": "A proposed rephrasing based on my understanding of the original language -WW"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079037,
+    "modifiedTime": 1797210807503,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "tohou-the-wilderness",
+      "uuid": null,
+      "coreVersion": "11.308",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.25"
+    }
+  },
+  "folder": "NlEB7XJnDWyGbZnQ",
+  "_id": "0pEEZIkBxICvFvuR",
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  }
+}

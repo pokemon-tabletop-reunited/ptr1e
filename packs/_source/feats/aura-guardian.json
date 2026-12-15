@@ -1,0 +1,195 @@
+{
+  "name": "Aura Guardian",
+  "system": {
+    "origin": "",
+    "effect": "Choose two of Detect, Vacuum Wave, or Force Palm. You learn the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "Detect",
+            "value": "Compendium.ptu.moves.Item.Hn8ikOihbzcReurJ",
+            "predicate": {
+              "not": "move:detect"
+            }
+          },
+          {
+            "label": "Vacuum Wave",
+            "value": "Compendium.ptu.moves.Item.f6wiL5OLPxVtLVWi",
+            "predicate": {
+              "not": "move:vacuum-wave"
+            }
+          },
+          {
+            "label": "Force Palm",
+            "value": "Compendium.ptu.moves.Item.WRDNnocUmynpRpWb",
+            "predicate": {
+              "not": "move:force-palm"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move2",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "Detect",
+            "value": "Compendium.ptu.moves.Item.Hn8ikOihbzcReurJ",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.move1}",
+                    "Compendium.ptu.moves.Item.Hn8ikOihbzcReurJ"
+                  ]
+                }
+              },
+              {
+                "not": "move:detect"
+              }
+            ]
+          },
+          {
+            "label": "Vacuum Wave",
+            "value": "Compendium.ptu.moves.Item.f6wiL5OLPxVtLVWi",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.move1}",
+                    "Compendium.ptu.moves.Item.f6wiL5OLPxVtLVWi"
+                  ]
+                }
+              },
+              {
+                "not": "move:vacuum-wave"
+              }
+            ]
+          },
+          {
+            "label": "Force Palm",
+            "value": "Compendium.ptu.moves.Item.WRDNnocUmynpRpWb",
+            "predicate": [
+              {
+                "not": {
+                  "eq": [
+                    "{item|flags.ptu.rulesSelections.move1}",
+                    "Compendium.ptu.moves.Item.WRDNnocUmynpRpWb"
+                  ]
+                }
+              },
+              {
+                "not": "move:force-palm"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "aura-guardian",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.251Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Attack or Special Attack",
+      "Type Linked (Fighting)",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Fighting)"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "",
+    "automation": [],
+    "name": "Aura Guardian",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Elemental Connection (Fighting)",
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081799,
+    "modifiedTime": 1797210817404,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 68400000,
+  "_id": "zLYWlHtYiQap7q1k"
+}

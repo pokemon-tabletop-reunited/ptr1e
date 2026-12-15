@@ -1,0 +1,107 @@
+{
+  "name": "Powerful Motivator",
+  "system": {
+    "origin": "",
+    "effect": "@UUID[Compendium.ptu.moves.Item.dIkyKSyZGctjHX9O]{Baby-Doll Eyes}, @UUID[Compendium.ptu.moves.Item.43i757GW8pptWB5j]{Confide}, @UUID[Compendium.ptu.moves.Item.XQOEuOenSzYNz4eO]{Leer}, and your Provocateur Moves gain additional effects. These effects occur whether the Move hits or misses.\n»» Baby-Doll Eyes: The target cannot Critically Strike for 1 full round.\n»» Confide: The target cannot trigger Effect Ranges for 1 full round.\n»» Leer: The target is Slowed for 1 Full Round.\n»» @UUID[Compendium.ptu.moves.Item.0cpoDUWBYwTiDlnG]{Sweet Kiss}: The target gains a -3 penalty to Evasion for 1 full round.\n»» @UUID[Compendium.ptu.moves.Item.PPcOINwAtEYByNNN]{Taunt}: The target gains a -3 penalty to Accuracy Rolls 1 full round.\n»» @UUID[Compendium.ptu.moves.Item.zgeymOL0WIKgT6lq]{Torment}: The target gains a -10 penalty to Damage Rolls against your allies for 1 full round.\n»» @UUID[Compendium.ptu.moves.Item.FtteBhLvsPR6XCEk]{Lovely Kiss}: The target gains a -3 penalty to Save Checks for 1 full round.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "powerful-motivator",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.988Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Provocateur",
+      "two Provocateur Skills at Adept Rank"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Provocateur",
+    "automation": [],
+    "name": "Powerful Motivator",
+    "useCount": 0
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Provocateur, two Provocateur Skills at Adept Rank",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368079174,
+    "modifiedTime": 1797210816098,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 56400000,
+  "_id": "nQZrTcNZ3ld9OBpf",
+  "folder": null
+}

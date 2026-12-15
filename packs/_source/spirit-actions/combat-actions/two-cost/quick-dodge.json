@@ -1,0 +1,84 @@
+{
+  "name": "Quick Dodge",
+  "type": "spiritaction",
+  "img": "/systems/ptu/static/css/images/icons/spiritaction_icon.png",
+  "folder": "S2CBAiahKqt4bcT2",
+  "system": {
+    "origin": "",
+    "effect": "When being targeted for an attack and having determined it has hit, raise your evasion by +2, and recalculate the hit.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "quick-dodge",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.548Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "cost": "2",
+    "trigger": "When you got hit by an attack",
+    "active": true
+  },
+  "_id": "Sb72t2uSXWhUn8Cx",
+  "effects": [],
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "requires-system-changes",
+      "devNote": "Reminder + Macro -Dylan\n\nThere's a bunch of these that could use a function on a roll to edit the roll (+ evasion, + attack roll, etc)."
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1694340162234,
+    "modifiedTime": 1797210805303,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

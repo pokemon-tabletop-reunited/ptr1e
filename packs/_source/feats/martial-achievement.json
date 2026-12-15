@@ -1,0 +1,232 @@
+{
+  "name": "Martial Achievement",
+  "system": {
+    "origin": "",
+    "effect": "You gain a Martial Achievement based on your chosen Ability.\n»» Guts: @UUID[Compendium.ptu.capabilities.Item.75lSNM4iueKiMwHn]{Wrestlemania}\n»» Inner Focus: @UUID[Compendium.ptu.capabilities.Item.1OrVjNemeZHegzFx]{Heightened Intensity}\n»» Iron Fist: @UUID[Compendium.ptu.capabilities.Item.IwFEzqNKQ5PUrQJZ]{Pummeling Momentum}\n»» Limber: @UUID[Compendium.ptu.capabilities.Item.nKdgUlJSFfqSJJYc]{Bend Like the Willow}\n»» Reckless: @UUID[Compendium.ptu.capabilities.Item.xv3ok3C1fNjAlEvh]{Soft Landing}\n»» Technician: @UUID[Compendium.ptu.capabilities.Item.3DzsaePVGcCd0u0q]{Whirlwind Strikes}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.MmN3OuS0wuIjvAWR"
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.75lSNM4iueKiMwHn"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.uM561WHxXwcdrMWl"
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.1OrVjNemeZHegzFx"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.Ro8jM65y4N3lP1tq"
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.IwFEzqNKQ5PUrQJZ"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw"
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.nKdgUlJSFfqSJJYc"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.rCJBNK2adHEKBYfG"
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.xv3ok3C1fNjAlEvh"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.mfD1Ga7xMCBqOk5H"
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.3DzsaePVGcCd0u0q"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.MmN3OuS0wuIjvAWR"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "or": [
+            {
+              "eq": [
+                "{item|flags.ptu.rulesSelections.martialartist}",
+                "Compendium.ptu.abilities.Item.uM561WHxXwcdrMWl"
+              ]
+            },
+            {
+              "eq": [
+                "{item|flags.ptu.rulesSelections.martialartist}",
+                "Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw"
+              ]
+            },
+            {
+              "eq": [
+                "{item|flags.ptu.rulesSelections.martialartist}",
+                "Compendium.ptu.abilities.Item.mfD1Ga7xMCBqOk5H"
+              ]
+            }
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.Ro8jM65y4N3lP1tq"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": {
+          "eq": [
+            "{item|flags.ptu.rulesSelections.martialartist}",
+            "Compendium.ptu.abilities.Item.rCJBNK2adHEKBYfG"
+          ]
+        },
+        "mode": "add",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "phase": "applyAEs",
+        "value": "",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "martial-achievement",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.129Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Martial Artist"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Martial Artist",
+    "name": "Martial Achievement",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Martial Artist",
+      "automationStatus": "needs-automation",
+      "devNote": "Revisit when flags can be referenced outside of the relevant item, e.g. itemsBySlug. Predicates will need to be corrected to check Martial Artist when that becomes an option. -WW",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081703,
+    "modifiedTime": 1797210809413,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 8000000,
+  "_id": "6p7ZH0x8uvrvptWZ",
+  "folder": null
+}

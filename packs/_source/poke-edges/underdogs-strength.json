@@ -1,0 +1,163 @@
+{
+  "name": "Underdog's Strength",
+  "system": {
+    "origin": "",
+    "effect": "The user has each of their Base Stats increased by +1. The user may no longer undergo Evolution.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.baseStats.hp.mod",
+        "predicate": [
+          "capability:underdog"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.baseStats.atk.mod",
+        "predicate": [
+          "capability:underdog"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.baseStats.def.mod",
+        "predicate": [
+          "capability:underdog"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "predicate": [
+          "capability:underdog"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.baseStats.spdef.mod",
+        "predicate": [
+          "capability:underdog"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "value": 1,
+        "path": "system.modifiers.baseStats.spd.mod",
+        "predicate": [
+          "capability:underdog"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "RollOption",
+        "domain": "evolution",
+        "option": "self:evolution-forbidden"
+      }
+    ],
+    "enabled": true,
+    "slug": "underdogs-strength",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": 0
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Level 15",
+      "User is an Underdog Pokémon"
+    ],
+    "cost": "1 TP",
+    "tutorSlotCost": 0,
+    "name": "Underdog's Strength",
+    "useCount": 0
+  },
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/poke_edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Level 15, User is an Underdog Pokémon",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683369202715,
+    "modifiedTime": 1797210805252,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 1400000,
+  "_id": "Mye0UTdJzbF2D4Nn",
+  "folder": null
+}

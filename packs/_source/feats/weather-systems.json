@@ -1,0 +1,98 @@
+{
+  "name": "Weather Systems",
+  "system": {
+    "origin": "",
+    "effect": "Target: Your Pokemon with at least 2 Tutor Point\nEffect: Your Pokemon loses 1 Tutor Slot, and learns your choice of @UUID[Compendium.ptu.moves.Item.pRtupyIihgfCW09B]{Hail}, @UUID[Compendium.ptu.moves.Item.TQrk7QpDTMSD7Ycz]{Rain Dance}, @UUID[Compendium.ptu.moves.Item.XC3ObpOOy8mGk8s8]{Sandstorm}, or @UUID[Compendium.ptu.moves.Item.m787MkYyENqNyGOb]{Sunny Day}. The target must be able to learn the chosen Move through Level-Up, TM, or Tutor Moves. If the target has the chosen Move in their Level-Up List, Weather Systems costs no Tutor Points.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "weather-systems",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.249Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Climatology Research Field",
+      "Branch",
+      "Legacy"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will - Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Climatology",
+      "Expert Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Climatology)",
+    "name": "Weather Systems",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Climatology, Expert Survival",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368078994,
+    "modifiedTime": 1797210817401,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 66500000,
+  "_id": "yChvcmaikGncLo2k",
+  "folder": null
+}

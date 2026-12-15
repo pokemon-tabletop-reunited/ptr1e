@@ -1,0 +1,98 @@
+{
+  "folder": null,
+  "name": "Effect: Hunger Switch (Mode)",
+  "type": "effect",
+  "_id": "3RSULKrJc56j6y2o",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "@embed[Compendium.ptu.abilities.Item.puTGxpPSu6cws6KB]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "hungerswitch",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.effects.Item.3BcJmWtUMFe6ZF2P",
+            "label": "Full Belly"
+          },
+          {
+            "value": "Compendium.ptu.effects.Item.C3ZeYERzKEqyWIeT",
+            "label": "Hangry"
+          }
+        ],
+        "allowedDrops": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "replaceSelf": true,
+        "uuid": "{item|flags.ptu.rulesSelections.hungerswitch}"
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-hunger-switch-mode",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:25.605Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1778421966128,
+    "modifiedTime": 1797210806391,
+    "lastModifiedBy": "ptubuilder000000"
+  }
+}

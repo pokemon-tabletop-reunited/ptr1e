@@ -1,0 +1,93 @@
+{
+  "name": "Herb Lore",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may create @UUID[Compendium.ptu.items.Item.AbfaIrLufx5RwVvv]{Energy Powder}, @UUID[Compendium.ptu.items.Item.QKBzIqjfqHls2ivw]{Heal Powder}, or @UUID[Compendium.ptu.items.Item.6t8usCMvuu9IQpKS]{Poultices} from ingredients, as listed below.\nEnergy Powder: A @UUID[Compendium.ptu.items.Item.aUCBw6tTWR2Jj8EH]{Sitrus Berry} or @UUID[Compendium.ptu.items.Item.w5F8OjCc7rGRSlXz]{Tiny Mushroom} creates x2 Energy Powders. An @UUID[Compendium.ptu.items.Item.7rq6umzCl1cTm5ny]{Energy Root} creates x3 Energy Powders.\nHeal Powder: A @UUID[Compendium.ptu.items.Item.HV1s0SlTRW15Czy4]{Lum Berry} or @UUID[Compendium.ptu.items.Item.qjXGxkVxalQcIpuD]{Big Mushroom} creates x2 Heal Powders. A @UUID[Compendium.ptu.items.Item.Qr4cNnGJVou1A9yQ]{Revival Herb} creates x3 Heal Powders.\nPoultice: x1 Energy Powder and x1 Heal Powder create x3 Poultices.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "herb-lore-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "herb-lore",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.013Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Seed Bag Rank 1"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Botany)",
+    "name": "Herb Lore [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "xt1TTXm4II5h5gfs",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210817129,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

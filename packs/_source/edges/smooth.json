@@ -1,0 +1,104 @@
+{
+  "name": "Smooth",
+  "system": {
+    "origin": "",
+    "effect": "You gain +4 Evasion against Moves with the @CompSearch[Moves keywords=Social]{Social} keyword, and gain a +2 Bonus on Save Checks against @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Rage} and @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuation}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": {
+          "or": [
+            "condition:save:rage",
+            "condition:save:infatuation"
+          ]
+        },
+        "hideIfDisabled": false,
+        "selectors": "save-check",
+        "value": 2
+      }
+    ],
+    "enabled": true,
+    "slug": "smooth",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.307Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expert Charm or Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "name": "Smooth",
+    "useCount": 0
+  },
+  "type": "edge",
+  "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Expert Charm or Focus",
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683367953766,
+    "modifiedTime": 1797210805258,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "_id": "JLsJ4Jvqw9NcIZIr",
+  "folder": null
+}

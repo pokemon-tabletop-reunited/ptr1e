@@ -1,0 +1,321 @@
+{
+  "name": "Sign Mastery Rank 3",
+  "system": {
+    "origin": "",
+    "effect": "You gain two Blessings in the form of Signs, marked Rank 3 or lower. You must additionally meet any Prerequisites of the Blessing.\nRank 1 Blessings: @UUID[Compendium.ptu.references.Item.bxAMXMpavL2OvhlA], @UUID[Compendium.ptu.references.Item.RU6ok1dtRlDhTo3a], @UUID[Compendium.ptu.references.Item.O6BYap68R4OMCHbk], @UUID[Compendium.ptu.references.Item.EfxmNFWRAWQ8aHQM]\nRank 2 Blessings: @UUID[Compendium.ptu.references.Item.Uk2cfeJO0ATH2tR2], @UUID[Compendium.ptu.references.Item.fTlWMdC4AT3JirzY], @UUID[Compendium.ptu.references.Item.Tg399r4Ole9IvrbJ]\nRank 3 Blessings: @UUID[Compendium.ptu.references.Item.jSN6wAIauThvSDcg], @UUID[Compendium.ptu.references.Item.bXVPBPJm8s9Hu68o]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "patron3",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.patron3}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.irI10S0Ac862yBVT",
+            "label": "Ancient Wisdom",
+            "predicate": {
+              "not": "capability:ancient-wisdom"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.uIz7kJ3tVQvXnghu",
+            "label": "Blessed Strike",
+            "predicate": {
+              "not": "capability:blessed-strike"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.i3Cesfp4PaQ7qVL1",
+            "label": "Paragon",
+            "predicate": {
+              "not": "capability:paragon"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.ExEQE9O4ZDdW3qTt",
+            "label": "Spirit Mending",
+            "predicate": {
+              "not": "capability:spirit-mending"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.7VLMV0YrAJO3DKIT",
+            "label": "Blessed Power",
+            "predicate": [
+              "capability:blessed-strike",
+              {
+                "not": "capability:blessed-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.IR0yjstn0ABv1ggy",
+            "label": "Luck of the Gods",
+            "predicate": [
+              "capability:paragon",
+              {
+                "not": "capability:luck-of-the-gods"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.iEt64KXAiUvDZGw6",
+            "label": "Soul Mending",
+            "predicate": [
+              "capability:spirit-mending",
+              {
+                "not": "capability:soul-mending"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.OfrHSBwgJa206c89",
+            "label": "Blessed Resilience",
+            "predicate": [
+              "capability:blessed-power",
+              {
+                "not": "capability:blessed-resilience"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.zbY26ZmCWvhdkCav",
+            "label": "Insight of the Great Ones",
+            "predicate": [
+              "capability:ancient-wisdom",
+              {
+                "not": "capability:insight-of-the-great-ones"
+              }
+            ]
+          }
+        ],
+        "flag": "signmastery3-1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.signmastery3-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.irI10S0Ac862yBVT",
+            "label": "Ancient Wisdom",
+            "predicate": {
+              "not": "capability:ancient-wisdom"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.uIz7kJ3tVQvXnghu",
+            "label": "Blessed Strike",
+            "predicate": {
+              "not": "capability:blessed-strike"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.i3Cesfp4PaQ7qVL1",
+            "label": "Paragon",
+            "predicate": {
+              "not": "capability:paragon"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.ExEQE9O4ZDdW3qTt",
+            "label": "Spirit Mending",
+            "predicate": {
+              "not": "capability:spirit-mending"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.7VLMV0YrAJO3DKIT",
+            "label": "Blessed Power",
+            "predicate": [
+              "capability:blessed-strike",
+              {
+                "not": "capability:blessed-power"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.IR0yjstn0ABv1ggy",
+            "label": "Luck of the Gods",
+            "predicate": [
+              "capability:paragon",
+              {
+                "not": "capability:luck-of-the-gods"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.iEt64KXAiUvDZGw6",
+            "label": "Soul Mending",
+            "predicate": [
+              "capability:spirit-mending",
+              {
+                "not": "capability:soul-mending"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.OfrHSBwgJa206c89",
+            "label": "Blessed Resilience",
+            "predicate": [
+              "capability:blessed-power",
+              {
+                "not": "capability:blessed-resilience"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.zbY26ZmCWvhdkCav",
+            "label": "Insight of the Great Ones",
+            "predicate": [
+              "capability:ancient-wisdom",
+              {
+                "not": "capability:insight-of-the-great-ones"
+              }
+            ]
+          }
+        ],
+        "flag": "signmastery3-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.signmastery3-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "sign-mastery-rank-3",
+    "contentSet": "blessed-and-damned",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.130Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 4",
+      "Patron Stat",
+      "General"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "All your Patron's Major Gifts",
+      "GM Permission"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Signer",
+    "name": "Sign Mastery Rank 3",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "All your Patron’s Major Gifts, GM Permission",
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368084377,
+    "modifiedTime": 1797210809416,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 9500000,
+  "_id": "8869vNrOyndRUjff",
+  "folder": null
+}

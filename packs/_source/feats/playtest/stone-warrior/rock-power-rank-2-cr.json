@@ -1,0 +1,146 @@
+{
+  "name": "Rock Power Rank 2",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Each Rank, choose one of @UUID[Compendium.ptu.abilities.Item.KbDf9PYW1vwrlAg4]{Cave Crasher}, @UUID[Compendium.ptu.abilities.Item.AaDXWUAMnhxLbyn3]{Sturdy}, @UUID[Compendium.ptu.abilities.Item.2N9Ih71fbWBeoUm0]{Rock Head}, or @UUID[Compendium.ptu.abilities.Item.Ewr9Oh7DddMKcWLZ]{Sand Veil}. You gain the chosen Ability. If you choose Sand Veil, you may consider sand a \"solid surface\" for the purposes of Stone Stance.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.KbDf9PYW1vwrlAg4",
+            "label": "Cave Crasher",
+            "predicate": {
+              "not": "ability:cave-crasher"
+            }
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.AaDXWUAMnhxLbyn3",
+            "label": "Sturdy",
+            "predicate": {
+              "not": "ability:sturdy"
+            }
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.2N9Ih71fbWBeoUm0",
+            "label": "Rock Head",
+            "predicate": {
+              "not": "ability:rock-head"
+            }
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.Ewr9Oh7DddMKcWLZ",
+            "label": "Sand Veil",
+            "predicate": {
+              "not": "ability:sand-veil"
+            }
+          }
+        ],
+        "flag": "rockpower2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.rockpower2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "rock-power-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "rock-power-rank-2",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.620Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Expert Combat or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stone Warrior",
+    "name": "Rock Power [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "nC4MYGyp8GMoMBLk",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210810775,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "EgvWCY2tK6gyz4XQ"
+}

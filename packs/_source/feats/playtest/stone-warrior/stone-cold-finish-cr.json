@@ -1,0 +1,173 @@
+{
+  "name": "Stone Cold Finish",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose two of @UUID[Compendium.ptu.moves.Item.IeLVMhoSWyAuznBv]{Head Smash}, @UUID[Compendium.ptu.moves.Item.uJIYs5b22o0rRX9s]{Rock Wrecker}, and @UUID[Compendium.ptu.moves.Item.K67dXQdgED0HJTut]{Stone Edge}. You gain the chosen Moves.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.IeLVMhoSWyAuznBv",
+            "label": "Head Smash",
+            "predicate": {
+              "not": "move:head-smash"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.uJIYs5b22o0rRX9s",
+            "label": "Rock Wrecker",
+            "predicate": {
+              "not": "move:rock-wrecker"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.K67dXQdgED0HJTut",
+            "label": "Stone Edge",
+            "predicate": {
+              "not": "move:stone-edge"
+            }
+          }
+        ],
+        "flag": "stonecold1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.stonecold1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.IeLVMhoSWyAuznBv",
+            "label": "Head Smash",
+            "predicate": {
+              "not": "move:head-smash"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.uJIYs5b22o0rRX9s",
+            "label": "Rock Wrecker",
+            "predicate": {
+              "not": "move:rock-wrecker"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.K67dXQdgED0HJTut",
+            "label": "Stone Edge",
+            "predicate": {
+              "not": "move:stone-edge"
+            }
+          }
+        ],
+        "adjustName": false,
+        "flag": "stonecold2"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.stonecold2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "stone-cold-finish-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "stone-cold-finish",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.250Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Shards of Stone",
+      "Master Combat or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Stone Warrior",
+    "name": "Stone Cold Finish [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "nC4MYGyp8GMoMBLk",
+  "_id": "yd1DM8wMSUjRB5Hn",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210817402,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

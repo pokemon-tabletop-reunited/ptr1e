@@ -1,4 +1,4 @@
-import { sluggify, findItemInCompendium } from '../../../util/misc.js';
+import { sluggify, findItemInCompendium, inferRequirementsFromPredicate } from '../../../util/misc.js';
 import { PTUItem } from '../index.js';
 
 class PTUSpecies extends PTUItem {
@@ -15,8 +15,34 @@ class PTUSpecies extends PTUItem {
         return `${path.startsWith('/') ? "" : "/"}${path}${path.endsWith('/') ? "" : "/"}${useName ? this.slug : Handlebars.helpers.lpad(this.system.number, 3, 0)}${femaleTag}${shinyTag}${this.system.form ? ("_" + this.system.form) : ""}${suffix ?? ""}${extension.startsWith('.') ? "" : "."}${extension}`;
     }
 
+    prepareDerivedData() {
+        super.prepareDerivedData();
+        
+        // Add requirementsDescription for each evolution based on its predicate
+        const evolutions = this.system.evolutions ?? [];
+        for (let i = 0; i < evolutions.length; i++) {
+            evolutions[i].requirementsDescription ||= inferRequirementsFromPredicate(evolutions[i].predicate);
+        }
+    }
+
+    /** @override */
+    prepareActorData() {
+        super.prepareActorData();
+        const { actor } = this;
+        if (!actor) return;
+        const slug = this.slug;
+        // remove all self:species roll options
+        for (const key of Object.keys(actor.rollOptions.all)) {
+            if (key.startsWith(`self:species:`)) {
+                delete actor.rollOptions.all[key];
+            }
+        }
+        actor.rollOptions.all[`self:species:${slug}`] = true;
+    }
+
+    /** @deprecated */
     static async convertToPTUSpecies(speciesData, options = {}) {
-        const data = { type: "species", system: {}, img: "/systems/ptu/css/images/icons/dex_icon.png", folder: "5Jvv9TXViaCrDerw", ...options };
+        const data = { type: "species", system: {}, img: "/systems/ptu/static/css/images/icons/dex_icon.png", folder: "5Jvv9TXViaCrDerw", ...options };
 
         data.name = Handlebars.helpers.capitalize(speciesData._id);
         data.system.slug = sluggify(data.name);
@@ -55,13 +81,20 @@ class PTUSpecies extends PTUItem {
 
         data.system.evolutions = [];
         for (const evolution of speciesData.Evolution) {
+            const level = isNaN(Number(evolution[2])) ? 1 : Number(evolution[2]);
+            const restriction = evolution[3] == "Null" ? null : evolution[3];
+            const predicate = [`self:level:${level}+`];
+            if (restriction) {
+                const lower = restriction.trim().toLowerCase();
+                if (lower === "female" || lower === "male") {
+                    predicate.push(`self:gender:${lower}`);
+                }
+            }
             data.system.evolutions.push({
                 uuid: (await findItemInCompendium({ type: 'species', name: evolution[1] }))?.uuid,
                 slug: sluggify(evolution[1]),
-                level: isNaN(Number(evolution[2])) ? 1 : Number(evolution[2]),
                 other: {
-                    restrictions: evolution[3] == "Null" ? [] : [evolution[3]],
-                    evolutionItem: undefined
+                    predicate,
                 }
             });
         }

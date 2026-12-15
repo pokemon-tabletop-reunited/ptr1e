@@ -3,13 +3,13 @@
         {{!-- <div class="d-flex flex-row justify-content-center mb-2 mt-2">
             <h3>{{localize "PTU.MassGenerator.Title"}}</h3>
         </div> --}}
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes default highlight">
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
             <h3>{{localize "PTU.MassGenerator.Amount"}}</h3>
         </div>
         <div class="d-flex flex-row justify-content-center center-text mb-2">
             <input class="fb-40" type="number" name="amount" min="1" max="100" value="{{data.amount}}"/>
         </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes default highlight">
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
             <h3>{{localize "PTU.MassGenerator.Level"}}</h3>
         </div>
         <div class="d-flex flex-row justify-content-center mb-2">
@@ -17,11 +17,35 @@
             <span class="ml-2 mr-2" style="align-self: center;">-</span>
             <input class="level" type="number" name="level.max" min="1" max="100" value="{{data.level.max}}"/>
         </div>
-        <div class="d-flex flex-row justify-content-center pb-1 header-bar ball-themes default highlight">
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
+            <h3>{{localize "PTU.ShinyChance"}}</h3>
+        </div>
+        <div class="d-flex flex-row justify-content-center center-text mb-2">
+            <input class="fb-30" type="number" name="shiny-chance" step="1" min="0" max="100" value="{{data.shinyChance}}"/>
+        </div>
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
+            <h3>{{localize "PTU.AlphaChance"}}</h3>
+        </div>
+        <div class="d-flex flex-row justify-content-center center-text mb-2">
+            <input class="fb-30" type="number" name="alpha-chance" step="1" min="0" max="100" value="{{data.alphaChance}}"/>
+        </div>
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
+            <h3>{{localize "PTU.PreventEvolution"}}</h3>
+        </div>
+        <div class="d-flex flex-row justify-content-center center-text mb-2">
+            <input type="checkbox" name="preventEvolution" {{#if data.preventEvolution}}checked{{/if}}/>
+        </div>
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
+            <h3>{{localize "PTU.GenerateHeldItem"}}</h3>
+        </div>
+        <div class="d-flex flex-row justify-content-center center-text mb-2">
+            <input type="checkbox" name="generateHeldItem" {{#if data.generateHeldItem}}checked{{/if}}/>
+        </div>
+        <div class="d-flex flex-row justify-content-center pb-1 header-bar ball-themes ball-theme-default highlight">
             <h3>{{localize "PTU.MassGenerator.PokemonSelect"}}</h3>
         </div>
         <div class="d-flex flex-column mb-2">
-            <div class="d-flex flex-row justify-content-center header-bar ball-themes default highlight">
+            <div class="d-flex flex-row justify-content-center header-bar ball-themes ball-theme-default highlight">
                 <div class="d-flex flex-row justify-content-center center-text fb-60">
                     <div class="fb-50 mr-1">
                         <button class="tab-button" data-tab="species">{{localize "PTU.MassGenerator.Species"}}</button>
@@ -61,7 +85,7 @@
                 {{/if}}
             {{/if}}
         </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes default highlight">
+        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
             <h3>{{localize "PTU.MassGenerator.Folder"}}</h3>
         </div>
         <div class="d-flex flex-row justify-content-center center-text mb-2">

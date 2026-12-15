@@ -1,0 +1,109 @@
+{
+  "name": "Incognito",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Trigger: You attempt to capture a Pokémon while in stealth.\n\nEffect: You gain a +X bonus to the accuracy check to hit the Pokémon on top of any bonuses from stealth, where X equals (your Stealth rank/2)+1. The Pokémon counts as having the @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} and @UUID[Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI]{Vulnerable} condition for the sake of calculating the capture DC, if the target was already Blinded, instead they are now also @UUID[Compendium.ptu.effects.Item.bgmIrNI1jJHTVwVN]{Totally Blinded}. As this only applies to the capture roll, this cannot be negated by @UUID[Compendium.ptu.capabilities.Item.vA7vGdfceeDzi5sc]{Blindsense}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "incognito",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.519Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Speed"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Advanced Capture Techniques Rank 2"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Capture Specialist",
+    "automation": []
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Advanced Capture Techniques Rank 2",
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1693314035061,
+    "modifiedTime": 1797210808840,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "the-chosen",
+      "uuid": null,
+      "coreVersion": "11.307",
+      "systemId": "ptu",
+      "systemVersion": "4.0.0.alpha.14"
+    }
+  },
+  "_id": "5rwcLhobb7w7UiIB",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "folder": null
+}

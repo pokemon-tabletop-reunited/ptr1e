@@ -1,0 +1,93 @@
+{
+  "name": "Style is Eternal",
+  "system": {
+    "origin": "",
+    "effect": "Trigger - Your Pokémon is @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarmed} or would have their Held Item removed by another effect such as @UUID[Compendium.ptu.moves.Item.cu9K3c625G2F54lh]{Thief} or @UUID[Compendium.ptu.moves.Item.Ys1GdaKIZDiaptNB]{Covet}\nEffect: Your Pokémon instead retains their Held Item. Style is Eternal may only be used once per Scene per Pokémon.\nRecipe - @UUID[Compendium.ptu.references.Item.mNjw5QDbvlFnzTTi]{Focused Fashion}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "style-is-eternal",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:37.251Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "1 AP - Free Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": true,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Fashionista"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Fashionista",
+    "name": "Style is Eternal",
+    "useCount": 0,
+    "automation": []
+  },
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "prereqBackup": "Fashionista",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1683368081790,
+    "modifiedTime": 1797210817404,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 68200000,
+  "_id": "zHNeGl1EjjhwJLf3",
+  "folder": null
+}

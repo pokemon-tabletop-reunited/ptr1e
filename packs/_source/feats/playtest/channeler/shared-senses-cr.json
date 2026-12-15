@@ -1,0 +1,91 @@
+{
+  "name": "Shared Senses",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: A willing Pokémon that you have Channeled.\nEffect: You Imprint the target for the duration of this Feature. You receive all current sensory information being sensed by an Imprinted target, including gaining a vague knowledge of what the target has experienced in the past hour as though that knowledge were part of your own conscious and unconscious memories. Additionally, Imprinted Pokémon are not subject to the distance limit on Channeling.\nWhen you try to Imprint more than one creature, you may only concentrate on the senses and memories of one Imprinted target at a time, and may only change the target of this concentration once per round. If you stop Channeling an Imprinted creature, they are no longer Imprinted.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "shared-senses-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "shared-senses",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.621Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "Bind 1 AP – Rapid Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 1,
+      "bind": true,
+      "type": "bind"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Channeler"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Channeler",
+    "name": "Shared Senses [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "9yZXbENPUjPRBtk6",
+  "_id": "FfSBmoSEXrjfz87C",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210810777,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

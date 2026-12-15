@@ -1,0 +1,106 @@
+{
+  "name": "Flinch",
+  "type": "condition",
+  "img": "systems/ptu/static/images/conditions/Flinched.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "Flinch lasts for 1 full round. While Flinched, the target is Vulnerable. In addition, the target takes  a -5 penalty to initiative for the rest of the Scene, or until recalled, which may stack. Effects that remove a target's Flinched Status will also remove the initiative penalty, and may be triggered to do so.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "priority": 10,
+        "mode": "add",
+        "path": "system.modifiers.initiative.mod",
+        "value": "-(5 * @item.system.value.value)",
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI",
+        "onDeleteActions": {
+          "grantee": "detach",
+          "granter": "cascade"
+        },
+        "overwrites": {
+          "system": {
+            "duration": {
+              "value": 1,
+              "unit": "rounds",
+              "expiry": "full-round"
+            }
+          }
+        },
+        "predicate": [],
+        "allowDuplicate": false
+      }
+    ],
+    "enabled": true,
+    "slug": "flinch",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:31.656Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": "turn-start"
+    },
+    "value": {
+      "isValued": true,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": {
+      "formula": "",
+      "type": "",
+      "dc": null,
+      "decrease": false,
+      "saveEnds": true
+    },
+    "name": "",
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "rPNjp26cMp3XQ6aC",
+  "_id": "xE6uIFWZoYXAZQxA",
+  "effects": [],
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797210811793,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "flags": {}
+}

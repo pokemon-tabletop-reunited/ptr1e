@@ -1,5 +1,5 @@
-import { sluggify } from "../../util/misc.js";
-import { extractApplyEffects, extractEphemeralEffects } from "../rules/helpers.js";
+import { extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
+import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
 import { ChatMessagePTU } from "./base.js";
 
@@ -117,7 +117,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "miss";
                 await this.update({
-                    [`flags.ptu.context.outcomes.${target.actor.id}`]: "miss",
+                    [`flags.ptu.context.outcomes.${target.token.id}`]: "miss",
                 })
             })
             $el.find(".crit .fa-crosshairs").click(async () => {
@@ -126,7 +126,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "hit";
                 await this.update({
-                    [`flags.ptu.context.outcomes.${target.actor.id}`]: "hit",
+                    [`flags.ptu.context.outcomes.${target.token.id}`]: "hit",
                 })
             })
             $el.find(".hit .fa-times-circle").click(async () => {
@@ -135,7 +135,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "hit";
                 await this.update({
-                    [`flags.ptu.context.outcomes.${target.actor.id}`]: "hit",
+                    [`flags.ptu.context.outcomes.${target.token.id}`]: "hit",
                 })
             })
             $el.find(".crit .fa-times-circle").click(async () => {
@@ -144,12 +144,12 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "crit-hit";
                 await this.update({
-                    [`flags.ptu.context.outcomes.${target.actor.id}`]: "crit-hit",
+                    [`flags.ptu.context.outcomes.${target.token.id}`]: "crit-hit",
                 })
             })
 
             $el.find(".tooltip").tooltipster({
-                theme: `tooltipster-shadow ball-themes default`
+                theme: `tooltipster-shadow ball-themes ball-theme-default`
             })
         });
         $html.find(".button").click(async (event) => {
@@ -187,25 +187,28 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
 
     const originAttackOptions = message.flags.ptu.attack ?? {};
     const originItem = (await fromUuid(originAttackOptions.actor))?.items.get(originAttackOptions.id) ?? null;
-    const itemDomains = [];
-    if (originItem) {
-        itemDomains.push(
-            `${originItem.id}-damage-received`,
-            `${originItem.slug}-damage-received`,
-        )
-        if(originItem.type === "move") {
-            itemDomains.push(
-                `${originItem.system.category.toLocaleLowerCase(game.i18n.lang)}-damage-received`,
-                `${originItem.system.type.toLocaleLowerCase(game.i18n.lang)}-damage-received`,
-                `${sluggify(originItem.system.frequency)}-damage-received`,
-            )
-        }
-    }
 
     const messageRollOptions = message.flags.ptu.context?.options ?? [];
     const originRollOptions = messageRollOptions
         .filter(o => o.startsWith("self:"))
         .map(o => o.replace(/^self/, "origin"));
+
+    // One shared group ID for all linked effects from this single damage application.
+    const linkedGroupId = foundry.utils.randomID();
+
+    let totalActualDamageDealt = 0;
+    const processedTargets = [];
+
+    // Build domains that cover both -damage-received AND -apply-effects selectors, so ApplyEffect
+    // rule elements registered under either suffix suffix are found during damage application.
+    const itemDomainsReceived = buildItemDomains(originItem, "damage-received");
+    const itemDomainsApplyEffects = buildItemDomains(originItem, "apply-effects");
+    const targetDomains = [
+        "damage-received",
+        "apply-effects",
+        ...itemDomainsReceived,
+        ...itemDomainsApplyEffects,
+    ];
 
     for (const token of targets) {
         if (!token.actor) continue;
@@ -220,15 +223,13 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             totalCritImmune: (multiplier * roll.critImmuneTotal) + addend,
         }
 
-        const domains = ["damage-received", ...itemDomains];
-
         const ephemeralEffects = [
             ...await extractEphemeralEffects({
                 affects: "target",
                 origin: message.actor,
                 target: token.actor,
                 item: message.item,
-                domains,
+                domains: targetDomains,
                 options: messageRollOptions
             }),
             // Ephemeral Effects on the target that it wishes to apply to itself
@@ -238,25 +239,10 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
                 origin: message.actor,
                 target: token.actor,
                 item: message.item,
-                domains,
+                domains: targetDomains,
                 options: messageRollOptions
             })
         ];
-
-        const applyEffectsTarget = Object.values([
-            ...await extractApplyEffects({
-                affects: "target",
-                origin: message.actor,
-                target: token.actor,
-                item: message.item,
-                domains,
-                options: messageRollOptions,
-                roll: Number(message.flags.ptu.context.accuracyRollResult ?? 0)
-            }),
-        ].reduce((a, b) => {
-            if (!a[b.slug]) a[b.slug] = b;
-            return a;
-        }, {}));
 
         const contextClone = token.actor.getContextualClone(originRollOptions, ephemeralEffects);
         const applicationRollOptions = new Set([
@@ -265,7 +251,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             ...contextClone.getSelfRollOptions()
         ]);
 
-        await contextClone.applyDamage({
+        const hpDamage = await contextClone.applyDamage({
             damage,
             token,
             item: message.item,
@@ -273,41 +259,50 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             rollOptions: applicationRollOptions,
             skipIWR
         });
+        totalActualDamageDealt += Math.max(0, hpDamage ?? 0);
 
-        if (applyEffectsTarget.length > 0) {
-            const newItems = await contextClone.createEmbeddedDocuments("Item", applyEffectsTarget);
-            if (newItems.length > 0)
-                await ChatMessage.create({
-                    content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/damage/effects-applied.hbs", { target: contextClone, effects: newItems }),
-                    speaker: ChatMessage.getSpeaker({ actor: contextClone }),
-                    whisper: ChatMessage.getWhisperRecipients("GM")
-                })
-        }
+        processedTargets.push({ actor: token.actor, createOn: contextClone, outcome: token.outcome });
     }
 
-    const applyEffectsOrigin = Object.values([
-        ...await extractApplyEffects({
-            affects: "origin",
-            origin: message.actor,
-            target: message.actor,
-            item: message.item,
-            domains: ["damage-dealt", ...itemDomains.map(d => d.replace(/-received$/, "-dealt"))],
-            options: messageRollOptions,
-            roll: Number(message.flags.ptu.context.accuracyRollResult ?? 0)
-        }),
-    ].reduce((a, b) => {
-        if (!a[b.slug]) a[b.slug] = b;
-        return a;
-    }, {}));
+    // Apply effects and fire reminders via shared pipeline.
+    await applyPostAttackEffects({
+        origin: message.actor,
+        item: message.item,
+        targets: processedTargets,
+        targetDomains,
+        originDomains: ["damage-dealt", "apply-effects", ...buildItemDomains(originItem, "damage-dealt"), ...itemDomainsApplyEffects],
+        messageOptions: messageRollOptions,
+        roll: Number(message.flags.ptu.context.accuracyRollResult ?? 0),
+        linkedGroupId,
+    });
 
-    if (applyEffectsOrigin.length > 0) {
-        const newItems = await message.actor.createEmbeddedDocuments("Item", applyEffectsOrigin);
-        if (newItems.length > 0)
-            await ChatMessage.create({
-                content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/damage/effects-applied.hbs", { target: message.actor, effects: newItems }),
-                speaker: ChatMessage.getSpeaker({ actor: message.actor }),
-                whisper: ChatMessage.getWhisperRecipients("GM")
-            })
+    // Drain / recoil: heal or damage the origin based on total damage dealt
+    if (totalActualDamageDealt > 0 && message.actor) {
+        try {
+            const healEntries = await extractHealOnDamageDealt({
+                origin: message.actor,
+                item: message.item,
+                domains: ["damage-dealt", ...buildItemDomains(originItem, "damage-dealt")],
+                options: messageRollOptions,
+                damageTotal: totalActualDamageDealt,
+            });
+
+            for (const { amount } of healEntries) {
+                if (!amount) continue;
+                const originToken = message.actor.getActiveTokens(true, true)[0]?.document ?? null;
+                // Negative amount = heal (drain), positive = recoil damage
+                await message.actor.applyDamage({
+                    damage: -amount,
+                    token: originToken,
+                    item: message.item,
+                    effectiveness: 1,
+                    skipIWR: true,
+                });
+            }
+        }
+        catch (err) {
+            console.error("PTU | Failed to apply drain / recoil:", err);
+        }
     }
 }
 

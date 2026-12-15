@@ -1,7 +1,8 @@
-import { getItemFromCompendium, formatSlug } from "../../../util/misc.js";
+import { getItemFromCompendium, formatSlug, getMinLevelFromPredicate } from "../../../util/misc.js";
 import { calculateStatTotal } from "../../actor/helpers.js";
 import { PTUPokemonActor } from "../../actor/index.js"
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
+import { PTUPredicate } from "../../system/predication.js";
 
 class LevelUpData {
     constructor(pokemon, { newExp, newLevel }) {
@@ -148,7 +149,7 @@ class LevelUpData {
             uuid: move.uuid,
             slug: move.slug,
         }));
-        const knownMoves = this.pokemon.moves.map(move => ({
+        const knownMoves = this.pokemon.moves.filter(m => !m.isGranted).map(move => ({
             uuid: move.uuid,
             slug: move.slug,
         }));
@@ -171,6 +172,14 @@ class LevelUpData {
     }
 
     async refresh() {
+        // Build roll options from the actor's own prepared options, but with
+        // self:level:* updated to reflect the *new* level so that evolution
+        // gates are evaluated correctly before the actor data is committed.
+        const rollOptions = new Set([
+            ...this.pokemon.getRollOptions(["evolution"]).filter(o => !o.startsWith("self:level:")),
+            `self:level:${this.level.new}`,
+        ]);
+
         if (!this.evolutions) {
             this.evolutions = {
                 available: [],
@@ -182,27 +191,29 @@ class LevelUpData {
             }
 
             for (let i = 0; i < this.pokemon.species.system.evolutions.length; i++) {
+                console.log("Current roll options:", Array.from(rollOptions));
                 const evolution = this.pokemon.species.system.evolutions[i];
 
                 if (evolution.slug === this.pokemon.species.slug) {
                     this.evolutions.available.push({
                         uuid: evolution.uuid,
                         slug: evolution.slug,
-                        level: evolution.level,
+                        level: getMinLevelFromPredicate(evolution.predicate),
                         label: formatSlug(evolution.slug)
                     });
                     continue;
                 }
+                // skip non-self evolutions if evolution is forbidden
+                if (rollOptions.has("self:evolution-forbidden")) continue;
 
-                if (evolution.other?.restrictions) {
-                    if (PokemonGenerator.isEvolutionRestricted(evolution, this.pokemon.gender)) continue;
-                }
+                // Skip evolutions whose predicate does not pass at the new level.
+                if (!PTUPredicate.test(evolution.predicate ?? [], rollOptions)) continue;
 
-                if (evolution.level <= this.level.new && this.pokemon.species.system.evolutions.findIndex(e => e.slug === (this.evolution?.slug ?? this.pokemon.species.slug)) < i) {
+                if (this.pokemon.species.system.evolutions.findIndex(e => e.slug === (this.evolution?.slug ?? this.pokemon.species.slug)) < i) {
                     this.evolutions.available.push({
                         uuid: evolution.uuid,
                         slug: evolution.slug,
-                        level: evolution.level,
+                        level: getMinLevelFromPredicate(evolution.predicate),
                         label: formatSlug(evolution.slug)
                     });
                 }
@@ -212,7 +223,10 @@ class LevelUpData {
                 const lastStage = this.evolutions.available[this.evolutions.available.length - 1]
                 const otherStages = this.evolutions.available.filter(e => e.level === lastStage.level);
                 if (otherStages.length > 1) {
-                    this.evolutions.current = otherStages[Math.floor(Math.random() * otherStages.length)];
+                    // Multiple evolutions at this level — default to "stay as you are" so the
+                    // player makes an explicit choice rather than being pre-selected into a random form.
+                    this.evolutions.current = this.evolutions.available.find(e => e.slug === this.pokemon.species.slug)
+                        ?? this.evolutions.available[0];
                 }
                 else {
                     this.evolutions.current = lastStage;
@@ -256,12 +270,28 @@ class LevelUpData {
             actorStats: actualStats,
             nature: this.pokemon.nature,
             isTrainer: false,
-            twistedPower: this.pokemon.rollOptions.all["self:ability:twisted-power"]
+            twistedPower: this.pokemon.rollOptions.all["self:ability:twisted-power"],
+            hybridArmor: this.pokemon.rollOptions.all["self:ability:hybrid-armor"],
         });
 
         //calculate final stats
         for (const stat of Object.keys(this.stats)) {
             this.stats[stat].newTotal = results.stats[stat].total;
+        }
+
+        //detect tapped stats: adding 1 more point to this stat yields no increase in final total
+        for (const stat of Object.keys(this.stats)) {
+            const tappedActualStats = foundry.utils.deepClone(actualStats);
+            tappedActualStats[stat].levelUp += 1;
+            const tappedResult = calculateStatTotal({
+                level: actualLevel + 1, // level up by 1 to simulate the effect of adding a point to a stat at the next level, which is when tapping would occur
+                actorStats: tappedActualStats,
+                nature: this.pokemon.nature,
+                isTrainer: false,
+                twistedPower: this.pokemon.rollOptions.all["self:ability:twisted-power"],
+                hybridArmor: this.pokemon.rollOptions.all["self:ability:hybrid-armor"],
+            });
+            this.stats[stat].tapped = tappedResult.stats[stat].total <= this.stats[stat].newTotal;
         }
 
         //calculate remaining level up points
@@ -277,7 +307,11 @@ class LevelUpData {
         }
         for (const move of this.moves.known) {
             if (!move.uuid.startsWith("Actor")) {
-                movesToAdd.push((await fromUuid(move.uuid)).toObject());
+                movesToAdd.push(foundry.utils.mergeObject(
+                    (await fromUuid(move.uuid)).toObject(),
+                    {flags:{ptu:{learnedFrom:"level"}}},
+                    { inplace: false }
+                ));
             }
         }
 

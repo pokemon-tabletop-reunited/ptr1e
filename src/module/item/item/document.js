@@ -9,6 +9,10 @@ class PTUItemItem extends PTUItem {
         return this.system.container;
     }
 
+    get canStack() {
+        return this.system.quantity !== undefined && (this.system?.frequency?.type ?? "at-will") == "at-will";
+    }
+
     prepareBaseData() {
         super.prepareBaseData();
         
@@ -53,7 +57,7 @@ class PTUItemItem extends PTUItem {
             }
         }
 
-        super._preUpdate(changed, options, user);
+        await super._preUpdate(changed, options, user);
 
         if(oldClass?.actor) await oldClass.actor.update(oldClass.update);
         if(newClass?.actor) await newClass.actor.update(newClass.update);
@@ -79,11 +83,11 @@ class PTUItemItem extends PTUItem {
         });
 
         // If duplicate item gets added instead increase the quantity
-		const existingItem = actor.items.getName(this.name);
-		if (existingItem && existingItem.system.quantity) {
-			const quantity = foundry.utils.duplicate(existingItem.system.quantity);
-			await existingItem.update({ "system.quantity": Number(quantity) + (this.system.quantity > 0 ? Number(this.system.quantity) : 1) });
-		}
+        const existingItem = actor.items.get(this._id) ?? actor.items.getName(this.name);
+        if (existingItem && existingItem.system.quantity !== undefined) {
+            const quantity = Math.ceil(Number(foundry.utils.duplicate(existingItem.system.quantity)) || 0, 0);
+            await existingItem.update({ "system.quantity": quantity + 1 });
+        }
         else {
             await Item.create(this.toObject(), {parent: actor});
         }

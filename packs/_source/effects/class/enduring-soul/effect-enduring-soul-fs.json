@@ -1,0 +1,95 @@
+{
+  "folder": "JggOzJrxGrBuUQAi",
+  "name": "Effect: Enduring Soul",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "Enduring Soul",
+    "effect": "Pokémon owned by a Trainer with the Enduring Soul Class gain +1 HP and an additional +1 per 10 levels, and gain 1 Tick of Temporary Hit Points at the beginning of each Scene that they have 1 Spirit or more.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": "1 + floor(@actor.system.level.current / 10)",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "InstantChange",
+        "predicate": [
+          "self:spirit:1+"
+        ],
+        "trigger": "onCombatStart",
+        "mode": "upgrade",
+        "path": "system.tempHp.value",
+        "value": "{actor|system.health.tick}",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-enduring-soul-fs",
+    "contentSet": "friendship-spirit",
+    "replacesSlug": "effect-enduring-soul",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.565Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1797204791674,
+    "modifiedTime": 1797210809739,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "Ry3jyqJGmQiY5U5Q",
+  "sort": 0
+}

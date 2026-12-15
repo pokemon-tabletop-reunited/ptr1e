@@ -1,0 +1,429 @@
+{
+  "name": "Winter's Herald Rank 2",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You may learn three Moves from the list below, marked with the Rank of Winter’s Herald you are gaining or lower.\nRank 1: @UUID[Compendium.ptu.moves.Item.AZn05DqBo1RGVRLH]{Freeze-Dry}, @UUID[Compendium.ptu.moves.Item.ipZPqONhX7WsWJ5U]{Ice Beam}, @UUID[Compendium.ptu.moves.Item.I0Cy1NP2brM1jq1h]{Ice Punch}, @UUID[Compendium.ptu.moves.Item.PljheBBLgIqBu5GY]{Ice Spinner}, @UUID[Compendium.ptu.moves.Item.IiLJ3J3xpWhhTqvw]{Icicle Crash}\nRank 2: @UUID[Compendium.ptu.moves.Item.UcNQuMWgO1s8OxcP]{Avalanche}, @UUID[Compendium.ptu.moves.Item.nBJqHIJjExauiz2E]{Blizzard}, @UUID[Compendium.ptu.moves.Item.nM8DQhM6b8g5KZyy]{Frost Breath}, @UUID[Compendium.ptu.moves.Item.eNX5pFoS6PYxoqwx]{Glaciate}, @UUID[Compendium.ptu.moves.Item.xnllnYlK5CBzHzne]{Icicle Spear}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "wintersheraldrank2",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ],
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.wintersheraldrank2}.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "flag": "winter2-1",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AZn05DqBo1RGVRLH",
+            "label": "Freeze-Dry",
+            "predicate": [
+              {
+                "not": "move:freeze-dry"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ipZPqONhX7WsWJ5U",
+            "label": "Ice Beam",
+            "predicate": [
+              {
+                "not": "move:ice-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.I0Cy1NP2brM1jq1h",
+            "label": "Ice Punch",
+            "predicate": [
+              {
+                "not": "move:ice-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.PljheBBLgIqBu5GY",
+            "label": "Ice Spinner",
+            "predicate": [
+              {
+                "not": "move:ice-spinner"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IiLJ3J3xpWhhTqvw",
+            "label": "Icicle Crash",
+            "predicate": [
+              {
+                "not": "move:icicle-crash"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.UcNQuMWgO1s8OxcP",
+            "label": "Avalanche",
+            "predicate": [
+              {
+                "not": "move:avalanche"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nBJqHIJjExauiz2E",
+            "label": "Blizzard",
+            "predicate": [
+              {
+                "not": "move:blizzard-wp"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nM8DQhM6b8g5KZyy",
+            "label": "Frost Breath",
+            "predicate": [
+              {
+                "not": "move:frost-breath"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eNX5pFoS6PYxoqwx",
+            "label": "Glaciate",
+            "predicate": [
+              {
+                "not": "move:glaciate"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xnllnYlK5CBzHzne",
+            "label": "Icicle Spear",
+            "predicate": [
+              {
+                "not": "move:icicle-spear"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.winter2-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AZn05DqBo1RGVRLH",
+            "label": "Freeze-Dry",
+            "predicate": [
+              {
+                "not": "move:freeze-dry"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ipZPqONhX7WsWJ5U",
+            "label": "Ice Beam",
+            "predicate": [
+              {
+                "not": "move:ice-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.I0Cy1NP2brM1jq1h",
+            "label": "Ice Punch",
+            "predicate": [
+              {
+                "not": "move:ice-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.PljheBBLgIqBu5GY",
+            "label": "Ice Spinner",
+            "predicate": [
+              {
+                "not": "move:ice-spinner"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IiLJ3J3xpWhhTqvw",
+            "label": "Icicle Crash",
+            "predicate": [
+              {
+                "not": "move:icicle-crash"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.UcNQuMWgO1s8OxcP",
+            "label": "Avalanche",
+            "predicate": [
+              {
+                "not": "move:avalanche"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nBJqHIJjExauiz2E",
+            "label": "Blizzard",
+            "predicate": [
+              {
+                "not": "move:blizzard-wp"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nM8DQhM6b8g5KZyy",
+            "label": "Frost Breath",
+            "predicate": [
+              {
+                "not": "move:frost-breath"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eNX5pFoS6PYxoqwx",
+            "label": "Glaciate",
+            "predicate": [
+              {
+                "not": "move:glaciate"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xnllnYlK5CBzHzne",
+            "label": "Icicle Spear",
+            "predicate": [
+              {
+                "not": "move:icicle-spear"
+              }
+            ]
+          }
+        ],
+        "flag": "winter2-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.winter2-2}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "winter2-3",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.AZn05DqBo1RGVRLH",
+            "label": "Freeze-Dry",
+            "predicate": [
+              {
+                "not": "move:freeze-dry"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.ipZPqONhX7WsWJ5U",
+            "label": "Ice Beam",
+            "predicate": [
+              {
+                "not": "move:ice-beam"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.I0Cy1NP2brM1jq1h",
+            "label": "Ice Punch",
+            "predicate": [
+              {
+                "not": "move:ice-punch"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.PljheBBLgIqBu5GY",
+            "label": "Ice Spinner",
+            "predicate": [
+              {
+                "not": "move:ice-spinner"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.IiLJ3J3xpWhhTqvw",
+            "label": "Icicle Crash",
+            "predicate": [
+              {
+                "not": "move:icicle-crash"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.UcNQuMWgO1s8OxcP",
+            "label": "Avalanche",
+            "predicate": [
+              {
+                "not": "move:avalanche"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nBJqHIJjExauiz2E",
+            "label": "Blizzard",
+            "predicate": [
+              {
+                "not": "move:blizzard-wp"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.nM8DQhM6b8g5KZyy",
+            "label": "Frost Breath",
+            "predicate": [
+              {
+                "not": "move:frost-breath"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.eNX5pFoS6PYxoqwx",
+            "label": "Glaciate",
+            "predicate": [
+              {
+                "not": "move:glaciate"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.xnllnYlK5CBzHzne",
+            "label": "Icicle Spear",
+            "predicate": [
+              {
+                "not": "move:icicle-spear"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.winter2-3}"
+      }
+    ],
+    "enabled": true,
+    "slug": "winters-herald-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "winters-herald-rank-2",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:25.998Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "+Attack or Special Attack",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Master Athletics or Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Frost Touched",
+    "name": "Winter's Herald [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "4cnYn2XBox6Zkddc",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210807505,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "20kJLqE6AAUAGblV"
+}

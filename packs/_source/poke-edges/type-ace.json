@@ -1,0 +1,108 @@
+{
+  "name": "Type Ace",
+  "type": "pokeedge",
+  "img": "/systems/ptu/static/css/images/icons/pokeedge_icon.png",
+  "system": {
+    "origin": "Type Ace",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining.\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b] or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g] Ability for your Chosen Type. You may target a Pokémon only once with Type Ace.\n<blockquote>This is automation for the Type Ace Class and not a generally available Poke Edge.</blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "typeaceability",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b",
+            "label": "Last Chance"
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g",
+            "label": "Type Strategist"
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.typeaceability}"
+      }
+    ],
+    "enabled": true,
+    "slug": "type-ace",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:24.323Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Type Ace Class"
+    ],
+    "cost": 0,
+    "tutorSlotCost": 0
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_id": "bN0Xus6P47NEP1ME",
+  "sort": 200000,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1710770928825,
+    "modifiedTime": 1797210805253,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null
+}

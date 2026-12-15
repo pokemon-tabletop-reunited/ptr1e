@@ -1,0 +1,95 @@
+{
+  "name": "Form Change: Burmy Sandy Cloak",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "This will change your Burmy to Sandy Cloak.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "TokenImage",
+        "predicate": [
+          "species:burmy",
+          "self:pokemon:shiny"
+        ],
+        "value": "/systems/ptu/static/images/sprites/412s_1.webp"
+      },
+      {
+        "key": "TokenImage",
+        "predicate": [
+          "species:burmy",
+          {
+            "not": "self:pokemon:shiny"
+          }
+        ],
+        "value": "/systems/ptu/static/images/sprites/412_1.webp"
+      },
+      {
+        "key": "TypeOverwrite",
+        "value": "Bug, Ground"
+      }
+    ],
+    "enabled": true,
+    "slug": "form-change-burmy-sandy-cloak",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.326Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "DJzDYBNllxgyeiok",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1776268989640,
+    "modifiedTime": 1797210807747,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "_id": "759SE77gMLIDVChl",
+  "sort": 0
+}

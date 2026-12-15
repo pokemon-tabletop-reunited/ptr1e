@@ -1,0 +1,105 @@
+{
+  "name": "Weather Ball (Wind)",
+  "type": "move",
+  "img": "systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
+  "folder": "AbkfVB6vlKTn1Xbu",
+  "system": {
+    "origin": "",
+    "effect": "If there is a Sun Weather Condition, Weather Ball is Fire-Type. With a Rain Weather Condition, Weather Ball is Water-Type. With a Hail, Ice-Type. Sand, Rock-Type. Fog, Psychic-Type. New Moon, Dark-Type. Acid Rain, Poison-Type. Wind, Flying-Type. Shadow Sky, Shadow-Type. Fallout, Nuclear-Type. Weather Ball’s Damage Base increases depending on the Tier of Weather it takes its Type from: Tier 1 means its DB becomes 8, Tier 2 is 10, and Tier 3 is 12. If there are multiple Weather Conditions on the field, you may choose which Weather for Weather Ball to take into account.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "weather-ball-wind",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:28.059Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "frequency": {
+      "type": "eot",
+      "max": null,
+      "custom": "EOT",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "type": "Flying",
+    "category": "Special",
+    "damageBase": "8",
+    "ac": "2",
+    "range": "8, 1 Target",
+    "contestType": "Smart - Incentives",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "tutorSlotCost": 0,
+    "automation": []
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1708348854343,
+    "modifiedTime": 1797210808322,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "ptr-dev-world",
+      "uuid": null,
+      "coreVersion": "11.315",
+      "systemId": "ptu",
+      "systemVersion": "4.1.2"
+    }
+  },
+  "_id": "7V90U0g5tsj4Wb1g",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

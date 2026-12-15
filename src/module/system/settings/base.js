@@ -49,7 +49,7 @@ class PTUSettingsMenu extends FormApplication {
         for (const setting of this.SETTINGS) {
             game.settings.register("ptu", `${this.prefix}${setting}`, {
                 ...settings[setting],
-                scope: "world",
+                scope: settings[setting].scope ?? "world",
                 config: false
             })
         }
@@ -83,6 +83,7 @@ class PTUSettingsMenu extends FormApplication {
         let requiresWorldReload = false;
         const settings = this.constructor.settings;
         for (const key of this.constructor.SETTINGS) {
+            if (settings[key]?.hidden) continue;
             const settingKey = `${this.prefix}${key}`;
             const value = data[key];
             this.cache[key] = value;
@@ -115,7 +116,7 @@ class PTUSettingsMenu extends FormApplication {
     }
 }
 function settingsToSheetData(settings, cache, prefix = "") {
-    return Object.entries(settings).reduce((result, [key, setting]) => {
+    return Object.entries(settings).filter(([key, setting]) => !setting.hidden).reduce((result, [key, setting]) => {
         const lookupKey = `${prefix}${key}`;
         const value = key in cache ? cache[key] : game.settings.get("ptu", lookupKey);
         cache[key] = value;

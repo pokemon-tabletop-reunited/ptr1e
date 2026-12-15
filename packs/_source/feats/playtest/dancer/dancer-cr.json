@@ -1,0 +1,137 @@
+{
+  "name": "Dancer",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose @UUID[Compendium.ptu.abilities.Item.DcNfimWHEweMv9YS]{Spinning Dance} or @UUID[Compendium.ptu.abilities.Item.Fp7nWb0csK9MHRsZ]{Own Tempo}. You gain the chosen Ability.\n<blockquote>Note: All moves with Dance in the name, Clangorous Soul and those obtained through Dancer Features count as Dancer Moves.</blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.abilities.Item.DcNfimWHEweMv9YS",
+            "label": "Spinning Dance",
+            "predicate": [
+              {
+                "not": "ability:spinning-dance"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.abilities.Item.Fp7nWb0csK9MHRsZ",
+            "label": "Own Tempo",
+            "predicate": [
+              {
+                "not": "ability:own-tempo"
+              }
+            ]
+          }
+        ],
+        "flag": "dancer",
+        "adjustName": false,
+        "allowedDrops": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.dancer}"
+      }
+    ],
+    "enabled": true,
+    "slug": "dancer-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "dancer",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:27.964Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Speed",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Novice Acrobatics or Athletics or Charm"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Dancer",
+    "name": "Dancer [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "type": "feat",
+  "folder": "5JFKPKlyJEga6GKY",
+  "_id": "4cvt6gLXQyBm8WLw",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210781932,
+    "modifiedTime": 1797210808246,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

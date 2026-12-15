@@ -1,0 +1,170 @@
+{
+  "folder": "p9yRJ8QVFrEtl0mK",
+  "name": "Aura Guardian",
+  "type": "feat",
+  "_id": "C1oWw23u7YYSVlYM",
+  "img": "systems/ptu/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Choose one of @UUID[Compendium.ptu.moves.Item.Hn8ikOihbzcReurJ]{Detect}, @UUID[Compendium.ptu.moves.Item.f6wiL5OLPxVtLVWi]{Vacuum Wave}, or @UUID[Compendium.ptu.moves.Item.WRDNnocUmynpRpWb]{Force Palm}. You learn the chosen Moves. You gain the @UUID[Compendium.ptu.capabilities.Item.TtY94KGl4bDY1e0b]{Aura Reader} Capability. If your Intuition Rank is Adept or higher, you also gain the @UUID[Compendium.ptu.capabilities.Item.XTXkBsGDf4t4gKoa]{Aura Pulse} Capability.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "auraguardian",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spatk",
+            "label": "Special Attack"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.auraguardian}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "gte": [
+            "@actor.system.skills.intuition.value.total",
+            4
+          ]
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.XTXkBsGDf4t4gKoa"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "move1",
+        "adjustName": false,
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.Hn8ikOihbzcReurJ",
+            "label": "Detect",
+            "predicate": {
+              "not": "move:detect"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.f6wiL5OLPxVtLVWi",
+            "label": "Vacuum Wave",
+            "predicate": {
+              "not": "move:vacuum-wave"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.WRDNnocUmynpRpWb",
+            "label": "Force Palm",
+            "predicate": {
+              "not": "move:force-palm"
+            }
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.TtY94KGl4bDY1e0b"
+      }
+    ],
+    "enabled": true,
+    "slug": "aura-guardian-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "aura-guardian",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.066Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Class",
+      "+Attack or Special Attack",
+      "Type Linked (Fighting)",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Elemental Connection (Fighting)"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Aura Guardian"
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "Check to grant Aura Pulse was previously pointed to Guile. After correction to Intuition, still does not appear to grant the Capability on qualifying Trainers"
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1700000012643,
+    "modifiedTime": 1797210810343,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

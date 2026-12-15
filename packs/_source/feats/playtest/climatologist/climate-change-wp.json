@@ -1,0 +1,94 @@
+{
+  "name": "Climate Change",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Target: Your Pokemon with at least 1 Tutor Slot\n\nEffect: Your Pokemon loses 1 Tutor Slot, and learns your choice of a @CompSearch[moves keywords=\"Weather Creation\"]{Weather Creation move}. The target must be able to learn the chosen Move through Level-Up, TM, or Tutor Moves. If the target has the chosen Move in their Level-Up List, Weather Systems costs no Tutor Points.\n\nBonus: Whenever you use a Weather Move, you may create the Weather at Tier 2 by spending 2 AP as a Free Action.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "climate-change-wp",
+    "contentSet": "weather-playtest",
+    "replacesSlug": "climate-change",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:32.501Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Playtest",
+      "Weather"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "At-Will – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Climatology",
+      "Expert Survival"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Climatology)",
+    "name": "Climatology [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "Ow5iSsvFs5T6mK95",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1707854209589,
+    "modifiedTime": 1797210812740,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "NrrMlzNy3YIp4TxP",
+  "sort": 0
+}

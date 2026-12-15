@@ -59,6 +59,31 @@ class PTUAttackCheck extends PTUDiceCheck {
             }));
         }
 
+        // Out of range check — only applies for square grids; hex and gridless are skipped
+        if (
+            !this.isSelfAttack &&
+            game.settings.get("ptu", "automation.failAttackIfOutOfRange") &&
+            canvas.grid.type === CONST.GRID_TYPES.SQUARE
+        ) {
+            for (const context of this.contexts) {
+                if (typeof context.distance !== "number" || isNaN(context.distance)) continue;
+
+                const range = this.isRangedAttack
+                    ? Number(this.item.system.range.match(/\d+/)?.[0] ?? 1)
+                    : 1;
+
+                if (context.distance > range) {
+                    ui.notifications.warn("PTU.Action.AttackOutOfRange", { localize: true });
+                    this.modifiers.push(new PTUModifier({
+                        slug: "out-of-range",
+                        label: "Out Of Range",
+                        modifier: -Infinity
+                    }));
+                    break;
+                }
+            }
+        }
+
         const critRangeModifiers = [
             new PTUModifier({
                 slug: "crit-range",
@@ -73,7 +98,7 @@ class PTUAttackCheck extends PTUDiceCheck {
             `${this.item.slug}-crit-range`,
             `${sluggify(this.item.system.category)}-crit-range`,
             `${sluggify(this.item.system.type)}-crit-range`,
-            `${sluggify(this.item.system.frequency)}-crit-range`
+            `${this.item.system.frequency?.type ?? "at-will"}-crit-range`
         ], { test: this.options }));
 
         this.critRangeModifiers = critRangeModifiers;
@@ -116,13 +141,10 @@ class PTUAttackCheck extends PTUDiceCheck {
         const attack = (() => {
             if (!this.item || !this.actor) return null;
 
-            const attack = this.actor.system.attacks.get(this.item.realId);
-            if (!attack) return null;
-
             return {
                 actor: this.actor.uuid,
-                id: attack.item.realId ?? attack.item._id,
-                name: attack.item.name,
+                id: this.item.realId ?? this.item._id,
+                name: this.item.name,
                 targets: (() => {
                     const targets = this.contexts;
                     if (!targets) return null;
@@ -294,7 +316,6 @@ class PTUAttackCheck extends PTUDiceCheck {
     async executeAttack(callback = null, attackStatistic = null) {
         await this.prepareContexts(attackStatistic);
         if (!this.attackNoTargets()) return null;
-        if (!this.attackOutOfRange()) return null;
         if (!this.attackDisabled()) return null;
 
         this.prepareModifiers();
@@ -310,29 +331,6 @@ class PTUAttackCheck extends PTUDiceCheck {
     /* -------------------------------------------- */
     /* Fail Checks                                  */
     /* -------------------------------------------- */
-
-    /**
-     * Checks whether evaluation should be halted due to the attack lacking the required range.
-     * @returns {boolean}
-     */
-    attackOutOfRange() {
-        if (!this.isSelfAttack && game.settings.get("ptu", "automation.failAttackIfOutOfRange")) {
-            for (const context of this.contexts) {
-                if (typeof context.distance !== "number") continue;
-
-                const range = (() => {
-                    if (this.isRangedAttack) return this.item.system.range.match(/\d+/)?.[0] ?? 1;
-                    return 1;
-                })();
-
-                if (context.distance > range) {
-                    ui.notifications.warn("PTU.Action.AttackOutOfRange", { localize: true });
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
 
     /**
      * Checks whether evaluation should be halted due to the attack lacking the required targets.
@@ -375,6 +373,10 @@ class PTUAttackCheck extends PTUDiceCheck {
         }
         if (this.conditionOptions.has("condition:suppressed") && !this.selectors.includes(`at-will-attack`)) {
             ui.notifications.warn("PTU.Action.SuppressedMove", { localize: true });
+            return false;
+        }
+        if (this.conditionOptions.has("condition:loafing") && !game.user.isGM) {
+            ui.notifications.warn("PTU.Action.Loafing", { localize: true });
             return false;
         }
         return true;

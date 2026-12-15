@@ -1,0 +1,312 @@
+{
+  "name": "Terrain Talent Rank 2",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: Each Rank, you gain two Terrain Talents, chosen from the Terrains for which you gained Naturewalk from Survivalist.\nNote: You do not have to be in the corresponding terrain to take advantage of Terrain Talents! They work everywhere.\n@UUID[Compendium.ptu.capabilities.Item.Xlvv7YPP01oaASQl]{Arctic Pilgrim - Tundra Terrain}\n@UUID[Compendium.ptu.capabilities.Item.sYboFuuZqJmQlhau]{Cave Dweller - Cave Terrain}\n@UUID[Compendium.ptu.capabilities.Item.5QhWVBSeeUgL1t20]{Deep Diver - Ocean Terrain}\n@UUID[Compendium.ptu.capabilities.Item.00SQKGNAjUYUGhUV]{Dune Walker - Desert Terrain}\n@UUID[Compendium.ptu.capabilities.Item.Ufhp5x7SGrqK10jn]{Forest Ranger - Forest Terrain}\n@UUID[Compendium.ptu.capabilities.Item.PyY7PqHrvHIuB0BW]{Marsh Stomper - Wetland Terrain}\n@UUID[Compendium.ptu.capabilities.Item.2Oisfr3Y0jFDlsS6]{Plains Runner - Grassland Terrain}\n@UUID[Compendium.ptu.capabilities.Item.BvwoIQLgnqGjHwmW]{Surefooted - Mountain Terrain}\n@UUID[Compendium.ptu.capabilities.Item.KG2N1XsHbpZVeO8S]{Traceur - Urban Terrain}",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.Xlvv7YPP01oaASQl",
+            "label": "Arctic Pilgrim – Tundra Terrain",
+            "predicate": [
+              "capability:naturewalk-tundra",
+              {
+                "not": "capability:arctic-pilgrim-tundra-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.sYboFuuZqJmQlhau",
+            "label": "Cave Dweller – Cave Terrain",
+            "predicate": [
+              "capability:naturewalk-cave",
+              {
+                "not": "capability:cave-dweller-cave-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.5QhWVBSeeUgL1t20",
+            "label": "Deep Diver – Ocean Terrain",
+            "predicate": [
+              "capability:naturewalk-ocean",
+              {
+                "not": "capability:deep-diver-ocean-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.00SQKGNAjUYUGhUV",
+            "label": "Dune Walker – Desert Terrain",
+            "predicate": [
+              "capability:naturewalk-desert",
+              {
+                "not": "capability:dune-walker-desert-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.Ufhp5x7SGrqK10jn",
+            "label": "Forest Ranger – Forest Terrain",
+            "predicate": [
+              "capability:naturewalk-forest",
+              {
+                "not": "capability:forest-ranger-forest-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.PyY7PqHrvHIuB0BW",
+            "label": "Marsh Stomper – Wetland Terrain",
+            "predicate": [
+              "capability:naturewalk-wetlands",
+              {
+                "not": "capability:marsh-stomper-wetland-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.2Oisfr3Y0jFDlsS6",
+            "label": "Plains Runner – Grassland Terrain",
+            "predicate": [
+              "capability:naturewalk-grassland",
+              {
+                "not": "capability:plains-runner-grassland-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.BvwoIQLgnqGjHwmW",
+            "label": "Surefooted – Mountain Terrain",
+            "predicate": [
+              "capability:naturewalk-mountain",
+              {
+                "not": "capability:surefooted-mountain-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.KG2N1XsHbpZVeO8S",
+            "label": "Traceur – Urban Terrain",
+            "predicate": [
+              "capability:naturewalk-urban",
+              {
+                "not": "capability:traceur-urban-terrain"
+              }
+            ]
+          }
+        ],
+        "flag": "terrain2-1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.terrain2-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "adjustName": false,
+        "flag": "terrain2-2",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.Xlvv7YPP01oaASQl",
+            "label": "Arctic Pilgrim – Tundra Terrain",
+            "predicate": [
+              "capability:naturewalk-tundra",
+              {
+                "not": "capability:arctic-pilgrim-tundra-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.sYboFuuZqJmQlhau",
+            "label": "Cave Dweller – Cave Terrain",
+            "predicate": [
+              "capability:naturewalk-cave",
+              {
+                "not": "capability:cave-dweller-cave-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.5QhWVBSeeUgL1t20",
+            "label": "Deep Diver – Ocean Terrain",
+            "predicate": [
+              "capability:naturewalk-ocean",
+              {
+                "not": "capability:deep-diver-ocean-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.00SQKGNAjUYUGhUV",
+            "label": "Dune Walker – Desert Terrain",
+            "predicate": [
+              "capability:naturewalk-desert",
+              {
+                "not": "capability:arcticdune-walker-desert-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.Ufhp5x7SGrqK10jn",
+            "label": "Forest Ranger – Forest Terrain",
+            "predicate": [
+              "capability:naturewalk-forest",
+              {
+                "not": "capability:forest-ranger-forest-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.PyY7PqHrvHIuB0BW",
+            "label": "Marsh Stomper – Wetland Terrain",
+            "predicate": [
+              "capability:naturewalk-wetlands",
+              {
+                "not": "capability:marsh-stomper-wetland-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.2Oisfr3Y0jFDlsS6",
+            "label": "Plains Runner – Grassland Terrain",
+            "predicate": [
+              "capability:naturewalk-grassland",
+              {
+                "not": "capability:plains-runner-grassland-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.BvwoIQLgnqGjHwmW",
+            "label": "Surefooted – Mountain Terrain",
+            "predicate": [
+              "capability:naturewalk-mountain",
+              {
+                "not": "capability:surefooted-mountain-terrain"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.KG2N1XsHbpZVeO8S",
+            "label": "Traceur – Urban Terrain",
+            "predicate": [
+              "capability:naturewalk-urban",
+              {
+                "not": "capability:traceur-urban-terrain"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.terrain2-2}"
+      }
+    ],
+    "enabled": true,
+    "slug": "terrain-talent-rank-2-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "terrain-talent-rank-2",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:36.218Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Ranked 2",
+      "+HP",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Survivalist",
+      "4 Mastered Terrains"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Survivalist",
+    "name": "Terrain Talent [CR]Rank 1 [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "jwSUGJETAKuub2Ws",
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_id": "pr28px3nz4knlpjY",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210788290,
+    "modifiedTime": 1797210816349,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

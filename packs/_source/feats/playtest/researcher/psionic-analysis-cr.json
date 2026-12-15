@@ -1,0 +1,112 @@
+{
+  "name": "Psionic Analysis",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You are able to analyze Psychic Residue and can determine the following information about the creature of phenomena that left the residue:\n- What type of creature left the residue, or vaguely what sort of phenomena left the residue\n- Which Psychic-Type Moves they know\n- Which, if any, of the following Class Features they have: @UUID[Compendium.ptu.feats.Item.mHufrikSlUHSjjt7]{Nomad}, @UUID[Compendium.ptu.feats.Item.NNntJiZPVgukW87J]{Telepath}, @UUID[Compendium.ptu.feats.Item.O69ibDSfxAOcugBm]{Telekinetic}.\nBonus: You gain the @UUID[Compendium.ptu.abilities.Item.QpPR5Ekvn9utWUTq]{Forewarn} Ability.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spdef.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.QpPR5Ekvn9utWUTq"
+      }
+    ],
+    "enabled": true,
+    "slug": "psionic-analysis-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "psionic-analysis",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:35.742Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Special Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "Scene – Extended Action",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": true
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Witch Hunter",
+      "Master Occult Education"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Researcher (Occultism)",
+    "name": "Psionic Analysis [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "wKlgeANt8BWt41q1",
+  "_id": "jvqDC9fc73pVSUe9",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210815861,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

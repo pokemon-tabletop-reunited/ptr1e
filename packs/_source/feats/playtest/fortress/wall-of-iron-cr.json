@@ -1,0 +1,159 @@
+{
+  "name": "Wall of Iron",
+  "system": {
+    "origin": "Class Rework",
+    "effect": "Effect: You learn the Move @UUID[Compendium.ptu.moves.Item.HfiQ6I7xp7aGazV0]{Protect}, and you learn your choice of @UUID[Compendium.ptu.moves.Item.K7oM1QaqyugwZzbF]{Iron Defense}, @UUID[Compendium.ptu.moves.Item.0JDFAZ8Q0rDKNodB]{Amnesia}, or @UUID[Compendium.ptu.moves.Item.wrMVLtxZcGmaJvNw]{Cosmic Power}.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "wallofiron",
+        "choices": [
+          {
+            "value": "def",
+            "label": "Defense"
+          },
+          {
+            "value": "spdef",
+            "label": "Special Defense"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.wallofiron}.mod",
+        "value": 1,
+        "priority": 20,
+        "predicate": [],
+        "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.HfiQ6I7xp7aGazV0"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.moves.Item.K7oM1QaqyugwZzbF",
+            "label": "Iron Defense",
+            "predicate": {
+              "not": "move:iron-defense"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.0JDFAZ8Q0rDKNodB",
+            "label": "Amnesia",
+            "predicate": {
+              "not": "move:amnesia"
+            }
+          },
+          {
+            "value": "Compendium.ptu.moves.Item.wrMVLtxZcGmaJvNw",
+            "label": "Cosmic Power",
+            "predicate": {
+              "not": "move:cosmic-power"
+            }
+          }
+        ],
+        "flag": "move1",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.move1}"
+      }
+    ],
+    "enabled": true,
+    "slug": "wall-of-iron-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "wall-of-iron",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:29.668Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Defense or Special Defense",
+      "Playtest",
+      "Class Rework"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": null,
+      "custom": "Static",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Fortress",
+      "Adept Combat or Focus"
+    ],
+    "notes": "",
+    "free": false,
+    "repeatable": false,
+    "class": "Fortress",
+    "name": "Wall of Iron [CR]"
+  },
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "type": "feat",
+  "folder": "ZBJ3dlw6Ug7RBgxO",
+  "_id": "BZddIhYuKM52tYf6",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "coreVersion": "14.371",
+    "createdTime": 1699736627730,
+    "modifiedTime": 1797210809806,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

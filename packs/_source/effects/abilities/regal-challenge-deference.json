@@ -1,0 +1,110 @@
+{
+  "name": "Effect: Regal Challenge (Deference)",
+  "type": "effect",
+  "img": "systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "If they choose Deference, the target loses their next Shift action and loses 3 CS in the Stat of the user’s choice.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "deference",
+        "choices": [
+          {
+            "value": "system.stats.atk.stage.mod",
+            "label": "Attack -3"
+          },
+          {
+            "value": "system.stats.def.stage.mod",
+            "label": "Defense -3"
+          },
+          {
+            "value": "system.stats.spatk.stage.mod",
+            "label": "Special Attack -3"
+          },
+          {
+            "value": "system.stats.spdef.stage.mod",
+            "label": "Special Defense -3"
+          },
+          {
+            "value": "system.stats.spd.stage.mod",
+            "label": "Speed -3"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "subtract",
+        "path": "{item|flags.ptu.rulesSelections.deference}",
+        "phase": "applyAEs",
+        "value": 3,
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "regal-challenge-deference",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.122,
+      "lastMigration": {
+        "datetime": "2026-12-14T01:13:30.089Z",
+        "version": {
+          "schema": 0.122,
+          "foundry": "14.371",
+          "system": "4.4.3.61"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "HTNFGIxy9zsCONjI",
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_id": "XEkq9g4BRWiy916y",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.61",
+    "createdTime": 1797210783403,
+    "modifiedTime": 1797210810224,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}
